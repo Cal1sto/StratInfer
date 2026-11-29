@@ -1,0 +1,1274 @@
+{
+  "model": "qwen3.8-flash-next-iq3_s",
+  "corpus": "workflow-1000-v1",
+  "promptFingerprint": "2ca8ce013be12cd10c049a79f134995dd43cecf1099747cc57626f9dd268dc0b",
+  "elapsedSeconds": 186.596,
+  "lanes": 8,
+  "cacheEntries": 128,
+  "total": {
+    "cases": 1000,
+    "exact": 1000,
+    "freshPlans": 60,
+    "cachedPlans": 940,
+    "modelCalls": 69,
+    "repairs": 9,
+    "actualPlannerPromptTokens": 86668,
+    "actualPlannerCompletionTokens": 2769,
+    "matched": {
+      "separateToolCalls": 1741,
+      "workflowDispatches": 1000,
+      "legacyBytes": 7264003,
+      "workflowBytes": 120549,
+      "legacyToolTokens": 2695703,
+      "workflowResultTokens": 51222,
+      "actualPlannerTokens": 89437,
+      "toolTokensReductionPct": 98.1,
+      "versusLegacyToolTrafficIncludingPlannerPct": 94.782
+    },
+    "freshCompileMs": {
+      "count": 60,
+      "p50": 23023.515,
+      "p95": 43325.202,
+      "max": 72826.692
+    },
+    "cachedCompileMs": {
+      "count": 940,
+      "p50": 0.035,
+      "p95": 0.093,
+      "max": 0.268
+    },
+    "executionMs": {
+      "count": 1000,
+      "p50": 0.302,
+      "p95": 6.297,
+      "max": 16.055
+    },
+    "separateExecutionMs": {
+      "count": 1000,
+      "p50": 0.294,
+      "p95": 5.837,
+      "max": 46.408
+    }
+  },
+  "languages": {
+    "en": {
+      "cases": 500,
+      "exact": 500,
+      "freshPlans": 25,
+      "cachedPlans": 475,
+      "modelCalls": 26,
+      "repairs": 1,
+      "actualPlannerPromptTokens": 32283,
+      "actualPlannerCompletionTokens": 909,
+      "matched": {
+        "separateToolCalls": 870,
+        "workflowDispatches": 500,
+        "legacyBytes": 3617016,
+        "workflowBytes": 60145,
+        "legacyToolTokens": 1342106,
+        "workflowResultTokens": 25570,
+        "actualPlannerTokens": 33192,
+        "toolTokensReductionPct": 98.095,
+        "versusLegacyToolTrafficIncludingPlannerPct": 95.622
+      },
+      "freshCompileMs": {
+        "count": 25,
+        "p50": 27819.538,
+        "p95": 46610.704,
+        "max": 72826.692
+      },
+      "cachedCompileMs": {
+        "count": 475,
+        "p50": 0.036,
+        "p95": 0.095,
+        "max": 0.194
+      },
+      "executionMs": {
+        "count": 500,
+        "p50": 0.3,
+        "p95": 6.297,
+        "max": 15.948
+      },
+      "separateExecutionMs": {
+        "count": 500,
+        "p50": 0.288,
+        "p95": 6.032,
+        "max": 46.408
+      }
+    },
+    "fr": {
+      "cases": 500,
+      "exact": 500,
+      "freshPlans": 35,
+      "cachedPlans": 465,
+      "modelCalls": 43,
+      "repairs": 8,
+      "actualPlannerPromptTokens": 54385,
+      "actualPlannerCompletionTokens": 1860,
+      "matched": {
+        "separateToolCalls": 871,
+        "workflowDispatches": 500,
+        "legacyBytes": 3646987,
+        "workflowBytes": 60404,
+        "legacyToolTokens": 1353597,
+        "workflowResultTokens": 25652,
+        "actualPlannerTokens": 56245,
+        "toolTokensReductionPct": 98.105,
+        "versusLegacyToolTrafficIncludingPlannerPct": 93.95
+      },
+      "freshCompileMs": {
+        "count": 35,
+        "p50": 20640.079,
+        "p95": 39665.274,
+        "max": 67622.283
+      },
+      "cachedCompileMs": {
+        "count": 465,
+        "p50": 0.035,
+        "p95": 0.091,
+        "max": 0.268
+      },
+      "executionMs": {
+        "count": 500,
+        "p50": 0.304,
+        "p95": 6.276,
+        "max": 16.055
+      },
+      "separateExecutionMs": {
+        "count": 500,
+        "p50": 0.294,
+        "p95": 5.725,
+        "max": 16.397
+      }
+    }
+  },
+  "families": {
+    "and-with-delay": {
+      "cases": 40,
+      "exact": 40,
+      "freshPlans": 3,
+      "cachedPlans": 37,
+      "modelCalls": 3,
+      "repairs": 0,
+      "actualPlannerPromptTokens": 3728,
+      "actualPlannerCompletionTokens": 126,
+      "matched": {
+        "separateToolCalls": 80,
+        "workflowDispatches": 40,
+        "legacyBytes": 6080,
+        "workflowBytes": 1020,
+        "legacyToolTokens": 1800,
+        "workflowResultTokens": 360,
+        "actualPlannerTokens": 3854,
+        "toolTokensReductionPct": 80,
+        "versusLegacyToolTrafficIncludingPlannerPct": -134.111
+      },
+      "freshCompileMs": {
+        "count": 3,
+        "p50": 22924.864,
+        "p95": 24653.741,
+        "max": 24653.741
+      },
+      "cachedCompileMs": {
+        "count": 37,
+        "p50": 0.044,
+        "p95": 0.075,
+        "max": 0.079
+      },
+      "executionMs": {
+        "count": 40,
+        "p50": 14.903,
+        "p95": 15.879,
+        "max": 16.055
+      },
+      "separateExecutionMs": {
+        "count": 40,
+        "p50": 4.058,
+        "p95": 16.397,
+        "max": 19.001
+      }
+    },
+    "audio-metadata": {
+      "cases": 40,
+      "exact": 40,
+      "freshPlans": 2,
+      "cachedPlans": 38,
+      "modelCalls": 2,
+      "repairs": 0,
+      "actualPlannerPromptTokens": 2465,
+      "actualPlannerCompletionTokens": 34,
+      "matched": {
+        "separateToolCalls": 40,
+        "workflowDispatches": 40,
+        "legacyBytes": 8074,
+        "workflowBytes": 994,
+        "legacyToolTokens": 2954,
+        "workflowResultTokens": 474,
+        "actualPlannerTokens": 2499,
+        "toolTokensReductionPct": 83.954,
+        "versusLegacyToolTrafficIncludingPlannerPct": -0.643
+      },
+      "freshCompileMs": {
+        "count": 2,
+        "p50": 14417.159,
+        "p95": 19436.317,
+        "max": 19436.317
+      },
+      "cachedCompileMs": {
+        "count": 38,
+        "p50": 0.036,
+        "p95": 0.068,
+        "max": 0.071
+      },
+      "executionMs": {
+        "count": 40,
+        "p50": 1.286,
+        "p95": 1.734,
+        "max": 5.257
+      },
+      "separateExecutionMs": {
+        "count": 40,
+        "p50": 1.289,
+        "p95": 2.051,
+        "max": 2.777
+      }
+    },
+    "boolean-routing": {
+      "cases": 40,
+      "exact": 40,
+      "freshPlans": 2,
+      "cachedPlans": 38,
+      "modelCalls": 2,
+      "repairs": 0,
+      "actualPlannerPromptTokens": 2469,
+      "actualPlannerCompletionTokens": 90,
+      "matched": {
+        "separateToolCalls": 80,
+        "workflowDispatches": 40,
+        "legacyBytes": 6027,
+        "workflowBytes": 1840,
+        "legacyToolTokens": 1800,
+        "workflowResultTokens": 600,
+        "actualPlannerTokens": 2559,
+        "toolTokensReductionPct": 66.667,
+        "versusLegacyToolTrafficIncludingPlannerPct": -75.5
+      },
+      "freshCompileMs": {
+        "count": 2,
+        "p50": 20769.961,
+        "p95": 30328.718,
+        "max": 30328.718
+      },
+      "cachedCompileMs": {
+        "count": 38,
+        "p50": 0.034,
+        "p95": 0.05,
+        "max": 0.136
+      },
+      "executionMs": {
+        "count": 40,
+        "p50": 0.035,
+        "p95": 0.055,
+        "max": 0.136
+      },
+      "separateExecutionMs": {
+        "count": 40,
+        "p50": 0.052,
+        "p95": 0.097,
+        "max": 0.137
+      }
+    },
+    "csv-frequency": {
+      "cases": 40,
+      "exact": 40,
+      "freshPlans": 2,
+      "cachedPlans": 38,
+      "modelCalls": 2,
+      "repairs": 0,
+      "actualPlannerPromptTokens": 2467,
+      "actualPlannerCompletionTokens": 40,
+      "matched": {
+        "separateToolCalls": 120,
+        "workflowDispatches": 40,
+        "legacyBytes": 684224,
+        "workflowBytes": 8440,
+        "legacyToolTokens": 332404,
+        "workflowResultTokens": 3400,
+        "actualPlannerTokens": 2507,
+        "toolTokensReductionPct": 98.977,
+        "versusLegacyToolTrafficIncludingPlannerPct": 98.223
+      },
+      "freshCompileMs": {
+        "count": 2,
+        "p50": 7986.49,
+        "p95": 27737.839,
+        "max": 27737.839
+      },
+      "cachedCompileMs": {
+        "count": 38,
+        "p50": 0.031,
+        "p95": 0.054,
+        "max": 0.057
+      },
+      "executionMs": {
+        "count": 40,
+        "p50": 0.3,
+        "p95": 0.561,
+        "max": 1.538
+      },
+      "separateExecutionMs": {
+        "count": 40,
+        "p50": 0.573,
+        "p95": 0.784,
+        "max": 28.892
+      }
+    },
+    "csv-statistics": {
+      "cases": 40,
+      "exact": 40,
+      "freshPlans": 2,
+      "cachedPlans": 38,
+      "modelCalls": 2,
+      "repairs": 0,
+      "actualPlannerPromptTokens": 2463,
+      "actualPlannerCompletionTokens": 42,
+      "matched": {
+        "separateToolCalls": 120,
+        "workflowDispatches": 40,
+        "legacyBytes": 661333,
+        "workflowBytes": 5163,
+        "legacyToolTokens": 331033,
+        "workflowResultTokens": 2883,
+        "actualPlannerTokens": 2505,
+        "toolTokensReductionPct": 99.129,
+        "versusLegacyToolTrafficIncludingPlannerPct": 98.372
+      },
+      "freshCompileMs": {
+        "count": 2,
+        "p50": 10518.974,
+        "p95": 22239.307,
+        "max": 22239.307
+      },
+      "cachedCompileMs": {
+        "count": 38,
+        "p50": 0.031,
+        "p95": 0.045,
+        "max": 0.048
+      },
+      "executionMs": {
+        "count": 40,
+        "p50": 0.305,
+        "p95": 0.779,
+        "max": 1.295
+      },
+      "separateExecutionMs": {
+        "count": 40,
+        "p50": 0.606,
+        "p95": 1.003,
+        "max": 29.762
+      }
+    },
+    "data-projection": {
+      "cases": 40,
+      "exact": 40,
+      "freshPlans": 2,
+      "cachedPlans": 38,
+      "modelCalls": 2,
+      "repairs": 0,
+      "actualPlannerPromptTokens": 2518,
+      "actualPlannerCompletionTokens": 102,
+      "matched": {
+        "separateToolCalls": 80,
+        "workflowDispatches": 40,
+        "legacyBytes": 689463,
+        "workflowBytes": 25052,
+        "legacyToolTokens": 258363,
+        "workflowResultTokens": 11982,
+        "actualPlannerTokens": 2620,
+        "toolTokensReductionPct": 95.362,
+        "versusLegacyToolTrafficIncludingPlannerPct": 94.348
+      },
+      "freshCompileMs": {
+        "count": 2,
+        "p50": 31891.177,
+        "p95": 43325.202,
+        "max": 43325.202
+      },
+      "cachedCompileMs": {
+        "count": 38,
+        "p50": 0.028,
+        "p95": 0.062,
+        "max": 0.075
+      },
+      "executionMs": {
+        "count": 40,
+        "p50": 0.286,
+        "p95": 0.607,
+        "max": 0.701
+      },
+      "separateExecutionMs": {
+        "count": 40,
+        "p50": 0.505,
+        "p95": 0.936,
+        "max": 6.269
+      }
+    },
+    "dependency-planning": {
+      "cases": 40,
+      "exact": 40,
+      "freshPlans": 2,
+      "cachedPlans": 38,
+      "modelCalls": 2,
+      "repairs": 0,
+      "actualPlannerPromptTokens": 2481,
+      "actualPlannerCompletionTokens": 34,
+      "matched": {
+        "separateToolCalls": 40,
+        "workflowDispatches": 40,
+        "legacyBytes": 9260,
+        "workflowBytes": 2750,
+        "legacyToolTokens": 2620,
+        "workflowResultTokens": 790,
+        "actualPlannerTokens": 2515,
+        "toolTokensReductionPct": 69.847,
+        "versusLegacyToolTrafficIncludingPlannerPct": -26.145
+      },
+      "freshCompileMs": {
+        "count": 2,
+        "p50": 11984.157,
+        "p95": 14439.862,
+        "max": 14439.862
+      },
+      "cachedCompileMs": {
+        "count": 38,
+        "p50": 0.029,
+        "p95": 0.045,
+        "max": 0.05
+      },
+      "executionMs": {
+        "count": 40,
+        "p50": 0.043,
+        "p95": 0.057,
+        "max": 0.146
+      },
+      "separateExecutionMs": {
+        "count": 40,
+        "p50": 0.052,
+        "p95": 0.12,
+        "max": 0.352
+      }
+    },
+    "evaluation": {
+      "cases": 40,
+      "exact": 40,
+      "freshPlans": 2,
+      "cachedPlans": 38,
+      "modelCalls": 2,
+      "repairs": 0,
+      "actualPlannerPromptTokens": 2466,
+      "actualPlannerCompletionTokens": 50,
+      "matched": {
+        "separateToolCalls": 40,
+        "workflowDispatches": 40,
+        "legacyBytes": 25000,
+        "workflowBytes": 6480,
+        "legacyToolTokens": 6240,
+        "workflowResultTokens": 2760,
+        "actualPlannerTokens": 2516,
+        "toolTokensReductionPct": 55.769,
+        "versusLegacyToolTrafficIncludingPlannerPct": 15.449
+      },
+      "freshCompileMs": {
+        "count": 2,
+        "p50": 22932.047,
+        "p95": 23023.515,
+        "max": 23023.515
+      },
+      "cachedCompileMs": {
+        "count": 38,
+        "p50": 0.029,
+        "p95": 0.044,
+        "max": 0.074
+      },
+      "executionMs": {
+        "count": 40,
+        "p50": 0.047,
+        "p95": 0.089,
+        "max": 0.111
+      },
+      "separateExecutionMs": {
+        "count": 40,
+        "p50": 0.051,
+        "p95": 0.08,
+        "max": 0.219
+      }
+    },
+    "image-metadata": {
+      "cases": 40,
+      "exact": 40,
+      "freshPlans": 2,
+      "cachedPlans": 38,
+      "modelCalls": 2,
+      "repairs": 0,
+      "actualPlannerPromptTokens": 2475,
+      "actualPlannerCompletionTokens": 34,
+      "matched": {
+        "separateToolCalls": 40,
+        "workflowDispatches": 40,
+        "legacyBytes": 5800,
+        "workflowBytes": 3280,
+        "legacyToolTokens": 2000,
+        "workflowResultTokens": 1280,
+        "actualPlannerTokens": 2509,
+        "toolTokensReductionPct": 36,
+        "versusLegacyToolTrafficIncludingPlannerPct": -89.45
+      },
+      "freshCompileMs": {
+        "count": 2,
+        "p50": 14344.076,
+        "p95": 14517.281,
+        "max": 14517.281
+      },
+      "cachedCompileMs": {
+        "count": 38,
+        "p50": 0.037,
+        "p95": 0.092,
+        "max": 0.099
+      },
+      "executionMs": {
+        "count": 40,
+        "p50": 1.304,
+        "p95": 1.836,
+        "max": 4.935
+      },
+      "separateExecutionMs": {
+        "count": 40,
+        "p50": 1.455,
+        "p95": 2.078,
+        "max": 2.165
+      }
+    },
+    "integrity-check": {
+      "cases": 40,
+      "exact": 40,
+      "freshPlans": 8,
+      "cachedPlans": 32,
+      "modelCalls": 15,
+      "repairs": 7,
+      "actualPlannerPromptTokens": 19478,
+      "actualPlannerCompletionTokens": 788,
+      "matched": {
+        "separateToolCalls": 120,
+        "workflowDispatches": 40,
+        "legacyBytes": 19560,
+        "workflowBytes": 5600,
+        "legacyToolTokens": 10249,
+        "workflowResultTokens": 3323,
+        "actualPlannerTokens": 20266,
+        "toolTokensReductionPct": 67.577,
+        "versusLegacyToolTrafficIncludingPlannerPct": -130.159
+      },
+      "freshCompileMs": {
+        "count": 8,
+        "p50": 13003.692,
+        "p95": 39665.274,
+        "max": 39665.274
+      },
+      "cachedCompileMs": {
+        "count": 32,
+        "p50": 0.104,
+        "p95": 0.156,
+        "max": 0.157
+      },
+      "executionMs": {
+        "count": 40,
+        "p50": 1.456,
+        "p95": 2.46,
+        "max": 2.666
+      },
+      "separateExecutionMs": {
+        "count": 40,
+        "p50": 1.365,
+        "p95": 1.937,
+        "max": 3.356
+      }
+    },
+    "json-column": {
+      "cases": 40,
+      "exact": 40,
+      "freshPlans": 2,
+      "cachedPlans": 38,
+      "modelCalls": 2,
+      "repairs": 0,
+      "actualPlannerPromptTokens": 2469,
+      "actualPlannerCompletionTokens": 114,
+      "matched": {
+        "separateToolCalls": 120,
+        "workflowDispatches": 40,
+        "legacyBytes": 1646358,
+        "workflowBytes": 5163,
+        "legacyToolTokens": 620098,
+        "workflowResultTokens": 2883,
+        "actualPlannerTokens": 2583,
+        "toolTokensReductionPct": 99.535,
+        "versusLegacyToolTrafficIncludingPlannerPct": 99.119
+      },
+      "freshCompileMs": {
+        "count": 2,
+        "p50": 34748.469,
+        "p95": 46610.704,
+        "max": 46610.704
+      },
+      "cachedCompileMs": {
+        "count": 38,
+        "p50": 0.041,
+        "p95": 0.059,
+        "max": 0.065
+      },
+      "executionMs": {
+        "count": 40,
+        "p50": 0.351,
+        "p95": 0.56,
+        "max": 0.948
+      },
+      "separateExecutionMs": {
+        "count": 40,
+        "p50": 0.787,
+        "p95": 1.087,
+        "max": 27.965
+      }
+    },
+    "line-window": {
+      "cases": 40,
+      "exact": 40,
+      "freshPlans": 2,
+      "cachedPlans": 38,
+      "modelCalls": 2,
+      "repairs": 0,
+      "actualPlannerPromptTokens": 2485,
+      "actualPlannerCompletionTokens": 70,
+      "matched": {
+        "separateToolCalls": 40,
+        "workflowDispatches": 40,
+        "legacyBytes": 276008,
+        "workflowBytes": 10910,
+        "legacyToolTokens": 86516,
+        "workflowResultTokens": 3398,
+        "actualPlannerTokens": 2555,
+        "toolTokensReductionPct": 96.072,
+        "versusLegacyToolTrafficIncludingPlannerPct": 93.119
+      },
+      "freshCompileMs": {
+        "count": 2,
+        "p50": 29034.337,
+        "p95": 31531.185,
+        "max": 31531.185
+      },
+      "cachedCompileMs": {
+        "count": 38,
+        "p50": 0.032,
+        "p95": 0.047,
+        "max": 0.053
+      },
+      "executionMs": {
+        "count": 40,
+        "p50": 0.047,
+        "p95": 0.06,
+        "max": 0.075
+      },
+      "separateExecutionMs": {
+        "count": 40,
+        "p50": 0.056,
+        "p95": 0.082,
+        "max": 0.099
+      }
+    },
+    "markdown-review": {
+      "cases": 40,
+      "exact": 40,
+      "freshPlans": 2,
+      "cachedPlans": 38,
+      "modelCalls": 2,
+      "repairs": 0,
+      "actualPlannerPromptTokens": 2482,
+      "actualPlannerCompletionTokens": 34,
+      "matched": {
+        "separateToolCalls": 120,
+        "workflowDispatches": 40,
+        "legacyBytes": 805565,
+        "workflowBytes": 9570,
+        "legacyToolTokens": 252705,
+        "workflowResultTokens": 3090,
+        "actualPlannerTokens": 2516,
+        "toolTokensReductionPct": 98.777,
+        "versusLegacyToolTrafficIncludingPlannerPct": 97.782
+      },
+      "freshCompileMs": {
+        "count": 2,
+        "p50": 6851.072,
+        "p95": 24942.579,
+        "max": 24942.579
+      },
+      "cachedCompileMs": {
+        "count": 38,
+        "p50": 0.035,
+        "p95": 0.047,
+        "max": 0.055
+      },
+      "executionMs": {
+        "count": 40,
+        "p50": 1.473,
+        "p95": 1.894,
+        "max": 2.723
+      },
+      "separateExecutionMs": {
+        "count": 40,
+        "p50": 1.926,
+        "p95": 2.521,
+        "max": 39.47
+      }
+    },
+    "notes-references": {
+      "cases": 40,
+      "exact": 40,
+      "freshPlans": 2,
+      "cachedPlans": 38,
+      "modelCalls": 2,
+      "repairs": 0,
+      "actualPlannerPromptTokens": 2472,
+      "actualPlannerCompletionTokens": 34,
+      "matched": {
+        "separateToolCalls": 40,
+        "workflowDispatches": 40,
+        "legacyBytes": 267725,
+        "workflowBytes": 3260,
+        "legacyToolTokens": 83825,
+        "workflowResultTokens": 1020,
+        "actualPlannerTokens": 2506,
+        "toolTokensReductionPct": 98.783,
+        "versusLegacyToolTrafficIncludingPlannerPct": 95.794
+      },
+      "freshCompileMs": {
+        "count": 2,
+        "p50": 11968.312,
+        "p95": 14429.986,
+        "max": 14429.986
+      },
+      "cachedCompileMs": {
+        "count": 38,
+        "p50": 0.037,
+        "p95": 0.071,
+        "max": 0.076
+      },
+      "executionMs": {
+        "count": 40,
+        "p50": 0.047,
+        "p95": 0.067,
+        "max": 0.102
+      },
+      "separateExecutionMs": {
+        "count": 40,
+        "p50": 0.053,
+        "p95": 0.093,
+        "max": 0.126
+      }
+    },
+    "one-shot-schedule": {
+      "cases": 40,
+      "exact": 40,
+      "freshPlans": 3,
+      "cachedPlans": 37,
+      "modelCalls": 3,
+      "repairs": 0,
+      "actualPlannerPromptTokens": 3776,
+      "actualPlannerCompletionTokens": 156,
+      "matched": {
+        "separateToolCalls": 40,
+        "workflowDispatches": 40,
+        "legacyBytes": 3713,
+        "workflowBytes": 920,
+        "legacyToolTokens": 1251,
+        "workflowResultTokens": 400,
+        "actualPlannerTokens": 3932,
+        "toolTokensReductionPct": 68.026,
+        "versusLegacyToolTrafficIncludingPlannerPct": -246.283
+      },
+      "freshCompileMs": {
+        "count": 3,
+        "p50": 24324.785,
+        "p95": 36595.713,
+        "max": 36595.713
+      },
+      "cachedCompileMs": {
+        "count": 37,
+        "p50": 0.087,
+        "p95": 0.204,
+        "max": 0.268
+      },
+      "executionMs": {
+        "count": 40,
+        "p50": 0.468,
+        "p95": 0.58,
+        "max": 0.84
+      },
+      "separateExecutionMs": {
+        "count": 40,
+        "p50": 0.043,
+        "p95": 0.09,
+        "max": 0.145
+      }
+    },
+    "recurring-schedule": {
+      "cases": 40,
+      "exact": 40,
+      "freshPlans": 3,
+      "cachedPlans": 37,
+      "modelCalls": 3,
+      "repairs": 0,
+      "actualPlannerPromptTokens": 3781,
+      "actualPlannerCompletionTokens": 150,
+      "matched": {
+        "separateToolCalls": 40,
+        "workflowDispatches": 40,
+        "legacyBytes": 266745,
+        "workflowBytes": 2400,
+        "legacyToolTokens": 83885,
+        "workflowResultTokens": 1080,
+        "actualPlannerTokens": 3931,
+        "toolTokensReductionPct": 98.713,
+        "versusLegacyToolTrafficIncludingPlannerPct": 94.026
+      },
+      "freshCompileMs": {
+        "count": 3,
+        "p50": 24324.463,
+        "p95": 33985.48,
+        "max": 33985.48
+      },
+      "cachedCompileMs": {
+        "count": 37,
+        "p50": 0.056,
+        "p95": 0.098,
+        "max": 0.148
+      },
+      "executionMs": {
+        "count": 40,
+        "p50": 0.409,
+        "p95": 0.633,
+        "max": 0.718
+      },
+      "separateExecutionMs": {
+        "count": 40,
+        "p50": 0.072,
+        "p95": 0.123,
+        "max": 0.139
+      }
+    },
+    "repo-inventory": {
+      "cases": 40,
+      "exact": 40,
+      "freshPlans": 2,
+      "cachedPlans": 38,
+      "modelCalls": 2,
+      "repairs": 0,
+      "actualPlannerPromptTokens": 2478,
+      "actualPlannerCompletionTokens": 44,
+      "matched": {
+        "separateToolCalls": 80,
+        "workflowDispatches": 40,
+        "legacyBytes": 16880,
+        "workflowBytes": 4200,
+        "legacyToolTokens": 5600,
+        "workflowResultTokens": 1480,
+        "actualPlannerTokens": 2522,
+        "toolTokensReductionPct": 73.571,
+        "versusLegacyToolTrafficIncludingPlannerPct": 28.536
+      },
+      "freshCompileMs": {
+        "count": 2,
+        "p50": 23016.28,
+        "p95": 27819.538,
+        "max": 27819.538
+      },
+      "cachedCompileMs": {
+        "count": 38,
+        "p50": 0.036,
+        "p95": 0.093,
+        "max": 0.095
+      },
+      "executionMs": {
+        "count": 40,
+        "p50": 0.82,
+        "p95": 3.325,
+        "max": 7.736
+      },
+      "separateExecutionMs": {
+        "count": 40,
+        "p50": 0.837,
+        "p95": 2.327,
+        "max": 35.308
+      }
+    },
+    "repo-search": {
+      "cases": 40,
+      "exact": 40,
+      "freshPlans": 2,
+      "cachedPlans": 38,
+      "modelCalls": 2,
+      "repairs": 0,
+      "actualPlannerPromptTokens": 2485,
+      "actualPlannerCompletionTokens": 58,
+      "matched": {
+        "separateToolCalls": 40,
+        "workflowDispatches": 40,
+        "legacyBytes": 9060,
+        "workflowBytes": 5750,
+        "legacyToolTokens": 2940,
+        "workflowResultTokens": 1870,
+        "actualPlannerTokens": 2543,
+        "toolTokensReductionPct": 36.395,
+        "versusLegacyToolTrafficIncludingPlannerPct": -50.102
+      },
+      "freshCompileMs": {
+        "count": 2,
+        "p50": 25939.832,
+        "p95": 35890.307,
+        "max": 35890.307
+      },
+      "cachedCompileMs": {
+        "count": 38,
+        "p50": 0.05,
+        "p95": 0.094,
+        "max": 0.128
+      },
+      "executionMs": {
+        "count": 40,
+        "p50": 6.218,
+        "p95": 10.006,
+        "max": 11.537
+      },
+      "separateExecutionMs": {
+        "count": 40,
+        "p50": 6.264,
+        "p95": 12.745,
+        "max": 46.408
+      }
+    },
+    "source-review": {
+      "cases": 40,
+      "exact": 40,
+      "freshPlans": 2,
+      "cachedPlans": 38,
+      "modelCalls": 2,
+      "repairs": 0,
+      "actualPlannerPromptTokens": 2487,
+      "actualPlannerCompletionTokens": 34,
+      "matched": {
+        "separateToolCalls": 80,
+        "workflowDispatches": 40,
+        "legacyBytes": 239756,
+        "workflowBytes": 3550,
+        "legacyToolTokens": 108396,
+        "workflowResultTokens": 1230,
+        "actualPlannerTokens": 2521,
+        "toolTokensReductionPct": 98.865,
+        "versusLegacyToolTrafficIncludingPlannerPct": 96.54
+      },
+      "freshCompileMs": {
+        "count": 2,
+        "p50": 14380.195,
+        "p95": 39155.76,
+        "max": 39155.76
+      },
+      "cachedCompileMs": {
+        "count": 38,
+        "p50": 0.036,
+        "p95": 0.048,
+        "max": 0.053
+      },
+      "executionMs": {
+        "count": 40,
+        "p50": 1.396,
+        "p95": 2.039,
+        "max": 2.499
+      },
+      "separateExecutionMs": {
+        "count": 40,
+        "p50": 1.517,
+        "p95": 2.246,
+        "max": 40.445
+      }
+    },
+    "text-checksum": {
+      "cases": 40,
+      "exact": 40,
+      "freshPlans": 2,
+      "cachedPlans": 38,
+      "modelCalls": 3,
+      "repairs": 1,
+      "actualPlannerPromptTokens": 3764,
+      "actualPlannerCompletionTokens": 77,
+      "matched": {
+        "separateToolCalls": 40,
+        "workflowDispatches": 40,
+        "legacyBytes": 267985,
+        "workflowBytes": 3480,
+        "legacyToolTokens": 85576,
+        "workflowResultTokens": 2611,
+        "actualPlannerTokens": 3841,
+        "toolTokensReductionPct": 96.949,
+        "versusLegacyToolTrafficIncludingPlannerPct": 92.461
+      },
+      "freshCompileMs": {
+        "count": 2,
+        "p50": 20640.079,
+        "p95": 33779.216,
+        "max": 33779.216
+      },
+      "cachedCompileMs": {
+        "count": 38,
+        "p50": 0.027,
+        "p95": 0.049,
+        "max": 0.058
+      },
+      "executionMs": {
+        "count": 40,
+        "p50": 0.05,
+        "p95": 0.085,
+        "max": 0.187
+      },
+      "separateExecutionMs": {
+        "count": 40,
+        "p50": 0.076,
+        "p95": 0.111,
+        "max": 0.114
+      }
+    },
+    "text-comparison": {
+      "cases": 40,
+      "exact": 40,
+      "freshPlans": 2,
+      "cachedPlans": 38,
+      "modelCalls": 2,
+      "repairs": 0,
+      "actualPlannerPromptTokens": 2473,
+      "actualPlannerCompletionTokens": 62,
+      "matched": {
+        "separateToolCalls": 40,
+        "workflowDispatches": 40,
+        "legacyBytes": 531030,
+        "workflowBytes": 3600,
+        "legacyToolTokens": 166450,
+        "workflowResultTokens": 1200,
+        "actualPlannerTokens": 2535,
+        "toolTokensReductionPct": 99.279,
+        "versusLegacyToolTrafficIncludingPlannerPct": 97.756
+      },
+      "freshCompileMs": {
+        "count": 2,
+        "p50": 11730.085,
+        "p95": 13395.87,
+        "max": 13395.87
+      },
+      "cachedCompileMs": {
+        "count": 38,
+        "p50": 0.03,
+        "p95": 0.04,
+        "max": 0.049
+      },
+      "executionMs": {
+        "count": 40,
+        "p50": 0.079,
+        "p95": 0.098,
+        "max": 0.13
+      },
+      "separateExecutionMs": {
+        "count": 40,
+        "p50": 0.11,
+        "p95": 0.149,
+        "max": 0.262
+      }
+    },
+    "text-transformation": {
+      "cases": 40,
+      "exact": 40,
+      "freshPlans": 2,
+      "cachedPlans": 38,
+      "modelCalls": 2,
+      "repairs": 0,
+      "actualPlannerPromptTokens": 2477,
+      "actualPlannerCompletionTokens": 90,
+      "matched": {
+        "separateToolCalls": 80,
+        "workflowDispatches": 40,
+        "legacyBytes": 796235,
+        "workflowBytes": 2400,
+        "legacyToolTokens": 240135,
+        "workflowResultTokens": 1080,
+        "actualPlannerTokens": 2567,
+        "toolTokensReductionPct": 99.55,
+        "versusLegacyToolTrafficIncludingPlannerPct": 98.481
+      },
+      "freshCompileMs": {
+        "count": 2,
+        "p50": 25909.39,
+        "p95": 27612.525,
+        "max": 27612.525
+      },
+      "cachedCompileMs": {
+        "count": 38,
+        "p50": 0.033,
+        "p95": 0.04,
+        "max": 0.04
+      },
+      "executionMs": {
+        "count": 40,
+        "p50": 0.117,
+        "p95": 0.141,
+        "max": 0.201
+      },
+      "separateExecutionMs": {
+        "count": 40,
+        "p50": 0.169,
+        "p95": 0.224,
+        "max": 0.845
+      }
+    },
+    "time-pipeline": {
+      "cases": 40,
+      "exact": 40,
+      "freshPlans": 2,
+      "cachedPlans": 38,
+      "modelCalls": 2,
+      "repairs": 0,
+      "actualPlannerPromptTokens": 2483,
+      "actualPlannerCompletionTokens": 103,
+      "matched": {
+        "separateToolCalls": 80,
+        "workflowDispatches": 40,
+        "legacyBytes": 8150,
+        "workflowBytes": 910,
+        "legacyToolTokens": 3910,
+        "workflowResultTokens": 390,
+        "actualPlannerTokens": 2586,
+        "toolTokensReductionPct": 90.026,
+        "versusLegacyToolTrafficIncludingPlannerPct": 23.887
+      },
+      "freshCompileMs": {
+        "count": 2,
+        "p50": 26661.016,
+        "p95": 30751.135,
+        "max": 30751.135
+      },
+      "cachedCompileMs": {
+        "count": 38,
+        "p50": 0.035,
+        "p95": 0.058,
+        "max": 0.064
+      },
+      "executionMs": {
+        "count": 40,
+        "p50": 0.049,
+        "p95": 0.094,
+        "max": 0.203
+      },
+      "separateExecutionMs": {
+        "count": 40,
+        "p50": 0.076,
+        "p95": 0.129,
+        "max": 0.961
+      }
+    },
+    "timed-gate": {
+      "cases": 40,
+      "exact": 40,
+      "freshPlans": 3,
+      "cachedPlans": 37,
+      "modelCalls": 3,
+      "repairs": 0,
+      "actualPlannerPromptTokens": 3790,
+      "actualPlannerCompletionTokens": 315,
+      "matched": {
+        "separateToolCalls": 101,
+        "workflowDispatches": 40,
+        "legacyBytes": 9788,
+        "workflowBytes": 2457,
+        "legacyToolTokens": 3049,
+        "workflowResultTokens": 798,
+        "actualPlannerTokens": 4105,
+        "toolTokensReductionPct": 73.827,
+        "versusLegacyToolTrafficIncludingPlannerPct": -60.807
+      },
+      "freshCompileMs": {
+        "count": 3,
+        "p50": 67622.283,
+        "p95": 72826.692,
+        "max": 72826.692
+      },
+      "cachedCompileMs": {
+        "count": 37,
+        "p50": 0.059,
+        "p95": 0.088,
+        "max": 0.108
+      },
+      "executionMs": {
+        "count": 40,
+        "p50": 1.725,
+        "p95": 15.038,
+        "max": 15.604
+      },
+      "separateExecutionMs": {
+        "count": 40,
+        "p50": 1.132,
+        "p95": 4.835,
+        "max": 15.849
+      }
+    },
+    "unit-conversion": {
+      "cases": 40,
+      "exact": 40,
+      "freshPlans": 2,
+      "cachedPlans": 38,
+      "modelCalls": 3,
+      "repairs": 1,
+      "actualPlannerPromptTokens": 3756,
+      "actualPlannerCompletionTokens": 88,
+      "matched": {
+        "separateToolCalls": 40,
+        "workflowDispatches": 40,
+        "legacyBytes": 4184,
+        "workflowBytes": 1360,
+        "legacyToolTokens": 1904,
+        "workflowResultTokens": 840,
+        "actualPlannerTokens": 3844,
+        "toolTokensReductionPct": 55.882,
+        "versusLegacyToolTrafficIncludingPlannerPct": -146.008
+      },
+      "freshCompileMs": {
+        "count": 2,
+        "p50": 18965.059,
+        "p95": 26761.261,
+        "max": 26761.261
+      },
+      "cachedCompileMs": {
+        "count": 38,
+        "p50": 0.027,
+        "p95": 0.036,
+        "max": 0.037
+      },
+      "executionMs": {
+        "count": 40,
+        "p50": 0.028,
+        "p95": 0.039,
+        "max": 0.062
+      },
+      "separateExecutionMs": {
+        "count": 40,
+        "p50": 0.037,
+        "p95": 0.083,
+        "max": 0.157
+      }
+    }
+  },
+  "errors": [],
+  "limits": "Synthetic workload; separate executor is a correct tool replay, not live baseline model calls. Exact matched pairs only for transport. No energy or GPU inference speed comparison."
+}

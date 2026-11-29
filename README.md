@@ -11,6 +11,8 @@ Strata and engineered for long-running local development.**
 · [Reproducible results](RESULTS.md)
 · [Long-session architecture](docs/long-coding-sessions.md)
 · [Fast deterministic mode](docs/deterministic-runtime.md)
+· [Code Workflow: local agent tool library](docs/code-workflow.md)
+· [Code Workflow qualification: 1,000 use cases](reports/code-workflow-qualification-2026-11-29.md)
 
 </div>
 
@@ -28,6 +30,9 @@ Strata and engineered for long-running local development.**
   sessions, matrix retrieval and eight isolated specialist roles preserve project state.
 - **Tools without permanent tax:** FastMCP and NOEMA are request-scoped, supervised and
   kept off ordinary turns.
+- **Compose tools in code:** the local workflow library executes typed operations in one
+  call and returns only selected results. Conditional steps and durable schedules do not
+  require MCP.
 - **Reproducible when required:** a separate fast deterministic profile passed 19/19
   sampled-output hashes while the normal high-throughput profile remains the default.
 - **Evidence before claims:** 338 heavy inference requests, 60/60 combined quality checks,

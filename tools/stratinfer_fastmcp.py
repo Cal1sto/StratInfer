@@ -21,6 +21,7 @@ MEMORY_MAX_BYTES = int(os.environ.get("STRATINFER_MCP_MEMORY_MAX_BYTES", str(32 
 BASE_URL = os.environ.get("STRATINFER_BASE", "http://127.0.0.1:11441").rstrip("/")
 MAX_FILE_BYTES = 1_000_000
 MAX_RESULT_CHARS = 24_000
+WORKFLOW_ONLY = os.environ.get("STRATINFER_MCP_WORKFLOW_ONLY") == "1"
 
 base_parts = urlsplit(BASE_URL)
 if base_parts.scheme != "http" or base_parts.hostname not in {"127.0.0.1", "localhost", "::1"}:
@@ -33,6 +34,10 @@ mcp = FastMCP(
     instructions="Fast local tools for StratInfer coding agents. Workspace access is read-only and root-confined.",
     log_level="WARNING",
 )
+
+
+def _legacy_tool():
+    return (lambda function: function) if WORKFLOW_ONLY else mcp.tool()
 
 
 def _workspace_path(relative_path: str, *, require_file: bool = False) -> Path:
@@ -100,6 +105,37 @@ def _memory_connection() -> sqlite3.Connection:
 
 
 @mcp.tool()
+def code_workflow(request: dict[str, Any]) -> dict[str, Any]:
+    """Optional bridge to StratInfer Code Workflow. Try action=recipes or catalog; run a plan in one call."""
+    node = shutil.which("node")
+    if not node:
+        return {"ok": False, "error": {"code": "NODE_UNAVAILABLE", "message": "Node.js 24+ is required"}}
+    try:
+        body = json.dumps(request, ensure_ascii=False, allow_nan=False).encode("utf-8")
+    except (ValueError, TypeError, UnicodeError):
+        return {"ok": False, "error": {"code": "INVALID_JSON", "message": "Request must be valid UTF-8 JSON"}}
+    if len(body) > 256 * 1024:
+        return {"ok": False, "error": {"code": "INPUT_LIMIT", "message": "Request exceeds 256 KiB"}}
+    entry = Path(__file__).resolve().parents[1] / "services" / "code-workflow" / "cli.mjs"
+    try:
+        result = subprocess.run(
+            [node, str(entry), "--workspace", str(WORKSPACE)], input=body, capture_output=True,
+            cwd=WORKSPACE, timeout=15, check=False,
+            creationflags=subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0,
+        )
+    except subprocess.TimeoutExpired:
+        return {"ok": False, "error": {"code": "TIMEOUT", "message": "Workflow runner deadline exceeded"}}
+    except OSError:
+        return {"ok": False, "error": {"code": "RUNNER_UNAVAILABLE", "message": "Could not start workflow runner"}}
+    try:
+        if len(result.stdout) <= 16 * 1024 + 1:
+            return json.loads(result.stdout)
+    except (ValueError, UnicodeError):
+        pass
+    return {"ok": False, "error": {"code": "RUNNER_FAILED", "message": "Workflow runner returned an invalid result"}}
+
+
+@_legacy_tool()
 def runtime_snapshot() -> dict[str, Any]:
     """Return live StratInfer health and native MCP status."""
     started = time.perf_counter()
@@ -126,7 +162,7 @@ def runtime_snapshot() -> dict[str, Any]:
     }
 
 
-@mcp.tool()
+@_legacy_tool()
 def code_search(query: str, relative_path: str = ".", glob: str = "", max_results: int = 40) -> dict[str, Any]:
     """Search workspace text with ripgrep; paths cannot leave the configured root."""
     if not query or len(query) > 500:
@@ -158,7 +194,7 @@ def code_search(query: str, relative_path: str = ".", glob: str = "", max_result
     }
 
 
-@mcp.tool()
+@_legacy_tool()
 def file_read(relative_path: str, start_line: int = 1, max_lines: int = 200) -> dict[str, Any]:
     """Read a bounded UTF-8 text range from one workspace file."""
     if start_line < 1:
@@ -182,7 +218,7 @@ def file_read(relative_path: str, start_line: int = 1, max_lines: int = 200) -> 
     }
 
 
-@mcp.tool()
+@_legacy_tool()
 def git_status() -> dict[str, Any]:
     """Return branch and concise Git status for the configured workspace."""
     result = _run(["git", "status", "--short", "--branch"], timeout=5.0)
@@ -191,7 +227,7 @@ def git_status() -> dict[str, Any]:
     return {"workspace": str(WORKSPACE), "status": result.stdout.strip()}
 
 
-@mcp.tool()
+@_legacy_tool()
 def memory_remember(content: str, category: str = "note", importance: float = 0.5, tags: str = "") -> dict[str, Any]:
     """Store one durable coding-memory record in the configured SSD database."""
     content = content.strip()
@@ -218,7 +254,7 @@ def memory_remember(content: str, category: str = "note", importance: float = 0.
     return {"id": row["id"], "created_at": row["created_at"], "inserted": cursor.rowcount == 1, "sha256": digest}
 
 
-@mcp.tool()
+@_legacy_tool()
 def memory_recall(query: str, limit: int = 8) -> dict[str, Any]:
     """Recall relevant durable coding-memory records from the SSD database."""
     if len(query) > 500:
