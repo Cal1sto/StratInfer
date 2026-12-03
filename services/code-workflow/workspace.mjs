@@ -1,7 +1,10 @@
 import { open, lstat, opendir, realpath, rename, unlink } from "node:fs/promises";
 import { dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { createHash, randomUUID } from "node:crypto";
-import { operation } from "./runtime.mjs";
+import { operation, validateArgs, WorkflowError } from "./runtime.mjs";
+import { snapshotTools } from "./domain-contracts.mjs";
+import { domainOperations } from "./domain-operations.mjs";
+import { countWords, sliceScalars } from "./unicode.mjs";
 
 const maxRead = 128 * 1024;
 const maxEntries = 4096;
@@ -93,12 +96,60 @@ async function list(args, { workspace, signal }) {
   return { files: files.slice(0, limit), truncated };
 }
 
+async function readLines(path, context) {
+  const { buffer } = await readPrefix(context.workspace, path, maxRead, context.signal);
+  return decode(buffer).split(/\r?\n/);
+}
+
+async function readJson(path, context) {
+  const { buffer } = await readPrefix(context.workspace, path, maxRead, context.signal);
+  const data = JSON.parse(decode(buffer));
+  context.signal.throwIfAborted();
+  return data;
+}
+
+const snapshotOperations = Object.entries(snapshotTools).map(([id, profile]) => {
+  const definition = domainOperations.find(entry => entry.id === profile.op);
+  const args = { path: pathArg, ...Object.fromEntries(profile.controls.map(name => [name, { ...definition.args[name], optional: true }])) };
+  const description = profile.source === "text" ? `Read one local UTF-8 control paragraph at path. ${definition.description}` :
+    `Read a local JSON snapshot at path, then run ${profile.op} with its named fields. ${
+      profile.controls.length ? "Omit optional controls to keep the policy from the file. Only override parameters explicitly changed in the request. " : ""}${
+      profile.assertions?.length ? `${profile.assertions.join(", ")} may confirm the stored operand but cannot replace it. Decimal precision is not a scaling factor. ` : ""}${definition.description}`;
+  return operation(id, description, args, async ({ path, ...overrides }, context) => {
+    if (profile.source === "text") {
+      const { buffer } = await readPrefix(context.workspace, path, definition.args.text.max, context.signal);
+      const bound = { text: decode(buffer) };
+      validateArgs(bound, definition.args);
+      return definition.run(bound, context);
+    }
+    const data = await readJson(path, context);
+    if (!data || typeof data !== "object" || Array.isArray(data)) throw Error("A snapshot tool requires a JSON object");
+    for (const name of profile.assertions ?? []) if (Object.hasOwn(overrides, name) && !Object.is(overrides[name], data[name])) {
+      throw new WorkflowError("POLICY_CONFLICT", `The supplied ${name} contradicts the file. Omit ${name} to use the stored value. For an explicit replacement, compose the primitive with separate operands.`);
+    }
+    const bound = Object.fromEntries(Object.keys(definition.args).flatMap(name => Object.hasOwn(overrides, name) ? [[name, overrides[name]]] :
+      Object.hasOwn(data, name) ? [[name, data[name]]] : []));
+    validateArgs(bound, definition.args);
+    return definition.run(bound, context);
+  });
+});
+
 export const workspaceOperations = [
   operation("files.list", "List bounded workspace files; optional suffix", { path: { ...pathArg, optional: true }, limit: count(400), depth: count(8, 0), suffix: { type: "string", max: 32, optional: true } }, list),
   operation("files.read", "Read a line window from a UTF-8 workspace file", { path: pathArg, start: count(200_000), lines: count(800) }, async ({ path, start = 1, lines = 120 }, context) => {
-    const { buffer } = await readPrefix(context.workspace, path, maxRead, context.signal);
-    const source = decode(buffer).split(/\r?\n/);
+    const source = await readLines(path, context);
     return { start, totalLines: source.length, text: source.slice(start - 1, start - 1 + lines).join("\n") };
+  }),
+  operation("files.read_json", "Parse a bounded UTF-8 JSON workspace file and return the decoded value; its fields can be referenced directly",
+    { path: pathArg }, ({ path }, context) => readJson(path, context)),
+  ...snapshotOperations,
+  operation("files.excerpt", "Extract an exact UTF-8 line window as excerpt and report the full file's totalLines", { path: pathArg, start: { ...count(200_000), optional: false }, lines: { ...count(800), optional: false } }, async ({ path, start, lines }, context) => {
+    const source = await readLines(path, context);
+    return { excerpt: source.slice(start - 1, start - 1 + lines).join("\n"), totalLines: source.length };
+  }),
+  operation("files.measure_text", "Count contiguous Unicode letter/number groups as words; optional first N lines, totalLines always counts the full file", { path: pathArg, lines: count(800) }, async ({ path, lines }, context) => {
+    const source = await readLines(path, context);
+    return { words: countWords(source.slice(0, lines ?? source.length).join("\n")), totalLines: source.length };
   }),
   operation("files.search", "Search literal text in bounded UTF-8 workspace files", { path: { ...pathArg, optional: true }, query: { type: "string", max: 256 }, suffix: { type: "string", max: 32, optional: true }, limit: count(100) }, async ({ query, limit = 20, ...args }, context) => {
     if (!query || /[\r\n]/.test(query)) throw Error("Search requires a nonempty single-line literal");
@@ -119,7 +170,7 @@ export const workspaceOperations = [
         const at = line.indexOf(query);
         if (at < 0) continue;
         if (hits.length >= limit) return { hits, truncated: true, skipped };
-        hits.push({ path, line: index + 1, column: at + 1, snippet: line.slice(Math.max(0, at - 48), at + 256) });
+        hits.push({ path, line: index + 1, column: at + 1, snippet: sliceScalars(line, Math.max(0, at - 48), at + 256) });
       }
     }
     return { hits, truncated, skipped };
@@ -127,6 +178,10 @@ export const workspaceOperations = [
   operation("files.fingerprint", "SHA-256 and size of a small workspace artifact", { path: pathArg }, async ({ path }, context) => {
     const { buffer, size } = await readPrefix(context.workspace, path, maxRead, context.signal);
     return { bytes: size, sha256: sha256(buffer) };
+  }),
+  operation("files.provenance", "Original byte count, SHA-256 and full line count of the same UTF-8 file snapshot", { path: pathArg }, async ({ path }, context) => {
+    const { buffer } = await readPrefix(context.workspace, path, maxRead, context.signal);
+    return { bytes: buffer.length, sha256: sha256(buffer), totalLines: decode(buffer).split(/\r?\n/).length };
   }),
   operation("media.inspect", "Read PNG dimensions or a WAV format/data header without decoding", { path: pathArg }, async ({ path }, context) => {
     const { buffer, size } = await readPrefix(context.workspace, path, 64 * 1024, context.signal, true);

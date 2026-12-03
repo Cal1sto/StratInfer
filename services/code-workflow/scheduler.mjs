@@ -37,7 +37,7 @@ function prepare(workflow, config) {
       const selected = recipes.get(schedule.recipe), input = schedule.input ?? {};
       require(selected && input && !Array.isArray(input) && typeof input === "object" &&
         selected.inputs.every(key => has(input, key)) &&
-        Object.keys(input).every(key => selected.inputs.includes(key) || has(selected.defaults ?? {}, key)), "Unknown recipe or invalid recipe input");
+        Object.keys(input).every(key => selected.inputs.includes(key) || has(selected.defaults ?? {}, key) || selected.optional?.includes(key)), "Unknown recipe or invalid recipe input");
     }
     return { ...schedule, start, until, interval };
   });

@@ -1,12 +1,18 @@
 import { builtinOperations } from "./catalog.mjs";
+import { domainProfiles, gatedPreparation, snapshotTools } from "./domain-contracts.mjs";
 import { createRuntime, operation, WorkflowError } from "./runtime.mjs";
 import { workspaceOperations, workspaceWriteOperation } from "./workspace.mjs";
 
 const ref = path => ({ $ref: path });
 const step = (id, op, args) => ({ id, op, args });
-const recipe = (description, inputs, steps, result, defaults = {}) => ({
-  description, inputs, defaults, plan: { version: 1, steps, ...(result === undefined ? {} : { return: result }) },
+const recipe = (description, inputs, steps, result, defaults = {}, optional = []) => ({
+  description, inputs, defaults, optional, plan: { version: 1, steps, ...(result === undefined ? {} : { return: result }) },
 });
+function recipePlanFor(selected, supplied = []) {
+  const plan = structuredClone(selected.plan);
+  for (const key of selected.optional) if (supplied.includes(key)) plan.steps[0].args[key] = ref("input." + key);
+  return plan;
+}
 const library = new Map(Object.entries({
   "repo.inventory": recipe("Inventory a bounded repository slice", ["path"], [
     step("files", "files.list", { path: ref("input.path"), limit: ref("input.limit") }),
@@ -19,6 +25,15 @@ const library = new Map(Object.entries({
     step("file", "files.read", { path: ref("input.path"), lines: 600 }),
     step("markers", "code.todos", { text: ref("file.text") }),
   ], { totalLines: ref("file.totalLines"), markers: ref("markers") }),
+  "source.window": recipe("Read an exact line window and return the excerpt plus the full-file line count", ["path", "start", "lines"], [
+    step("file", "files.excerpt", { path: ref("input.path"), start: ref("input.start"), lines: ref("input.lines") }),
+  ]),
+  "source.word_count": recipe("Count Unicode words in the first N lines and report the full-file line count", ["path", "lines"], [
+    step("measure", "files.measure_text", { path: ref("input.path"), lines: ref("input.lines") }),
+  ]),
+  "artifact.provenance": recipe("Read original byte count, SHA-256 and total lines from one UTF-8 file snapshot", ["path"], [
+    step("provenance", "files.provenance", { path: ref("input.path") }),
+  ]),
   "docs.review": recipe("Markdown outline and links from the first 600 lines", ["path"], [
     step("file", "files.read", { path: ref("input.path"), lines: 600 }),
     step("heading", "docs.outline", { text: ref("file.text") }),
@@ -54,6 +69,14 @@ const library = new Map(Object.entries({
     step("match", "quality.equal", { left: ref("artifact.sha256"), right: ref("input.sha256") }),
     step("gate", "quality.require", { condition: ref("match"), message: "Artifact checksum does not match" }),
   ], { verified: ref("gate"), artifact: ref("artifact") }),
+  ...Object.fromEntries([...Object.values(domainProfiles), gatedPreparation].map(profile => {
+    const operationId = profile.gate ? "planning.frontier_review" : profile.op;
+    const [tool, spec] = Object.entries(snapshotTools).find(([, candidate]) => candidate.op === operationId);
+    const policy = (spec.controls.length ? "; omit controls to preserve the file policy" : "") +
+      (spec.assertions?.length ? `; ${spec.assertions.join(", ")} asserts the stored operand, never infer it from decimal places` : "");
+    return [profile.recipe, recipe(`Read the local snapshot and return ${JSON.stringify(profile.shape)} using ${tool}${policy}`,
+      ["path"], [step("result", tool, { path: ref("input.path") })], undefined, {}, spec.controls)];
+  })),
 }));
 
 function invalid(message) {
@@ -65,24 +88,25 @@ export function createWorkflow({ extensions = [], allowWrite = false, ...options
   return {
     ...runtime,
     recipes() {
-      return [...library].map(([id, { description, inputs, defaults }]) => ({
+      return [...library].map(([id, { description, inputs, defaults, optional }]) => ({
         id, description, inputs: [...inputs], ...(Object.keys(defaults).length ? { defaults: structuredClone(defaults) } : {}),
+        ...(optional.length ? { optional: [...optional] } : {}),
       }));
     },
-    recipePlan(name) {
+    recipePlan(name, supplied = []) {
       const selected = library.get(name);
       if (!selected) throw new WorkflowError("UNKNOWN_RECIPE", "Unknown workflow recipe");
-      return structuredClone(selected.plan);
+      return recipePlanFor(selected, supplied);
     },
     runRecipe(name, input = {}, options = {}) {
       const selected = library.get(name);
       if (!selected) throw new WorkflowError("UNKNOWN_RECIPE", "Unknown workflow recipe");
-      const allowed = [...selected.inputs, ...Object.keys(selected.defaults)];
+      const allowed = [...selected.inputs, ...Object.keys(selected.defaults), ...selected.optional];
       if (!input || typeof input !== "object" || Array.isArray(input) ||
           !Object.keys(input).every(key => allowed.includes(key)) || !selected.inputs.every(key => Object.hasOwn(input, key))) {
         invalid(`Recipe expects these inputs: ${selected.inputs.join(", ")}`);
       }
-      return runtime.run(selected.plan, { ...options, input: { ...selected.defaults, ...input } });
+      return runtime.run(recipePlanFor(selected, Object.keys(input)), { ...options, input: { ...selected.defaults, ...input } });
     },
     async dispatch(request) {
       const fields = {

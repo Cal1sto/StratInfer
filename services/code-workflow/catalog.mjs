@@ -2,6 +2,8 @@ import { createHash } from "node:crypto";
 import { isDeepStrictEqual } from "node:util";
 import { setTimeout as wait } from "node:timers/promises";
 import { operation } from "./runtime.mjs";
+import { countWords, sliceScalars } from "./unicode.mjs";
+import { domainOperations } from "./domain-operations.mjs";
 
 const text = { type: "string", max: 128 * 1024 };
 const field = { type: "string", max: 96 };
@@ -87,7 +89,7 @@ function outline(source) {
     }
     if (fence) continue;
     const heading = /^ {0,3}(#{1,6})[ \t]+(.+?)\s*$/.exec(line);
-    if (heading) headings.push({ line: index + 1, level: heading[1].length, title: heading[2].replace(/\s+#+$/, "").slice(0, 240) });
+    if (heading) headings.push({ line: index + 1, level: heading[1].length, title: sliceScalars(heading[2].replace(/\s+#+$/, ""), 0, 240) });
     if (headings.length >= 100) break;
   }
   return headings;
@@ -126,7 +128,7 @@ const unit = key => scales.get(key) ?? scales.get(unitAliases.get(key.trim().toL
 
 export const builtinOperations = [
   operation("text.measure", "Count words, lines and UTF-8 bytes", { text }, ({ text: source }) => ({
-    bytes: Buffer.byteLength(source), lines: source ? lineSplit(source).length : 0, words: (source.match(/[\p{L}\p{N}]+/gu) ?? []).length,
+    bytes: Buffer.byteLength(source), lines: source ? lineSplit(source).length : 0, words: countWords(source),
   })),
   operation("text.lines", "Select a line range from text", { text, start: integer(1, 200_000), count: integer(1, 1000) }, ({ text: source, start, count }) => lineSplit(source).slice(start - 1, start - 1 + count).join("\n")),
   operation("text.replace", "Replace a literal in memory; never edits a file", { text, find: field, replacement: text }, ({ text: source, find, replacement }) => {
@@ -141,8 +143,8 @@ export const builtinOperations = [
     return { equal: index === undefined, firstDifference: index === undefined ? null : index + 1, leftLines: leftLines.length, rightLines: rightLines.length };
   }),
   operation("docs.outline", "Extract Markdown ATX headings outside fenced blocks", { text }, ({ text: source }) => outline(source)),
-  operation("docs.references", "Extract at most 60 distinct HTTP(S) URLs; no fetch", { text }, ({ text: source }) => [...new Set((source.match(/https?:\/\/[^\s<>"')\]}]+/gu) ?? []).map(url => url.replace(/[.,;:!?]+$/, "").slice(0, 512)))].slice(0, 60)),
-  operation("code.todos", "Find TODO, FIXME and HACK markers in source text", { text }, ({ text: source }) => lineSplit(source).flatMap((line, index) => /\b(?:TODO|FIXME|HACK)\b/.test(line) ? [{ line: index + 1, text: line.trim().slice(0, 240) }] : []).slice(0, 80)),
+  operation("docs.references", "Extract at most 60 distinct HTTP(S) URLs; no fetch", { text }, ({ text: source }) => [...new Set((source.match(/https?:\/\/[^\s<>"')\]}]+/gu) ?? []).map(url => sliceScalars(url.replace(/[.,;:!?]+$/, ""), 0, 512)))].slice(0, 60)),
+  operation("code.todos", "Find TODO, FIXME and HACK markers in source text", { text }, ({ text: source }) => lineSplit(source).flatMap((line, index) => /\b(?:TODO|FIXME|HACK)\b/.test(line) ? [{ line: index + 1, text: sliceScalars(line.trim(), 0, 240) }] : []).slice(0, 80)),
   operation("code.inventory", "Count file extensions from a file inventory", { files: records }, ({ files }) => {
     const counts = new Map();
     for (const path of files) {
@@ -243,4 +245,5 @@ export const builtinOperations = [
     if (!condition) throw Error(message);
     return true;
   }),
+  ...domainOperations,
 ];

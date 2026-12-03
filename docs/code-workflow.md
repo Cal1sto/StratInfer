@@ -6,6 +6,14 @@ the process rather than being sent through the language model between operations
 The workflow returns only the values explicitly selected in the final projection.
 There is no inference call, network connection, or MCP server in the direct path.
 
+- [Handbook: compose, schedule, troubleshoot and maintain workflows](code-workflow-handbook.md)
+- [Complete reference: snippets, recipes and runnable workflows](code-workflow-reference.md)
+- [Qwen guide: select a capability and emit a compact draft](code-workflow-qwen-guide.md)
+- [Qwen learning design: verified reuse, training and qualification](code-workflow-qwen-learning.md)
+
+See the [seven-domain evaluation](code-workflow-domains.md) and
+[test protocol](code-workflow-test-protocol.md) for benchmark scope and reproduction.
+
 ## Use from the repository
 
 ```powershell
@@ -27,8 +35,8 @@ The service speaks the local OpenAI-compatible endpoint (by default
 `http://127.0.0.1:11441`) and does not enable native MCP for the planning call.
 
 ```powershell
-'{"action":"plan","request":"Lis le fichier path et propose un résumé de sa structure Markdown.","input":{"path":"README.md"}}' | node services/code-workflow/agent-cli.mjs
-'{"action":"run","request":"Calcule la somme de left et right, puis vérifie si elle atteint 8. Retourne seulement les champs sum et passed.","input":{"left":5,"right":3}}' | node services/code-workflow/agent-cli.mjs
+'{"action":"plan","request":"Read path and produce a Markdown outline.","input":{"path":"README.md"}}' | node services/code-workflow/agent-cli.mjs
+'{"action":"run","request":"Add left and right and check whether the sum reaches 8. Return only sum and passed.","input":{"left":5,"right":3}}' | node services/code-workflow/agent-cli.mjs
 ```
 
 - `plan` returns the validated plan or recipe binding, without running it.
@@ -134,6 +142,9 @@ node services/code-workflow/scheduler-cli.mjs --config schedules.json --state wo
   Scheduling is not exposed through the MCP compatibility facade.
 
 ## Coverage
+
+See the [coverage and measurement matrix](code-workflow-coverage.md) for
+what is native, delegable to explicitly approved MCP servers, or unmeasured.
 
 | Agent activity | Direct capabilities and recipes |
 |---|---|

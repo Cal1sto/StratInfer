@@ -167,7 +167,7 @@ test("the direct CLI returns a compact JSON response without MCP", () => {
   const call = input => spawnSync(process.execPath, [entry], { input, encoding: "utf8", timeout: 5000 });
   const catalog = call('{"action":"catalog","domain":"math","detail":true}');
   assert.equal(catalog.status, 0);
-  assert.equal(JSON.parse(catalog.stdout).result.length, 2);
+  assert.deepEqual(JSON.parse(catalog.stdout).result.map(item => item.id).sort(), ["math.compute", "math.convert", "math.scaled_ratio", "math.scaled_ratio_file"]);
   const invalid = call("not JSON");
   assert.equal(invalid.status, 1);
   assert.equal(JSON.parse(invalid.stdout).error.code, "INVALID_JSON");

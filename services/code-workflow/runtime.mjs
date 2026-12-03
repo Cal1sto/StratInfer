@@ -1,4 +1,5 @@
 import { setTimeout as wait } from "node:timers/promises";
+import { isWellFormedJsonText } from "./unicode.mjs";
 
 const maxInput = 256 * 1024;
 const maxIntermediate = 256 * 1024;
@@ -31,6 +32,7 @@ function json(value, depth = 0) {
 }
 
 function limit(value, maximum, code) {
+  require(isWellFormedJsonText(value), "Invalid Unicode in JSON; provide Unicode scalar text", "INVALID_UNICODE");
   const bytes = Buffer.byteLength(JSON.stringify(value));
   require(bytes <= maximum, `JSON limit exceeded (${bytes} > ${maximum} bytes); select or page results`, code);
   return bytes;
@@ -56,7 +58,7 @@ function walk(template, resolve, literal = false) {
   return Object.fromEntries(Object.entries(template).map(([key, value]) => [key, walk(value, resolve, literal)]));
 }
 
-function validateArgs(args, schema) {
+export function validateArgs(args, schema) {
   exact(args, Object.keys(schema), "operation arguments");
   for (const [key, rule] of Object.entries(schema)) {
     if (!has(args, key) && rule.optional) continue;
