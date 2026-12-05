@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "schedules": [
+    {
+      "id": "repo-review",
+      "at": "2030-01-01T08:00:00Z",
+      "everyMs": 900000,
+      "until": "2030-01-01T18:00:00Z",
+      "input": {"path": "README.md", "minimumWords": 50},
+      "plan": {
+        "version": 1,
+        "steps": [
+          {"id": "source", "op": "files.read", "args": {"path": {"$ref": "input.path"}, "lines": 250}},
+          {"id": "size", "op": "text.measure", "args": {"text": {"$ref": "source.text"}}},
+          {"id": "ready", "op": "logic.compare", "args": {"operator": "gte", "left": {"$ref": "size.words"}, "right": {"$ref": "input.minimumWords"}}},
+          {"id": "outline", "op": "docs.outline", "when": {"$ref": "ready"}, "afterMs": 100, "args": {"text": {"$ref": "source.text"}}}
+        ],
+        "return": {"ready": {"$ref": "ready"}, "words": {"$ref": "size.words"}, "headings": {"$ref": "outline"}}
+      }
+    }
+  ]
+}

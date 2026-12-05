@@ -1,0 +1,10 @@
+{
+  "name": "@stratinfer/code-workflow",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {".": "./index.mjs", "./scheduler": "./scheduler.mjs", "./planner": "./planner.mjs", "./mcp": "./mcp-adapter.mjs"},
+  "bin": {"stratinfer-workflow": "./cli.mjs", "stratinfer-scheduler": "./scheduler-cli.mjs", "stratinfer-agent-plan": "./agent-cli.mjs"},
+  "engines": {"node": ">=24"},
+  "scripts": {"test": "node --test", "bench": "node benchmark.mjs"}
+}

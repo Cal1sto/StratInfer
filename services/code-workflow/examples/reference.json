@@ -1,0 +1,5821 @@
+{
+  "version": 1,
+  "workflowVersion": 1,
+  "counts": {
+    "operation": 52,
+    "recipe": 22,
+    "workflow": 7,
+    "schedule": 1
+  },
+  "entries": [
+    {
+      "kind": "operation",
+      "id": "analysis.distribution",
+      "domain": "analysis",
+      "description": "Summarize fixed-point integer observations with count, min, max, median and number at or above threshold",
+      "args": {
+        "values": {
+          "type": "array",
+          "max": 512
+        },
+        "threshold": {
+          "type": "number",
+          "integer": true,
+          "min": -1000000000,
+          "max": 1000000000
+        }
+      },
+      "access": "read-only",
+      "request": {
+        "action": "run",
+        "plan": {
+          "version": 1,
+          "steps": [
+            {
+              "id": "result",
+              "op": "analysis.distribution",
+              "args": {
+                "values": [
+                  4,
+                  8,
+                  12,
+                  16
+                ],
+                "threshold": 8
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "count": 4,
+        "min": 4,
+        "max": 16,
+        "median": 10,
+        "atOrAbove": 3
+      },
+      "draft": {
+        "s": [
+          [
+            "analysis.distribution",
+            {
+              "values": [
+                4,
+                8,
+                12,
+                16
+              ],
+              "threshold": 8
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "operation",
+      "id": "analysis.distribution_file",
+      "domain": "analysis",
+      "description": "Read a local JSON snapshot at path, then run analysis.distribution with its named fields. Omit optional controls to keep the policy from the file. Only override parameters explicitly changed in the request. Summarize fixed-point integer observations with count, min, max, median and number at or above threshold",
+      "args": {
+        "path": {
+          "type": "string",
+          "max": 512
+        },
+        "threshold": {
+          "type": "number",
+          "integer": true,
+          "min": -1000000000,
+          "max": 1000000000,
+          "optional": true
+        }
+      },
+      "access": "read-only",
+      "request": {
+        "action": "run",
+        "plan": {
+          "version": 1,
+          "steps": [
+            {
+              "id": "result",
+              "op": "analysis.distribution_file",
+              "args": {
+                "path": "measurements.json",
+                "threshold": 12
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "count": 4,
+        "min": 4,
+        "max": 16,
+        "median": 10,
+        "atOrAbove": 2
+      },
+      "draft": {
+        "s": [
+          [
+            "analysis.distribution_file",
+            {
+              "path": "measurements.json",
+              "threshold": 12
+            }
+          ]
+        ]
+      },
+      "fixtures": {
+        "measurements.json": {
+          "values": [
+            4,
+            8,
+            12,
+            16
+          ],
+          "threshold": 8
+        }
+      }
+    },
+    {
+      "kind": "operation",
+      "id": "code.inventory",
+      "domain": "code",
+      "description": "Count file extensions from a file inventory",
+      "args": {
+        "files": {
+          "type": "array",
+          "max": 2000
+        }
+      },
+      "access": "read-only",
+      "request": {
+        "action": "run",
+        "plan": {
+          "version": 1,
+          "steps": [
+            {
+              "id": "result",
+              "op": "code.inventory",
+              "args": {
+                "files": [
+                  "README.md",
+                  "notes.json",
+                  "main.js"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "count": 3,
+        "extensions": {
+          "js": 1,
+          "json": 1,
+          "md": 1
+        }
+      },
+      "draft": {
+        "s": [
+          [
+            "code.inventory",
+            {
+              "files": [
+                "README.md",
+                "notes.json",
+                "main.js"
+              ]
+            }
+          ]
+        ]
+      },
+      "fixtures": {
+        "README.md": "# Field notes\n\n## Method\nSee https://example.com/field-notes.\nTODO: check the sample size.\n",
+        "notes.json": {
+          "count": 2,
+          "tags": [
+            "sample"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "operation",
+      "id": "code.todos",
+      "domain": "code",
+      "description": "Find TODO, FIXME and HACK markers in source text",
+      "args": {
+        "text": {
+          "type": "string",
+          "max": 131072
+        }
+      },
+      "access": "read-only",
+      "request": {
+        "action": "run",
+        "plan": {
+          "version": 1,
+          "steps": [
+            {
+              "id": "result",
+              "op": "code.todos",
+              "args": {
+                "text": "# Field notes\n\n## Method\nSee https://example.com/field-notes.\nTODO: check the sample size.\n"
+              }
+            }
+          ]
+        }
+      },
+      "expected": [
+        {
+          "line": 5,
+          "text": "TODO: check the sample size."
+        }
+      ],
+      "draft": {
+        "s": [
+          [
+            "code.todos",
+            {
+              "text": "# Field notes\n\n## Method\nSee https://example.com/field-notes.\nTODO: check the sample size.\n"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "operation",
+      "id": "data.column",
+      "domain": "data",
+      "description": "Extract one field; optionally convert strict numeric cells",
+      "args": {
+        "rows": {
+          "type": "array",
+          "max": 2000
+        },
+        "field": {
+          "type": "string",
+          "max": 96
+        },
+        "numeric": {
+          "type": "boolean",
+          "optional": true
+        }
+      },
+      "access": "read-only",
+      "request": {
+        "action": "run",
+        "plan": {
+          "version": 1,
+          "steps": [
+            {
+              "id": "result",
+              "op": "data.column",
+              "args": {
+                "rows": [
+                  {
+                    "score": "4"
+                  },
+                  {
+                    "score": "8"
+                  }
+                ],
+                "field": "score",
+                "numeric": true
+              }
+            }
+          ]
+        }
+      },
+      "expected": [
+        4,
+        8
+      ],
+      "draft": {
+        "s": [
+          [
+            "data.column",
+            {
+              "rows": [
+                {
+                  "score": "4"
+                },
+                {
+                  "score": "8"
+                }
+              ],
+              "field": "score",
+              "numeric": true
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "operation",
+      "id": "data.csv",
+      "domain": "data",
+      "description": "Parse delimited rows with quoted fields and a header",
+      "args": {
+        "text": {
+          "type": "string",
+          "max": 131072
+        },
+        "separator": {
+          "type": "string",
+          "enum": [
+            ",",
+            ";",
+            "\t"
+          ],
+          "optional": true
+        },
+        "limit": {
+          "type": "number",
+          "min": 1,
+          "max": 2000,
+          "optional": true,
+          "integer": true
+        }
+      },
+      "access": "read-only",
+      "request": {
+        "action": "run",
+        "plan": {
+          "version": 1,
+          "steps": [
+            {
+              "id": "result",
+              "op": "data.csv",
+              "args": {
+                "text": "item,score\nblue,4\nblue,8\nred,12\n"
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "columns": [
+          "item",
+          "score"
+        ],
+        "rows": [
+          {
+            "item": "blue",
+            "score": "4"
+          },
+          {
+            "item": "blue",
+            "score": "8"
+          },
+          {
+            "item": "red",
+            "score": "12"
+          }
+        ]
+      },
+      "draft": {
+        "s": [
+          [
+            "data.csv",
+            {
+              "text": "item,score\nblue,4\nblue,8\nred,12\n"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "operation",
+      "id": "data.filter",
+      "domain": "data",
+      "description": "Keep rows whose selected field equals a JSON value",
+      "args": {
+        "rows": {
+          "type": "array",
+          "max": 2000
+        },
+        "field": {
+          "type": "string",
+          "max": 96
+        },
+        "equals": {
+          "type": "json"
+        }
+      },
+      "access": "read-only",
+      "request": {
+        "action": "run",
+        "plan": {
+          "version": 1,
+          "steps": [
+            {
+              "id": "result",
+              "op": "data.filter",
+              "args": {
+                "rows": [
+                  {
+                    "item": "blue"
+                  },
+                  {
+                    "item": "red"
+                  }
+                ],
+                "field": "item",
+                "equals": "blue"
+              }
+            }
+          ]
+        }
+      },
+      "expected": [
+        {
+          "item": "blue"
+        }
+      ],
+      "draft": {
+        "s": [
+          [
+            "data.filter",
+            {
+              "rows": [
+                {
+                  "item": "blue"
+                },
+                {
+                  "item": "red"
+                }
+              ],
+              "field": "item",
+              "equals": "blue"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "operation",
+      "id": "data.frequency",
+      "domain": "data",
+      "description": "Count distinct scalar values without returning rows",
+      "args": {
+        "values": {
+          "type": "array",
+          "max": 2000
+        }
+      },
+      "access": "read-only",
+      "request": {
+        "action": "run",
+        "plan": {
+          "version": 1,
+          "steps": [
+            {
+              "id": "result",
+              "op": "data.frequency",
+              "args": {
+                "values": [
+                  "blue",
+                  "blue",
+                  "red"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "expected": [
+        {
+          "value": "blue",
+          "count": 2
+        },
+        {
+          "value": "red",
+          "count": 1
+        }
+      ],
+      "draft": {
+        "s": [
+          [
+            "data.frequency",
+            {
+              "values": [
+                "blue",
+                "blue",
+                "red"
+              ]
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "operation",
+      "id": "data.json",
+      "domain": "data",
+      "description": "Parse JSON text",
+      "args": {
+        "text": {
+          "type": "string",
+          "max": 131072
+        }
+      },
+      "access": "read-only",
+      "request": {
+        "action": "run",
+        "plan": {
+          "version": 1,
+          "steps": [
+            {
+              "id": "result",
+              "op": "data.json",
+              "args": {
+                "text": "{\"count\":2}"
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "count": 2
+      },
+      "draft": {
+        "s": [
+          [
+            "data.json",
+            {
+              "text": "{\"count\":2}"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "operation",
+      "id": "data.project",
+      "domain": "data",
+      "description": "Keep selected fields from rows",
+      "args": {
+        "rows": {
+          "type": "array",
+          "max": 2000
+        },
+        "fields": {
+          "type": "array",
+          "max": 32
+        }
+      },
+      "access": "read-only",
+      "request": {
+        "action": "run",
+        "plan": {
+          "version": 1,
+          "steps": [
+            {
+              "id": "result",
+              "op": "data.project",
+              "args": {
+                "rows": [
+                  {
+                    "name": "test",
+                    "score": 8
+                  }
+                ],
+                "fields": [
+                  "score"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "expected": [
+        {
+          "score": 8
+        }
+      ],
+      "draft": {
+        "s": [
+          [
+            "data.project",
+            {
+              "rows": [
+                {
+                  "name": "test",
+                  "score": 8
+                }
+              ],
+              "fields": [
+                "score"
+              ]
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "operation",
+      "id": "docs.outline",
+      "domain": "docs",
+      "description": "Extract Markdown ATX headings outside fenced blocks",
+      "args": {
+        "text": {
+          "type": "string",
+          "max": 131072
+        }
+      },
+      "access": "read-only",
+      "request": {
+        "action": "run",
+        "plan": {
+          "version": 1,
+          "steps": [
+            {
+              "id": "result",
+              "op": "docs.outline",
+              "args": {
+                "text": "# Field notes\n\n## Method\nSee https://example.com/field-notes.\nTODO: check the sample size.\n"
+              }
+            }
+          ]
+        }
+      },
+      "expected": [
+        {
+          "line": 1,
+          "level": 1,
+          "title": "Field notes"
+        },
+        {
+          "line": 3,
+          "level": 2,
+          "title": "Method"
+        }
+      ],
+      "draft": {
+        "s": [
+          [
+            "docs.outline",
+            {
+              "text": "# Field notes\n\n## Method\nSee https://example.com/field-notes.\nTODO: check the sample size.\n"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "operation",
+      "id": "docs.references",
+      "domain": "docs",
+      "description": "Extract at most 60 distinct HTTP(S) URLs; no fetch",
+      "args": {
+        "text": {
+          "type": "string",
+          "max": 131072
+        }
+      },
+      "access": "read-only",
+      "request": {
+        "action": "run",
+        "plan": {
+          "version": 1,
+          "steps": [
+            {
+              "id": "result",
+              "op": "docs.references",
+              "args": {
+                "text": "# Field notes\n\n## Method\nSee https://example.com/field-notes.\nTODO: check the sample size.\n"
+              }
+            }
+          ]
+        }
+      },
+      "expected": [
+        "https://example.com/field-notes"
+      ],
+      "draft": {
+        "s": [
+          [
+            "docs.references",
+            {
+              "text": "# Field notes\n\n## Method\nSee https://example.com/field-notes.\nTODO: check the sample size.\n"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "operation",
+      "id": "files.excerpt",
+      "domain": "files",
+      "description": "Extract an exact UTF-8 line window as excerpt and report the full file's totalLines",
+      "args": {
+        "path": {
+          "type": "string",
+          "max": 512
+        },
+        "start": {
+          "type": "number",
+          "integer": true,
+          "min": 1,
+          "max": 200000,
+          "optional": false
+        },
+        "lines": {
+          "type": "number",
+          "integer": true,
+          "min": 1,
+          "max": 800,
+          "optional": false
+        }
+      },
+      "access": "read-only",
+      "request": {
+        "action": "run",
+        "plan": {
+          "version": 1,
+          "steps": [
+            {
+              "id": "result",
+              "op": "files.excerpt",
+              "args": {
+                "path": "README.md",
+                "start": 3,
+                "lines": 2
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "excerpt": "## Method\nSee https://example.com/field-notes.",
+        "totalLines": 6
+      },
+      "draft": {
+        "s": [
+          [
+            "files.excerpt",
+            {
+              "path": "README.md",
+              "start": 3,
+              "lines": 2
+            }
+          ]
+        ]
+      },
+      "fixtures": {
+        "README.md": "# Field notes\n\n## Method\nSee https://example.com/field-notes.\nTODO: check the sample size.\n"
+      }
+    },
+    {
+      "kind": "operation",
+      "id": "files.fingerprint",
+      "domain": "files",
+      "description": "SHA-256 and size of a small workspace artifact",
+      "args": {
+        "path": {
+          "type": "string",
+          "max": 512
+        }
+      },
+      "access": "read-only",
+      "request": {
+        "action": "run",
+        "plan": {
+          "version": 1,
+          "steps": [
+            {
+              "id": "result",
+              "op": "files.fingerprint",
+              "args": {
+                "path": "README.md"
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "bytes": 91,
+        "sha256": "1c473a0c3dd67cba42afd312f77fe2142d08659b4b4c6b1ad19a1ea379b49f18"
+      },
+      "draft": {
+        "s": [
+          [
+            "files.fingerprint",
+            {
+              "path": "README.md"
+            }
+          ]
+        ]
+      },
+      "fixtures": {
+        "README.md": "# Field notes\n\n## Method\nSee https://example.com/field-notes.\nTODO: check the sample size.\n"
+      }
+    },
+    {
+      "kind": "operation",
+      "id": "files.list",
+      "domain": "files",
+      "description": "List bounded workspace files; optional suffix",
+      "args": {
+        "path": {
+          "type": "string",
+          "max": 512,
+          "optional": true
+        },
+        "limit": {
+          "type": "number",
+          "integer": true,
+          "min": 1,
+          "max": 400,
+          "optional": true
+        },
+        "depth": {
+          "type": "number",
+          "integer": true,
+          "min": 0,
+          "max": 8,
+          "optional": true
+        },
+        "suffix": {
+          "type": "string",
+          "max": 32,
+          "optional": true
+        }
+      },
+      "access": "read-only",
+      "request": {
+        "action": "run",
+        "plan": {
+          "version": 1,
+          "steps": [
+            {
+              "id": "result",
+              "op": "files.list",
+              "args": {
+                "path": ".",
+                "suffix": ".md"
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "files": [
+          "README.md"
+        ],
+        "truncated": false
+      },
+      "draft": {
+        "s": [
+          [
+            "files.list",
+            {
+              "path": ".",
+              "suffix": ".md"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "operation",
+      "id": "files.measure_text",
+      "domain": "files",
+      "description": "Count contiguous Unicode letter/number groups as words; optional first N lines, totalLines always counts the full file",
+      "args": {
+        "path": {
+          "type": "string",
+          "max": 512
+        },
+        "lines": {
+          "type": "number",
+          "integer": true,
+          "min": 1,
+          "max": 800,
+          "optional": true
+        }
+      },
+      "access": "read-only",
+      "request": {
+        "action": "run",
+        "plan": {
+          "version": 1,
+          "steps": [
+            {
+              "id": "result",
+              "op": "files.measure_text",
+              "args": {
+                "path": "README.md",
+                "lines": 3
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "words": 3,
+        "totalLines": 6
+      },
+      "draft": {
+        "s": [
+          [
+            "files.measure_text",
+            {
+              "path": "README.md",
+              "lines": 3
+            }
+          ]
+        ]
+      },
+      "fixtures": {
+        "README.md": "# Field notes\n\n## Method\nSee https://example.com/field-notes.\nTODO: check the sample size.\n"
+      }
+    },
+    {
+      "kind": "operation",
+      "id": "files.provenance",
+      "domain": "files",
+      "description": "Original byte count, SHA-256 and full line count of the same UTF-8 file snapshot",
+      "args": {
+        "path": {
+          "type": "string",
+          "max": 512
+        }
+      },
+      "access": "read-only",
+      "request": {
+        "action": "run",
+        "plan": {
+          "version": 1,
+          "steps": [
+            {
+              "id": "result",
+              "op": "files.provenance",
+              "args": {
+                "path": "README.md"
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "bytes": 91,
+        "sha256": "1c473a0c3dd67cba42afd312f77fe2142d08659b4b4c6b1ad19a1ea379b49f18",
+        "totalLines": 6
+      },
+      "draft": {
+        "s": [
+          [
+            "files.provenance",
+            {
+              "path": "README.md"
+            }
+          ]
+        ]
+      },
+      "fixtures": {
+        "README.md": "# Field notes\n\n## Method\nSee https://example.com/field-notes.\nTODO: check the sample size.\n"
+      }
+    },
+    {
+      "kind": "operation",
+      "id": "files.read",
+      "domain": "files",
+      "description": "Read a line window from a UTF-8 workspace file",
+      "args": {
+        "path": {
+          "type": "string",
+          "max": 512
+        },
+        "start": {
+          "type": "number",
+          "integer": true,
+          "min": 1,
+          "max": 200000,
+          "optional": true
+        },
+        "lines": {
+          "type": "number",
+          "integer": true,
+          "min": 1,
+          "max": 800,
+          "optional": true
+        }
+      },
+      "access": "read-only",
+      "request": {
+        "action": "run",
+        "plan": {
+          "version": 1,
+          "steps": [
+            {
+              "id": "result",
+              "op": "files.read",
+              "args": {
+                "path": "README.md",
+                "start": 1,
+                "lines": 4
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "start": 1,
+        "totalLines": 6,
+        "text": "# Field notes\n\n## Method\nSee https://example.com/field-notes."
+      },
+      "draft": {
+        "s": [
+          [
+            "files.read",
+            {
+              "path": "README.md",
+              "start": 1,
+              "lines": 4
+            }
+          ]
+        ]
+      },
+      "fixtures": {
+        "README.md": "# Field notes\n\n## Method\nSee https://example.com/field-notes.\nTODO: check the sample size.\n"
+      }
+    },
+    {
+      "kind": "operation",
+      "id": "files.read_json",
+      "domain": "files",
+      "description": "Parse a bounded UTF-8 JSON workspace file and return the decoded value; its fields can be referenced directly",
+      "args": {
+        "path": {
+          "type": "string",
+          "max": 512
+        }
+      },
+      "access": "read-only",
+      "request": {
+        "action": "run",
+        "plan": {
+          "version": 1,
+          "steps": [
+            {
+              "id": "result",
+              "op": "files.read_json",
+              "args": {
+                "path": "notes.json"
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "count": 2,
+        "tags": [
+          "sample"
+        ]
+      },
+      "draft": {
+        "s": [
+          [
+            "files.read_json",
+            {
+              "path": "notes.json"
+            }
+          ]
+        ]
+      },
+      "fixtures": {
+        "notes.json": {
+          "count": 2,
+          "tags": [
+            "sample"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "operation",
+      "id": "files.search",
+      "domain": "files",
+      "description": "Search literal text in bounded UTF-8 workspace files",
+      "args": {
+        "path": {
+          "type": "string",
+          "max": 512,
+          "optional": true
+        },
+        "query": {
+          "type": "string",
+          "max": 256
+        },
+        "suffix": {
+          "type": "string",
+          "max": 32,
+          "optional": true
+        },
+        "limit": {
+          "type": "number",
+          "integer": true,
+          "min": 1,
+          "max": 100,
+          "optional": true
+        }
+      },
+      "access": "read-only",
+      "request": {
+        "action": "run",
+        "plan": {
+          "version": 1,
+          "steps": [
+            {
+              "id": "result",
+              "op": "files.search",
+              "args": {
+                "path": ".",
+                "suffix": ".md",
+                "query": "sample"
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "hits": [
+          {
+            "path": "README.md",
+            "line": 5,
+            "column": 17,
+            "snippet": "TODO: check the sample size."
+          }
+        ],
+        "truncated": false,
+        "skipped": 0
+      },
+      "draft": {
+        "s": [
+          [
+            "files.search",
+            {
+              "path": ".",
+              "suffix": ".md",
+              "query": "sample"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "operation",
+      "id": "files.write_text",
+      "domain": "files",
+      "description": "Replace an existing text file only if its expected SHA-256 matches",
+      "args": {
+        "path": {
+          "type": "string",
+          "max": 512
+        },
+        "text": {
+          "type": "string",
+          "max": 131072
+        },
+        "expectedSha256": {
+          "type": "string",
+          "max": 64
+        }
+      },
+      "access": "host-write-opt-in",
+      "request": {
+        "action": "run",
+        "plan": {
+          "version": 1,
+          "steps": [
+            {
+              "id": "result",
+              "op": "files.write_text",
+              "args": {
+                "path": "scratch.txt",
+                "text": "approved revision\n",
+                "expectedSha256": "931276c2599cc75eff63cbe7a2980ef11e72341ccdda4fcc8b4ee87fe9c5a254"
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "changed": true,
+        "sha256": "ab21c187494a95b42d9a74e4cf29a38a1a31de68ba7240448f7f619296e966b5",
+        "bytes": 18
+      },
+      "fixtures": {
+        "scratch.txt": "approved draft\n"
+      }
+    },
+    {
+      "kind": "operation",
+      "id": "integrity.sha256",
+      "domain": "integrity",
+      "description": "Compute SHA-256 of UTF-8 text",
+      "args": {
+        "text": {
+          "type": "string",
+          "max": 131072
+        }
+      },
+      "access": "read-only",
+      "request": {
+        "action": "run",
+        "plan": {
+          "version": 1,
+          "steps": [
+            {
+              "id": "result",
+              "op": "integrity.sha256",
+              "args": {
+                "text": "# Field notes\n\n## Method\nSee https://example.com/field-notes.\nTODO: check the sample size.\n"
+              }
+            }
+          ]
+        }
+      },
+      "expected": "1c473a0c3dd67cba42afd312f77fe2142d08659b4b4c6b1ad19a1ea379b49f18",
+      "draft": {
+        "s": [
+          [
+            "integrity.sha256",
+            {
+              "text": "# Field notes\n\n## Method\nSee https://example.com/field-notes.\nTODO: check the sample size.\n"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "operation",
+      "id": "logic.all",
+      "domain": "logic",
+      "description": "True if all Boolean conditions hold",
+      "args": {
+        "values": {
+          "type": "array",
+          "max": 2000
+        }
+      },
+      "access": "read-only",
+      "request": {
+        "action": "run",
+        "plan": {
+          "version": 1,
+          "steps": [
+            {
+              "id": "result",
+              "op": "logic.all",
+              "args": {
+                "values": [
+                  true,
+                  false
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "expected": false,
+      "draft": {
+        "s": [
+          [
+            "logic.all",
+            {
+              "values": [
+                true,
+                false
+              ]
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "operation",
+      "id": "logic.any",
+      "domain": "logic",
+      "description": "True if at least one Boolean condition holds",
+      "args": {
+        "values": {
+          "type": "array",
+          "max": 2000
+        }
+      },
+      "access": "read-only",
+      "request": {
+        "action": "run",
+        "plan": {
+          "version": 1,
+          "steps": [
+            {
+              "id": "result",
+              "op": "logic.any",
+              "args": {
+                "values": [
+                  false,
+                  true
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "expected": true,
+      "draft": {
+        "s": [
+          [
+            "logic.any",
+            {
+              "values": [
+                false,
+                true
+              ]
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "operation",
+      "id": "logic.compare",
+      "domain": "logic",
+      "description": "Compare exact JSON values or order finite numbers",
+      "args": {
+        "left": {
+          "type": "json"
+        },
+        "right": {
+          "type": "json"
+        },
+        "operator": {
+          "type": "string",
+          "enum": [
+            "eq",
+            "ne",
+            "lt",
+            "lte",
+            "gt",
+            "gte"
+          ]
+        }
+      },
+      "access": "read-only",
+      "request": {
+        "action": "run",
+        "plan": {
+          "version": 1,
+          "steps": [
+            {
+              "id": "result",
+              "op": "logic.compare",
+              "args": {
+                "left": 8,
+                "right": 12,
+                "operator": "lt"
+              }
+            }
+          ]
+        }
+      },
+      "expected": true,
+      "draft": {
+        "s": [
+          [
+            "logic.compare",
+            {
+              "left": 8,
+              "right": 12,
+              "operator": "lt"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "operation",
+      "id": "logic.not",
+      "domain": "logic",
+      "description": "Invert a Boolean condition for an alternate branch",
+      "args": {
+        "value": {
+          "type": "boolean"
+        }
+      },
+      "access": "read-only",
+      "request": {
+        "action": "run",
+        "plan": {
+          "version": 1,
+          "steps": [
+            {
+              "id": "result",
+              "op": "logic.not",
+              "args": {
+                "value": false
+              }
+            }
+          ]
+        }
+      },
+      "expected": true,
+      "draft": {
+        "s": [
+          [
+            "logic.not",
+            {
+              "value": false
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "operation",
+      "id": "math.compute",
+      "domain": "math",
+      "description": "Evaluate bounded explicit arithmetic; no expression execution",
+      "args": {
+        "left": {
+          "type": "number"
+        },
+        "right": {
+          "type": "number"
+        },
+        "operator": {
+          "type": "string",
+          "enum": [
+            "add",
+            "subtract",
+            "multiply",
+            "divide",
+            "power"
+          ]
+        }
+      },
+      "access": "read-only",
+      "request": {
+        "action": "run",
+        "plan": {
+          "version": 1,
+          "steps": [
+            {
+              "id": "result",
+              "op": "math.compute",
+              "args": {
+                "left": 7,
+                "right": 8,
+                "operator": "add"
+              }
+            }
+          ]
+        }
+      },
+      "expected": 15,
+      "draft": {
+        "s": [
+          [
+            "math.compute",
+            {
+              "left": 7,
+              "right": 8,
+              "operator": "add"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "operation",
+      "id": "math.convert",
+      "domain": "math",
+      "description": "Convert length, mass, time or decimal/binary storage units",
+      "args": {
+        "value": {
+          "type": "number"
+        },
+        "from": {
+          "type": "string",
+          "max": 96
+        },
+        "to": {
+          "type": "string",
+          "max": 96
+        }
+      },
+      "access": "read-only",
+      "request": {
+        "action": "run",
+        "plan": {
+          "version": 1,
+          "steps": [
+            {
+              "id": "result",
+              "op": "math.convert",
+              "args": {
+                "value": 2,
+                "from": "min",
+                "to": "s"
+              }
+            }
+          ]
+        }
+      },
+      "expected": 120,
+      "draft": {
+        "s": [
+          [
+            "math.convert",
+            {
+              "value": 2,
+              "from": "min",
+              "to": "s"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "operation",
+      "id": "math.scaled_ratio",
+      "domain": "math",
+      "description": "Return {value} as fixed decimal string for numerator times scale divided by positive denominator, nearest ties away from zero",
+      "args": {
+        "numerator": {
+          "type": "number",
+          "integer": true,
+          "min": -9007199254740991,
+          "max": 9007199254740991
+        },
+        "denominator": {
+          "type": "number",
+          "integer": true,
+          "min": 1,
+          "max": 9007199254740991
+        },
+        "scale": {
+          "type": "number",
+          "integer": true,
+          "min": 1,
+          "max": 1000000
+        },
+        "places": {
+          "type": "number",
+          "integer": true,
+          "min": 0,
+          "max": 8
+        }
+      },
+      "access": "read-only",
+      "request": {
+        "action": "run",
+        "plan": {
+          "version": 1,
+          "steps": [
+            {
+              "id": "result",
+              "op": "math.scaled_ratio",
+              "args": {
+                "numerator": 7,
+                "denominator": 8,
+                "scale": 100,
+                "places": 1
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "value": "87.5"
+      },
+      "draft": {
+        "s": [
+          [
+            "math.scaled_ratio",
+            {
+              "numerator": 7,
+              "denominator": 8,
+              "scale": 100,
+              "places": 1
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "operation",
+      "id": "math.scaled_ratio_file",
+      "domain": "math",
+      "description": "Read a local JSON snapshot at path, then run math.scaled_ratio with its named fields. Omit optional controls to keep the policy from the file. Only override parameters explicitly changed in the request. scale may confirm the stored operand but cannot replace it. Decimal precision is not a scaling factor. Return {value} as fixed decimal string for numerator times scale divided by positive denominator, nearest ties away from zero",
+      "args": {
+        "path": {
+          "type": "string",
+          "max": 512
+        },
+        "scale": {
+          "type": "number",
+          "integer": true,
+          "min": 1,
+          "max": 1000000,
+          "optional": true
+        },
+        "places": {
+          "type": "number",
+          "integer": true,
+          "min": 0,
+          "max": 8,
+          "optional": true
+        }
+      },
+      "access": "read-only",
+      "request": {
+        "action": "run",
+        "plan": {
+          "version": 1,
+          "steps": [
+            {
+              "id": "result",
+              "op": "math.scaled_ratio_file",
+              "args": {
+                "path": "budget.json",
+                "scale": 100,
+                "places": 2
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "value": "87.50"
+      },
+      "draft": {
+        "s": [
+          [
+            "math.scaled_ratio_file",
+            {
+              "path": "budget.json",
+              "scale": 100,
+              "places": 2
+            }
+          ]
+        ]
+      },
+      "fixtures": {
+        "budget.json": {
+          "numerator": 7,
+          "denominator": 8,
+          "scale": 100,
+          "places": 1
+        }
+      }
+    },
+    {
+      "kind": "operation",
+      "id": "media.inspect",
+      "domain": "media",
+      "description": "Read PNG dimensions or a WAV format/data header without decoding",
+      "args": {
+        "path": {
+          "type": "string",
+          "max": 512
+        }
+      },
+      "access": "read-only",
+      "request": {
+        "action": "run",
+        "plan": {
+          "version": 1,
+          "steps": [
+            {
+              "id": "result",
+              "op": "media.inspect",
+              "args": {
+                "path": "cover.png"
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "format": "png",
+        "width": 1,
+        "height": 1,
+        "bits": 8,
+        "bytes": 68
+      },
+      "draft": {
+        "s": [
+          [
+            "media.inspect",
+            {
+              "path": "cover.png"
+            }
+          ]
+        ]
+      },
+      "fixtures": {
+        "cover.png": {
+          "format": "PNG",
+          "width": 1,
+          "height": 1
+        }
+      }
+    },
+    {
+      "kind": "operation",
+      "id": "os.debian_metadata",
+      "domain": "os",
+      "description": "Inspect one Debian package control paragraph offline, returning package, version, architecture, installedKiB, depends and preDepends",
+      "args": {
+        "text": {
+          "type": "string",
+          "max": 16384
+        }
+      },
+      "access": "read-only",
+      "request": {
+        "action": "run",
+        "plan": {
+          "version": 1,
+          "steps": [
+            {
+              "id": "result",
+              "op": "os.debian_metadata",
+              "args": {
+                "text": "Package: sample\nVersion: 1.2\nArchitecture: amd64\nInstalled-Size: 64\nDepends: base,\n helper\n"
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "package": "sample",
+        "version": "1.2",
+        "architecture": "amd64",
+        "installedKiB": 64,
+        "depends": "base, helper",
+        "preDepends": ""
+      },
+      "draft": {
+        "s": [
+          [
+            "os.debian_metadata",
+            {
+              "text": "Package: sample\nVersion: 1.2\nArchitecture: amd64\nInstalled-Size: 64\nDepends: base,\n helper\n"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "operation",
+      "id": "os.debian_metadata_file",
+      "domain": "os",
+      "description": "Read one local UTF-8 control paragraph at path. Inspect one Debian package control paragraph offline, returning package, version, architecture, installedKiB, depends and preDepends",
+      "args": {
+        "path": {
+          "type": "string",
+          "max": 512
+        }
+      },
+      "access": "read-only",
+      "request": {
+        "action": "run",
+        "plan": {
+          "version": 1,
+          "steps": [
+            {
+              "id": "result",
+              "op": "os.debian_metadata_file",
+              "args": {
+                "path": "primary.control"
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "package": "sample",
+        "version": "1.2",
+        "architecture": "amd64",
+        "installedKiB": 64,
+        "depends": "base, helper",
+        "preDepends": ""
+      },
+      "draft": {
+        "s": [
+          [
+            "os.debian_metadata_file",
+            {
+              "path": "primary.control"
+            }
+          ]
+        ]
+      },
+      "fixtures": {
+        "primary.control": "Package: sample\nVersion: 1.2\nArchitecture: amd64\nInstalled-Size: 64\nDepends: base,\n helper\n"
+      }
+    },
+    {
+      "kind": "operation",
+      "id": "planning.frontier",
+      "domain": "planning",
+      "description": "Find dependency-ready tasks and sorted remaining layers from a task graph plus completed task IDs",
+      "args": {
+        "tasks": {
+          "type": "array",
+          "max": 128
+        },
+        "completed": {
+          "type": "array",
+          "max": 128
+        }
+      },
+      "access": "read-only",
+      "request": {
+        "action": "run",
+        "plan": {
+          "version": 1,
+          "steps": [
+            {
+              "id": "result",
+              "op": "planning.frontier",
+              "args": {
+                "tasks": [
+                  {
+                    "id": "spec",
+                    "dependsOn": []
+                  },
+                  {
+                    "id": "build",
+                    "dependsOn": [
+                      "spec"
+                    ]
+                  },
+                  {
+                    "id": "review",
+                    "dependsOn": [
+                      "build"
+                    ]
+                  }
+                ],
+                "completed": [
+                  "spec"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "ready": [
+          "build"
+        ],
+        "layers": [
+          [
+            "build"
+          ],
+          [
+            "review"
+          ]
+        ],
+        "remaining": 2
+      },
+      "draft": {
+        "s": [
+          [
+            "planning.frontier",
+            {
+              "tasks": [
+                {
+                  "id": "spec",
+                  "dependsOn": []
+                },
+                {
+                  "id": "build",
+                  "dependsOn": [
+                    "spec"
+                  ]
+                },
+                {
+                  "id": "review",
+                  "dependsOn": [
+                    "build"
+                  ]
+                }
+              ],
+              "completed": [
+                "spec"
+              ]
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "operation",
+      "id": "planning.frontier_file",
+      "domain": "planning",
+      "description": "Read a local JSON snapshot at path, then run planning.frontier with its named fields. Find dependency-ready tasks and sorted remaining layers from a task graph plus completed task IDs",
+      "args": {
+        "path": {
+          "type": "string",
+          "max": 512
+        }
+      },
+      "access": "read-only",
+      "request": {
+        "action": "run",
+        "plan": {
+          "version": 1,
+          "steps": [
+            {
+              "id": "result",
+              "op": "planning.frontier_file",
+              "args": {
+                "path": "tasks.json"
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "ready": [
+          "build"
+        ],
+        "layers": [
+          [
+            "build"
+          ],
+          [
+            "review"
+          ]
+        ],
+        "remaining": 2
+      },
+      "draft": {
+        "s": [
+          [
+            "planning.frontier_file",
+            {
+              "path": "tasks.json"
+            }
+          ]
+        ]
+      },
+      "fixtures": {
+        "tasks.json": {
+          "tasks": [
+            {
+              "id": "spec",
+              "dependsOn": []
+            },
+            {
+              "id": "build",
+              "dependsOn": [
+                "spec"
+              ]
+            },
+            {
+              "id": "review",
+              "dependsOn": [
+                "build"
+              ]
+            }
+          ],
+          "completed": [
+            "spec"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "operation",
+      "id": "planning.frontier_review",
+      "domain": "planning",
+      "description": "Return the dependency frontier, sorted layers, remaining count and needsReview when remaining exceeds reviewAbove",
+      "args": {
+        "tasks": {
+          "type": "array",
+          "max": 128
+        },
+        "completed": {
+          "type": "array",
+          "max": 128
+        },
+        "reviewAbove": {
+          "type": "number",
+          "integer": true,
+          "min": 0,
+          "max": 128
+        }
+      },
+      "access": "read-only",
+      "request": {
+        "action": "run",
+        "plan": {
+          "version": 1,
+          "steps": [
+            {
+              "id": "result",
+              "op": "planning.frontier_review",
+              "args": {
+                "tasks": [
+                  {
+                    "id": "spec",
+                    "dependsOn": []
+                  },
+                  {
+                    "id": "build",
+                    "dependsOn": [
+                      "spec"
+                    ]
+                  },
+                  {
+                    "id": "review",
+                    "dependsOn": [
+                      "build"
+                    ]
+                  }
+                ],
+                "completed": [
+                  "spec"
+                ],
+                "reviewAbove": 1
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "ready": [
+          "build"
+        ],
+        "layers": [
+          [
+            "build"
+          ],
+          [
+            "review"
+          ]
+        ],
+        "remaining": 2,
+        "needsReview": true
+      },
+      "draft": {
+        "s": [
+          [
+            "planning.frontier_review",
+            {
+              "tasks": [
+                {
+                  "id": "spec",
+                  "dependsOn": []
+                },
+                {
+                  "id": "build",
+                  "dependsOn": [
+                    "spec"
+                  ]
+                },
+                {
+                  "id": "review",
+                  "dependsOn": [
+                    "build"
+                  ]
+                }
+              ],
+              "completed": [
+                "spec"
+              ],
+              "reviewAbove": 1
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "operation",
+      "id": "planning.frontier_review_file",
+      "domain": "planning",
+      "description": "Read a local JSON snapshot at path, then run planning.frontier_review with its named fields. Omit optional controls to keep the policy from the file. Only override parameters explicitly changed in the request. Return the dependency frontier, sorted layers, remaining count and needsReview when remaining exceeds reviewAbove",
+      "args": {
+        "path": {
+          "type": "string",
+          "max": 512
+        },
+        "reviewAbove": {
+          "type": "number",
+          "integer": true,
+          "min": 0,
+          "max": 128,
+          "optional": true
+        }
+      },
+      "access": "read-only",
+      "request": {
+        "action": "run",
+        "plan": {
+          "version": 1,
+          "steps": [
+            {
+              "id": "result",
+              "op": "planning.frontier_review_file",
+              "args": {
+                "path": "review.json",
+                "reviewAbove": 2
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "ready": [
+          "build"
+        ],
+        "layers": [
+          [
+            "build"
+          ],
+          [
+            "review"
+          ]
+        ],
+        "remaining": 2,
+        "needsReview": false
+      },
+      "draft": {
+        "s": [
+          [
+            "planning.frontier_review_file",
+            {
+              "path": "review.json",
+              "reviewAbove": 2
+            }
+          ]
+        ]
+      },
+      "fixtures": {
+        "review.json": {
+          "tasks": [
+            {
+              "id": "spec",
+              "dependsOn": []
+            },
+            {
+              "id": "build",
+              "dependsOn": [
+                "spec"
+              ]
+            },
+            {
+              "id": "review",
+              "dependsOn": [
+                "build"
+              ]
+            }
+          ],
+          "completed": [
+            "spec"
+          ],
+          "reviewAbove": 1
+        }
+      }
+    },
+    {
+      "kind": "operation",
+      "id": "planning.order",
+      "domain": "planning",
+      "description": "Order up to 256 tasks in dependency-ready layers",
+      "args": {
+        "tasks": {
+          "type": "array",
+          "max": 256
+        }
+      },
+      "access": "read-only",
+      "request": {
+        "action": "run",
+        "plan": {
+          "version": 1,
+          "steps": [
+            {
+              "id": "result",
+              "op": "planning.order",
+              "args": {
+                "tasks": [
+                  {
+                    "id": "spec",
+                    "dependsOn": []
+                  },
+                  {
+                    "id": "build",
+                    "dependsOn": [
+                      "spec"
+                    ]
+                  },
+                  {
+                    "id": "review",
+                    "dependsOn": [
+                      "build"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "layers": [
+          [
+            "spec"
+          ],
+          [
+            "build"
+          ],
+          [
+            "review"
+          ]
+        ]
+      },
+      "draft": {
+        "s": [
+          [
+            "planning.order",
+            {
+              "tasks": [
+                {
+                  "id": "spec",
+                  "dependsOn": []
+                },
+                {
+                  "id": "build",
+                  "dependsOn": [
+                    "spec"
+                  ]
+                },
+                {
+                  "id": "review",
+                  "dependsOn": [
+                    "build"
+                  ]
+                }
+              ]
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "operation",
+      "id": "quality.binary",
+      "domain": "quality",
+      "description": "Calculate binary validation metrics from expected and predicted labels",
+      "args": {
+        "expected": {
+          "type": "array",
+          "max": 2000
+        },
+        "predicted": {
+          "type": "array",
+          "max": 2000
+        }
+      },
+      "access": "read-only",
+      "request": {
+        "action": "run",
+        "plan": {
+          "version": 1,
+          "steps": [
+            {
+              "id": "result",
+              "op": "quality.binary",
+              "args": {
+                "expected": [
+                  true,
+                  false,
+                  true
+                ],
+                "predicted": [
+                  true,
+                  false,
+                  false
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "truePositive": 1,
+        "falsePositive": 0,
+        "trueNegative": 1,
+        "falseNegative": 1,
+        "accuracy": 0.6666666666666666,
+        "precision": 1,
+        "recall": 0.5,
+        "f1": 0.6666666666666666
+      },
+      "draft": {
+        "s": [
+          [
+            "quality.binary",
+            {
+              "expected": [
+                true,
+                false,
+                true
+              ],
+              "predicted": [
+                true,
+                false,
+                false
+              ]
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "operation",
+      "id": "quality.equal",
+      "domain": "quality",
+      "description": "Compare JSON values for exact structural equality",
+      "args": {
+        "left": {
+          "type": "json"
+        },
+        "right": {
+          "type": "json"
+        }
+      },
+      "access": "read-only",
+      "request": {
+        "action": "run",
+        "plan": {
+          "version": 1,
+          "steps": [
+            {
+              "id": "result",
+              "op": "quality.equal",
+              "args": {
+                "left": {
+                  "score": 8
+                },
+                "right": {
+                  "score": 8
+                }
+              }
+            }
+          ]
+        }
+      },
+      "expected": true,
+      "draft": {
+        "s": [
+          [
+            "quality.equal",
+            {
+              "left": {
+                "score": 8
+              },
+              "right": {
+                "score": 8
+              }
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "operation",
+      "id": "quality.require",
+      "domain": "quality",
+      "description": "Stop the workflow unless the condition holds",
+      "args": {
+        "condition": {
+          "type": "boolean"
+        },
+        "message": {
+          "type": "string",
+          "max": 96
+        }
+      },
+      "access": "read-only",
+      "request": {
+        "action": "run",
+        "plan": {
+          "version": 1,
+          "steps": [
+            {
+              "id": "result",
+              "op": "quality.require",
+              "args": {
+                "condition": true,
+                "message": "Expected the checks to pass"
+              }
+            }
+          ]
+        }
+      },
+      "expected": true,
+      "draft": {
+        "s": [
+          [
+            "quality.require",
+            {
+              "condition": true,
+              "message": "Expected the checks to pass"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "operation",
+      "id": "research.shortlist",
+      "domain": "research",
+      "description": "Select article IDs from bibliographic records {id,year,doi}: keep year >= fromYear and optional DOI requirement, sort newest then ID, apply limit",
+      "args": {
+        "records": {
+          "type": "array",
+          "max": 128
+        },
+        "fromYear": {
+          "type": "number",
+          "integer": true,
+          "min": 1500,
+          "max": 2200
+        },
+        "limit": {
+          "type": "number",
+          "integer": true,
+          "min": 1,
+          "max": 64
+        },
+        "doiOnly": {
+          "type": "boolean"
+        }
+      },
+      "access": "read-only",
+      "request": {
+        "action": "run",
+        "plan": {
+          "version": 1,
+          "steps": [
+            {
+              "id": "result",
+              "op": "research.shortlist",
+              "args": {
+                "records": [
+                  {
+                    "id": "A",
+                    "year": 2026,
+                    "doi": "10.0/a"
+                  },
+                  {
+                    "id": "B",
+                    "year": 2025,
+                    "doi": ""
+                  }
+                ],
+                "fromYear": 2025,
+                "limit": 5,
+                "doiOnly": true
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "ids": [
+          "A"
+        ],
+        "eligible": 1
+      },
+      "draft": {
+        "s": [
+          [
+            "research.shortlist",
+            {
+              "records": [
+                {
+                  "id": "A",
+                  "year": 2026,
+                  "doi": "10.0/a"
+                },
+                {
+                  "id": "B",
+                  "year": 2025,
+                  "doi": ""
+                }
+              ],
+              "fromYear": 2025,
+              "limit": 5,
+              "doiOnly": true
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "operation",
+      "id": "research.shortlist_file",
+      "domain": "research",
+      "description": "Read a local JSON snapshot at path, then run research.shortlist with its named fields. Omit optional controls to keep the policy from the file. Only override parameters explicitly changed in the request. Select article IDs from bibliographic records {id,year,doi}: keep year >= fromYear and optional DOI requirement, sort newest then ID, apply limit",
+      "args": {
+        "path": {
+          "type": "string",
+          "max": 512
+        },
+        "fromYear": {
+          "type": "number",
+          "integer": true,
+          "min": 1500,
+          "max": 2200,
+          "optional": true
+        },
+        "limit": {
+          "type": "number",
+          "integer": true,
+          "min": 1,
+          "max": 64,
+          "optional": true
+        },
+        "doiOnly": {
+          "type": "boolean",
+          "optional": true
+        }
+      },
+      "access": "read-only",
+      "request": {
+        "action": "run",
+        "plan": {
+          "version": 1,
+          "steps": [
+            {
+              "id": "result",
+              "op": "research.shortlist_file",
+              "args": {
+                "path": "studies.json",
+                "doiOnly": false
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "ids": [
+          "A",
+          "B"
+        ],
+        "eligible": 2
+      },
+      "draft": {
+        "s": [
+          [
+            "research.shortlist_file",
+            {
+              "path": "studies.json",
+              "doiOnly": false
+            }
+          ]
+        ]
+      },
+      "fixtures": {
+        "studies.json": {
+          "records": [
+            {
+              "id": "A",
+              "year": 2026,
+              "doi": "10.0/a"
+            },
+            {
+              "id": "B",
+              "year": 2025,
+              "doi": ""
+            }
+          ],
+          "fromYear": 2025,
+          "limit": 5,
+          "doiOnly": true
+        }
+      }
+    },
+    {
+      "kind": "operation",
+      "id": "security.remediation_file",
+      "domain": "security",
+      "description": "Read a local JSON snapshot at path, then run security.remediation_queue with its named fields. Omit optional controls to keep the policy from the file. Only override parameters explicitly changed in the request. Order recorded patch deadlines as of an ISO date; include records due on that day; read-only defensive triage",
+      "args": {
+        "path": {
+          "type": "string",
+          "max": 512
+        },
+        "asOf": {
+          "type": "string",
+          "max": 10,
+          "optional": true
+        }
+      },
+      "access": "read-only",
+      "request": {
+        "action": "run",
+        "plan": {
+          "version": 1,
+          "steps": [
+            {
+              "id": "result",
+              "op": "security.remediation_file",
+              "args": {
+                "path": "deadlines.json"
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "dueIds": [
+          "CVE-2099-1000"
+        ],
+        "knownRansomwareDue": 1,
+        "pending": 1
+      },
+      "draft": {
+        "s": [
+          [
+            "security.remediation_file",
+            {
+              "path": "deadlines.json"
+            }
+          ]
+        ]
+      },
+      "fixtures": {
+        "deadlines.json": {
+          "records": [
+            {
+              "id": "CVE-2099-1000",
+              "dueDate": "2099-01-03",
+              "ransomware": "Known"
+            },
+            {
+              "id": "CVE-2099-2000",
+              "dueDate": "2099-01-06",
+              "ransomware": "Unknown"
+            }
+          ],
+          "asOf": "2099-01-04"
+        }
+      }
+    },
+    {
+      "kind": "operation",
+      "id": "security.remediation_queue",
+      "domain": "security",
+      "description": "Order recorded patch deadlines as of an ISO date; include records due on that day; read-only defensive triage",
+      "args": {
+        "records": {
+          "type": "array",
+          "max": 128
+        },
+        "asOf": {
+          "type": "string",
+          "max": 10
+        }
+      },
+      "access": "read-only",
+      "request": {
+        "action": "run",
+        "plan": {
+          "version": 1,
+          "steps": [
+            {
+              "id": "result",
+              "op": "security.remediation_queue",
+              "args": {
+                "records": [
+                  {
+                    "id": "CVE-2099-1000",
+                    "dueDate": "2099-01-03",
+                    "ransomware": "Known"
+                  },
+                  {
+                    "id": "CVE-2099-2000",
+                    "dueDate": "2099-01-06",
+                    "ransomware": "Unknown"
+                  }
+                ],
+                "asOf": "2099-01-04"
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "dueIds": [
+          "CVE-2099-1000"
+        ],
+        "knownRansomwareDue": 1,
+        "pending": 1
+      },
+      "draft": {
+        "s": [
+          [
+            "security.remediation_queue",
+            {
+              "records": [
+                {
+                  "id": "CVE-2099-1000",
+                  "dueDate": "2099-01-03",
+                  "ransomware": "Known"
+                },
+                {
+                  "id": "CVE-2099-2000",
+                  "dueDate": "2099-01-06",
+                  "ransomware": "Unknown"
+                }
+              ],
+              "asOf": "2099-01-04"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "operation",
+      "id": "stats.describe",
+      "domain": "stats",
+      "description": "Count, range, mean, median and population standard deviation",
+      "args": {
+        "values": {
+          "type": "array",
+          "max": 2000
+        }
+      },
+      "access": "read-only",
+      "request": {
+        "action": "run",
+        "plan": {
+          "version": 1,
+          "steps": [
+            {
+              "id": "result",
+              "op": "stats.describe",
+              "args": {
+                "values": [
+                  4,
+                  8,
+                  12
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "count": 3,
+        "min": 4,
+        "max": 12,
+        "mean": 8,
+        "median": 8,
+        "standardDeviation": 3.265986323710904
+      },
+      "draft": {
+        "s": [
+          [
+            "stats.describe",
+            {
+              "values": [
+                4,
+                8,
+                12
+              ]
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "operation",
+      "id": "text.compare",
+      "domain": "text",
+      "description": "Report the first differing line in two strings",
+      "args": {
+        "left": {
+          "type": "string",
+          "max": 131072
+        },
+        "right": {
+          "type": "string",
+          "max": 131072
+        }
+      },
+      "access": "read-only",
+      "request": {
+        "action": "run",
+        "plan": {
+          "version": 1,
+          "steps": [
+            {
+              "id": "result",
+              "op": "text.compare",
+              "args": {
+                "left": "draft\nold",
+                "right": "draft\nnew"
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "equal": false,
+        "firstDifference": 2,
+        "leftLines": 2,
+        "rightLines": 2
+      },
+      "draft": {
+        "s": [
+          [
+            "text.compare",
+            {
+              "left": "draft\nold",
+              "right": "draft\nnew"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "operation",
+      "id": "text.lines",
+      "domain": "text",
+      "description": "Select a line range from text",
+      "args": {
+        "text": {
+          "type": "string",
+          "max": 131072
+        },
+        "start": {
+          "type": "number",
+          "min": 1,
+          "max": 200000,
+          "optional": false,
+          "integer": true
+        },
+        "count": {
+          "type": "number",
+          "min": 1,
+          "max": 1000,
+          "optional": false,
+          "integer": true
+        }
+      },
+      "access": "read-only",
+      "request": {
+        "action": "run",
+        "plan": {
+          "version": 1,
+          "steps": [
+            {
+              "id": "result",
+              "op": "text.lines",
+              "args": {
+                "text": "draft\nmethod\nresults",
+                "start": 2,
+                "count": 2
+              }
+            }
+          ]
+        }
+      },
+      "expected": "method\nresults",
+      "draft": {
+        "s": [
+          [
+            "text.lines",
+            {
+              "text": "draft\nmethod\nresults",
+              "start": 2,
+              "count": 2
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "operation",
+      "id": "text.measure",
+      "domain": "text",
+      "description": "Count words, lines and UTF-8 bytes",
+      "args": {
+        "text": {
+          "type": "string",
+          "max": 131072
+        }
+      },
+      "access": "read-only",
+      "request": {
+        "action": "run",
+        "plan": {
+          "version": 1,
+          "steps": [
+            {
+              "id": "result",
+              "op": "text.measure",
+              "args": {
+                "text": "# Field notes\n\n## Method\nSee https://example.com/field-notes.\nTODO: check the sample size.\n"
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "bytes": 91,
+        "lines": 6,
+        "words": 14
+      },
+      "draft": {
+        "s": [
+          [
+            "text.measure",
+            {
+              "text": "# Field notes\n\n## Method\nSee https://example.com/field-notes.\nTODO: check the sample size.\n"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "operation",
+      "id": "text.replace",
+      "domain": "text",
+      "description": "Replace a literal in memory; never edits a file",
+      "args": {
+        "text": {
+          "type": "string",
+          "max": 131072
+        },
+        "find": {
+          "type": "string",
+          "max": 96
+        },
+        "replacement": {
+          "type": "string",
+          "max": 131072
+        }
+      },
+      "access": "read-only",
+      "request": {
+        "action": "run",
+        "plan": {
+          "version": 1,
+          "steps": [
+            {
+              "id": "result",
+              "op": "text.replace",
+              "args": {
+                "text": "version draft",
+                "find": "draft",
+                "replacement": "final"
+              }
+            }
+          ]
+        }
+      },
+      "expected": "version final",
+      "draft": {
+        "s": [
+          [
+            "text.replace",
+            {
+              "text": "version draft",
+              "find": "draft",
+              "replacement": "final"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "operation",
+      "id": "time.delta",
+      "domain": "time",
+      "description": "Difference in seconds between two ISO UTC timestamps",
+      "args": {
+        "start": {
+          "type": "string",
+          "max": 96
+        },
+        "end": {
+          "type": "string",
+          "max": 96
+        }
+      },
+      "access": "read-only",
+      "request": {
+        "action": "run",
+        "plan": {
+          "version": 1,
+          "steps": [
+            {
+              "id": "result",
+              "op": "time.delta",
+              "args": {
+                "start": "2030-01-01T08:00:00Z",
+                "end": "2030-01-01T08:00:01.500Z"
+              }
+            }
+          ]
+        }
+      },
+      "expected": 1.5,
+      "draft": {
+        "s": [
+          [
+            "time.delta",
+            {
+              "start": "2030-01-01T08:00:00Z",
+              "end": "2030-01-01T08:00:01.500Z"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "operation",
+      "id": "time.wait",
+      "domain": "time",
+      "description": "Wait for a bounded, cancellable delay",
+      "args": {
+        "milliseconds": {
+          "type": "number",
+          "min": 0,
+          "max": 60000,
+          "optional": false,
+          "integer": true
+        }
+      },
+      "access": "read-only",
+      "request": {
+        "action": "run",
+        "plan": {
+          "version": 1,
+          "steps": [
+            {
+              "id": "result",
+              "op": "time.wait",
+              "args": {
+                "milliseconds": 0
+              }
+            }
+          ]
+        }
+      },
+      "expected": true,
+      "draft": {
+        "s": [
+          [
+            "time.wait",
+            {
+              "milliseconds": 0
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "recipe",
+      "id": "repo.inventory",
+      "domain": "repo",
+      "description": "Inventory a bounded repository slice",
+      "inputs": [
+        "path"
+      ],
+      "defaults": {
+        "limit": 400
+      },
+      "request": {
+        "action": "recipe",
+        "name": "repo.inventory",
+        "input": {
+          "path": "."
+        }
+      },
+      "expanded": {
+        "action": "run",
+        "input": {
+          "limit": 400,
+          "path": "."
+        },
+        "plan": {
+          "version": 1,
+          "steps": [
+            {
+              "id": "files",
+              "op": "files.list",
+              "args": {
+                "path": {
+                  "$ref": "input.path"
+                },
+                "limit": {
+                  "$ref": "input.limit"
+                }
+              }
+            },
+            {
+              "id": "summary",
+              "op": "code.inventory",
+              "args": {
+                "files": {
+                  "$ref": "files.files"
+                }
+              }
+            }
+          ],
+          "return": {
+            "counts": {
+              "$ref": "summary"
+            },
+            "partial": {
+              "$ref": "files.truncated"
+            }
+          }
+        }
+      },
+      "expected": {
+        "counts": {
+          "count": 13,
+          "extensions": {
+            "control": 1,
+            "json": 8,
+            "md": 1,
+            "png": 1,
+            "txt": 1,
+            "wav": 1
+          }
+        },
+        "partial": false
+      },
+      "draft": {
+        "r": "repo.inventory",
+        "a": {
+          "path": {
+            "@": "input.path"
+          }
+        }
+      }
+    },
+    {
+      "kind": "recipe",
+      "id": "repo.triage",
+      "domain": "repo",
+      "description": "Locate source references without shipping whole files",
+      "inputs": [
+        "path",
+        "query"
+      ],
+      "defaults": {
+        "limit": 12
+      },
+      "request": {
+        "action": "recipe",
+        "name": "repo.triage",
+        "input": {
+          "path": ".",
+          "query": "sample size"
+        }
+      },
+      "expanded": {
+        "action": "run",
+        "input": {
+          "limit": 12,
+          "path": ".",
+          "query": "sample size"
+        },
+        "plan": {
+          "version": 1,
+          "steps": [
+            {
+              "id": "matches",
+              "op": "files.search",
+              "args": {
+                "path": {
+                  "$ref": "input.path"
+                },
+                "query": {
+                  "$ref": "input.query"
+                },
+                "limit": {
+                  "$ref": "input.limit"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "hits": [
+          {
+            "path": "README.md",
+            "line": 5,
+            "column": 17,
+            "snippet": "TODO: check the sample size."
+          }
+        ],
+        "truncated": false,
+        "skipped": 2
+      },
+      "draft": {
+        "r": "repo.triage",
+        "a": {
+          "path": {
+            "@": "input.path"
+          },
+          "query": {
+            "@": "input.query"
+          }
+        }
+      }
+    },
+    {
+      "kind": "recipe",
+      "id": "source.review",
+      "domain": "source",
+      "description": "Count source lines and find TODO/FIXME/HACK markers in a window",
+      "inputs": [
+        "path"
+      ],
+      "request": {
+        "action": "recipe",
+        "name": "source.review",
+        "input": {
+          "path": "README.md"
+        }
+      },
+      "expanded": {
+        "action": "run",
+        "input": {
+          "path": "README.md"
+        },
+        "plan": {
+          "version": 1,
+          "steps": [
+            {
+              "id": "file",
+              "op": "files.read",
+              "args": {
+                "path": {
+                  "$ref": "input.path"
+                },
+                "lines": 600
+              }
+            },
+            {
+              "id": "markers",
+              "op": "code.todos",
+              "args": {
+                "text": {
+                  "$ref": "file.text"
+                }
+              }
+            }
+          ],
+          "return": {
+            "totalLines": {
+              "$ref": "file.totalLines"
+            },
+            "markers": {
+              "$ref": "markers"
+            }
+          }
+        }
+      },
+      "expected": {
+        "totalLines": 6,
+        "markers": [
+          {
+            "line": 5,
+            "text": "TODO: check the sample size."
+          }
+        ]
+      },
+      "draft": {
+        "r": "source.review",
+        "a": {
+          "path": {
+            "@": "input.path"
+          }
+        }
+      },
+      "fixtures": {
+        "README.md": "# Field notes\n\n## Method\nSee https://example.com/field-notes.\nTODO: check the sample size.\n"
+      }
+    },
+    {
+      "kind": "recipe",
+      "id": "source.window",
+      "domain": "source",
+      "description": "Read an exact line window and return the excerpt plus the full-file line count",
+      "inputs": [
+        "path",
+        "start",
+        "lines"
+      ],
+      "request": {
+        "action": "recipe",
+        "name": "source.window",
+        "input": {
+          "path": "README.md",
+          "start": 3,
+          "lines": 2
+        }
+      },
+      "expanded": {
+        "action": "run",
+        "input": {
+          "path": "README.md",
+          "start": 3,
+          "lines": 2
+        },
+        "plan": {
+          "version": 1,
+          "steps": [
+            {
+              "id": "file",
+              "op": "files.excerpt",
+              "args": {
+                "path": {
+                  "$ref": "input.path"
+                },
+                "start": {
+                  "$ref": "input.start"
+                },
+                "lines": {
+                  "$ref": "input.lines"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "excerpt": "## Method\nSee https://example.com/field-notes.",
+        "totalLines": 6
+      },
+      "draft": {
+        "r": "source.window",
+        "a": {
+          "path": {
+            "@": "input.path"
+          },
+          "start": {
+            "@": "input.start"
+          },
+          "lines": {
+            "@": "input.lines"
+          }
+        }
+      },
+      "fixtures": {
+        "README.md": "# Field notes\n\n## Method\nSee https://example.com/field-notes.\nTODO: check the sample size.\n"
+      }
+    },
+    {
+      "kind": "recipe",
+      "id": "source.word_count",
+      "domain": "source",
+      "description": "Count Unicode words in the first N lines and report the full-file line count",
+      "inputs": [
+        "path",
+        "lines"
+      ],
+      "request": {
+        "action": "recipe",
+        "name": "source.word_count",
+        "input": {
+          "path": "README.md",
+          "lines": 3
+        }
+      },
+      "expanded": {
+        "action": "run",
+        "input": {
+          "path": "README.md",
+          "lines": 3
+        },
+        "plan": {
+          "version": 1,
+          "steps": [
+            {
+              "id": "measure",
+              "op": "files.measure_text",
+              "args": {
+                "path": {
+                  "$ref": "input.path"
+                },
+                "lines": {
+                  "$ref": "input.lines"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "words": 3,
+        "totalLines": 6
+      },
+      "draft": {
+        "r": "source.word_count",
+        "a": {
+          "path": {
+            "@": "input.path"
+          },
+          "lines": {
+            "@": "input.lines"
+          }
+        }
+      },
+      "fixtures": {
+        "README.md": "# Field notes\n\n## Method\nSee https://example.com/field-notes.\nTODO: check the sample size.\n"
+      }
+    },
+    {
+      "kind": "recipe",
+      "id": "artifact.provenance",
+      "domain": "artifact",
+      "description": "Read original byte count, SHA-256 and total lines from one UTF-8 file snapshot",
+      "inputs": [
+        "path"
+      ],
+      "request": {
+        "action": "recipe",
+        "name": "artifact.provenance",
+        "input": {
+          "path": "README.md"
+        }
+      },
+      "expanded": {
+        "action": "run",
+        "input": {
+          "path": "README.md"
+        },
+        "plan": {
+          "version": 1,
+          "steps": [
+            {
+              "id": "provenance",
+              "op": "files.provenance",
+              "args": {
+                "path": {
+                  "$ref": "input.path"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "bytes": 91,
+        "sha256": "1c473a0c3dd67cba42afd312f77fe2142d08659b4b4c6b1ad19a1ea379b49f18",
+        "totalLines": 6
+      },
+      "draft": {
+        "r": "artifact.provenance",
+        "a": {
+          "path": {
+            "@": "input.path"
+          }
+        }
+      },
+      "fixtures": {
+        "README.md": "# Field notes\n\n## Method\nSee https://example.com/field-notes.\nTODO: check the sample size.\n"
+      }
+    },
+    {
+      "kind": "recipe",
+      "id": "docs.review",
+      "domain": "docs",
+      "description": "Markdown outline and links from the first 600 lines",
+      "inputs": [
+        "path"
+      ],
+      "request": {
+        "action": "recipe",
+        "name": "docs.review",
+        "input": {
+          "path": "README.md"
+        }
+      },
+      "expanded": {
+        "action": "run",
+        "input": {
+          "path": "README.md"
+        },
+        "plan": {
+          "version": 1,
+          "steps": [
+            {
+              "id": "file",
+              "op": "files.read",
+              "args": {
+                "path": {
+                  "$ref": "input.path"
+                },
+                "lines": 600
+              }
+            },
+            {
+              "id": "heading",
+              "op": "docs.outline",
+              "args": {
+                "text": {
+                  "$ref": "file.text"
+                }
+              }
+            },
+            {
+              "id": "links",
+              "op": "docs.references",
+              "args": {
+                "text": {
+                  "$ref": "file.text"
+                }
+              }
+            }
+          ],
+          "return": {
+            "headings": {
+              "$ref": "heading"
+            },
+            "urls": {
+              "$ref": "links"
+            },
+            "totalLines": {
+              "$ref": "file.totalLines"
+            }
+          }
+        }
+      },
+      "expected": {
+        "headings": [
+          {
+            "line": 1,
+            "level": 1,
+            "title": "Field notes"
+          },
+          {
+            "line": 3,
+            "level": 2,
+            "title": "Method"
+          }
+        ],
+        "urls": [
+          "https://example.com/field-notes"
+        ],
+        "totalLines": 6
+      },
+      "draft": {
+        "r": "docs.review",
+        "a": {
+          "path": {
+            "@": "input.path"
+          }
+        }
+      },
+      "fixtures": {
+        "README.md": "# Field notes\n\n## Method\nSee https://example.com/field-notes.\nTODO: check the sample size.\n"
+      }
+    },
+    {
+      "kind": "recipe",
+      "id": "docs.references",
+      "domain": "docs",
+      "description": "Extract a URL array from supplied raw text, not a path",
+      "inputs": [
+        "text"
+      ],
+      "request": {
+        "action": "recipe",
+        "name": "docs.references",
+        "input": {
+          "text": "# Field notes\n\n## Method\nSee https://example.com/field-notes.\nTODO: check the sample size.\n"
+        }
+      },
+      "expanded": {
+        "action": "run",
+        "input": {
+          "text": "# Field notes\n\n## Method\nSee https://example.com/field-notes.\nTODO: check the sample size.\n"
+        },
+        "plan": {
+          "version": 1,
+          "steps": [
+            {
+              "id": "links",
+              "op": "docs.references",
+              "args": {
+                "text": {
+                  "$ref": "input.text"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "expected": [
+        "https://example.com/field-notes"
+      ],
+      "draft": {
+        "r": "docs.references",
+        "a": {
+          "text": {
+            "@": "input.text"
+          }
+        }
+      }
+    },
+    {
+      "kind": "recipe",
+      "id": "csv.summary",
+      "domain": "csv",
+      "description": "Compute column statistics from local CSV text",
+      "inputs": [
+        "text",
+        "field"
+      ],
+      "request": {
+        "action": "recipe",
+        "name": "csv.summary",
+        "input": {
+          "text": "item,score\nblue,4\nblue,8\nred,12\n",
+          "field": "score"
+        }
+      },
+      "expanded": {
+        "action": "run",
+        "input": {
+          "text": "item,score\nblue,4\nblue,8\nred,12\n",
+          "field": "score"
+        },
+        "plan": {
+          "version": 1,
+          "steps": [
+            {
+              "id": "table",
+              "op": "data.csv",
+              "args": {
+                "text": {
+                  "$ref": "input.text"
+                }
+              }
+            },
+            {
+              "id": "column",
+              "op": "data.column",
+              "args": {
+                "rows": {
+                  "$ref": "table.rows"
+                },
+                "field": {
+                  "$ref": "input.field"
+                },
+                "numeric": true
+              }
+            },
+            {
+              "id": "stats",
+              "op": "stats.describe",
+              "args": {
+                "values": {
+                  "$ref": "column"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "count": 3,
+        "min": 4,
+        "max": 12,
+        "mean": 8,
+        "median": 8,
+        "standardDeviation": 3.265986323710904
+      },
+      "draft": {
+        "r": "csv.summary",
+        "a": {
+          "text": {
+            "@": "input.text"
+          },
+          "field": {
+            "@": "input.field"
+          }
+        }
+      }
+    },
+    {
+      "kind": "recipe",
+      "id": "csv.frequency",
+      "domain": "csv",
+      "description": "Count categorical values from local CSV text",
+      "inputs": [
+        "text",
+        "field"
+      ],
+      "request": {
+        "action": "recipe",
+        "name": "csv.frequency",
+        "input": {
+          "text": "item,score\nblue,4\nblue,8\nred,12\n",
+          "field": "item"
+        }
+      },
+      "expanded": {
+        "action": "run",
+        "input": {
+          "text": "item,score\nblue,4\nblue,8\nred,12\n",
+          "field": "item"
+        },
+        "plan": {
+          "version": 1,
+          "steps": [
+            {
+              "id": "table",
+              "op": "data.csv",
+              "args": {
+                "text": {
+                  "$ref": "input.text"
+                }
+              }
+            },
+            {
+              "id": "column",
+              "op": "data.column",
+              "args": {
+                "rows": {
+                  "$ref": "table.rows"
+                },
+                "field": {
+                  "$ref": "input.field"
+                }
+              }
+            },
+            {
+              "id": "frequency",
+              "op": "data.frequency",
+              "args": {
+                "values": {
+                  "$ref": "column"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "expected": [
+        {
+          "value": "blue",
+          "count": 2
+        },
+        {
+          "value": "red",
+          "count": 1
+        }
+      ],
+      "draft": {
+        "r": "csv.frequency",
+        "a": {
+          "text": {
+            "@": "input.text"
+          },
+          "field": {
+            "@": "input.field"
+          }
+        }
+      }
+    },
+    {
+      "kind": "recipe",
+      "id": "media.inspect",
+      "domain": "media",
+      "description": "Inspect local PCM/float WAV or PNG metadata",
+      "inputs": [
+        "path"
+      ],
+      "request": {
+        "action": "recipe",
+        "name": "media.inspect",
+        "input": {
+          "path": "cover.png"
+        }
+      },
+      "expanded": {
+        "action": "run",
+        "input": {
+          "path": "cover.png"
+        },
+        "plan": {
+          "version": 1,
+          "steps": [
+            {
+              "id": "metadata",
+              "op": "media.inspect",
+              "args": {
+                "path": {
+                  "$ref": "input.path"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "format": "png",
+        "width": 1,
+        "height": 1,
+        "bits": 8,
+        "bytes": 68
+      },
+      "draft": {
+        "r": "media.inspect",
+        "a": {
+          "path": {
+            "@": "input.path"
+          }
+        }
+      },
+      "fixtures": {
+        "cover.png": {
+          "format": "PNG",
+          "width": 1,
+          "height": 1
+        }
+      }
+    },
+    {
+      "kind": "recipe",
+      "id": "media.duration",
+      "domain": "media",
+      "description": "Return only the duration number in seconds for a local PCM/float WAV",
+      "inputs": [
+        "path"
+      ],
+      "request": {
+        "action": "recipe",
+        "name": "media.duration",
+        "input": {
+          "path": "sample.wav"
+        }
+      },
+      "expanded": {
+        "action": "run",
+        "input": {
+          "path": "sample.wav"
+        },
+        "plan": {
+          "version": 1,
+          "steps": [
+            {
+              "id": "metadata",
+              "op": "media.inspect",
+              "args": {
+                "path": {
+                  "$ref": "input.path"
+                }
+              }
+            }
+          ],
+          "return": {
+            "$ref": "metadata.seconds"
+          }
+        }
+      },
+      "expected": 1,
+      "draft": {
+        "r": "media.duration",
+        "a": {
+          "path": {
+            "@": "input.path"
+          }
+        }
+      },
+      "fixtures": {
+        "sample.wav": {
+          "format": "PCM WAV",
+          "seconds": 1
+        }
+      }
+    },
+    {
+      "kind": "recipe",
+      "id": "tasks.order",
+      "domain": "tasks",
+      "description": "Create dependency-ready batches for agent handoffs",
+      "inputs": [
+        "tasks"
+      ],
+      "request": {
+        "action": "recipe",
+        "name": "tasks.order",
+        "input": {
+          "tasks": [
+            {
+              "id": "spec",
+              "dependsOn": []
+            },
+            {
+              "id": "build",
+              "dependsOn": [
+                "spec"
+              ]
+            },
+            {
+              "id": "review",
+              "dependsOn": [
+                "build"
+              ]
+            }
+          ]
+        }
+      },
+      "expanded": {
+        "action": "run",
+        "input": {
+          "tasks": [
+            {
+              "id": "spec",
+              "dependsOn": []
+            },
+            {
+              "id": "build",
+              "dependsOn": [
+                "spec"
+              ]
+            },
+            {
+              "id": "review",
+              "dependsOn": [
+                "build"
+              ]
+            }
+          ]
+        },
+        "plan": {
+          "version": 1,
+          "steps": [
+            {
+              "id": "layers",
+              "op": "planning.order",
+              "args": {
+                "tasks": {
+                  "$ref": "input.tasks"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "layers": [
+          [
+            "spec"
+          ],
+          [
+            "build"
+          ],
+          [
+            "review"
+          ]
+        ]
+      },
+      "draft": {
+        "r": "tasks.order",
+        "a": {
+          "tasks": {
+            "@": "input.tasks"
+          }
+        }
+      }
+    },
+    {
+      "kind": "recipe",
+      "id": "eval.binary",
+      "domain": "eval",
+      "description": "Score binary predictions without sending examples to the agent",
+      "inputs": [
+        "expected",
+        "predicted"
+      ],
+      "request": {
+        "action": "recipe",
+        "name": "eval.binary",
+        "input": {
+          "expected": [
+            true,
+            false,
+            true
+          ],
+          "predicted": [
+            true,
+            false,
+            false
+          ]
+        }
+      },
+      "expanded": {
+        "action": "run",
+        "input": {
+          "expected": [
+            true,
+            false,
+            true
+          ],
+          "predicted": [
+            true,
+            false,
+            false
+          ]
+        },
+        "plan": {
+          "version": 1,
+          "steps": [
+            {
+              "id": "metrics",
+              "op": "quality.binary",
+              "args": {
+                "expected": {
+                  "$ref": "input.expected"
+                },
+                "predicted": {
+                  "$ref": "input.predicted"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "truePositive": 1,
+        "falsePositive": 0,
+        "trueNegative": 1,
+        "falseNegative": 1,
+        "accuracy": 0.6666666666666666,
+        "precision": 1,
+        "recall": 0.5,
+        "f1": 0.6666666666666666
+      },
+      "draft": {
+        "r": "eval.binary",
+        "a": {
+          "expected": {
+            "@": "input.expected"
+          },
+          "predicted": {
+            "@": "input.predicted"
+          }
+        }
+      }
+    },
+    {
+      "kind": "recipe",
+      "id": "quality.verify",
+      "domain": "quality",
+      "description": "Compare a workspace artifact against a known SHA-256",
+      "inputs": [
+        "path",
+        "sha256"
+      ],
+      "request": {
+        "action": "recipe",
+        "name": "quality.verify",
+        "input": {
+          "path": "README.md",
+          "sha256": "1c473a0c3dd67cba42afd312f77fe2142d08659b4b4c6b1ad19a1ea379b49f18"
+        }
+      },
+      "expanded": {
+        "action": "run",
+        "input": {
+          "path": "README.md",
+          "sha256": "1c473a0c3dd67cba42afd312f77fe2142d08659b4b4c6b1ad19a1ea379b49f18"
+        },
+        "plan": {
+          "version": 1,
+          "steps": [
+            {
+              "id": "artifact",
+              "op": "files.fingerprint",
+              "args": {
+                "path": {
+                  "$ref": "input.path"
+                }
+              }
+            },
+            {
+              "id": "match",
+              "op": "quality.equal",
+              "args": {
+                "left": {
+                  "$ref": "artifact.sha256"
+                },
+                "right": {
+                  "$ref": "input.sha256"
+                }
+              }
+            },
+            {
+              "id": "gate",
+              "op": "quality.require",
+              "args": {
+                "condition": {
+                  "$ref": "match"
+                },
+                "message": "Artifact checksum does not match"
+              }
+            }
+          ],
+          "return": {
+            "verified": {
+              "$ref": "gate"
+            },
+            "artifact": {
+              "$ref": "artifact"
+            }
+          }
+        }
+      },
+      "expected": {
+        "verified": true,
+        "artifact": {
+          "bytes": 91,
+          "sha256": "1c473a0c3dd67cba42afd312f77fe2142d08659b4b4c6b1ad19a1ea379b49f18"
+        }
+      },
+      "draft": {
+        "r": "quality.verify",
+        "a": {
+          "path": {
+            "@": "input.path"
+          },
+          "sha256": {
+            "@": "input.sha256"
+          }
+        }
+      },
+      "fixtures": {
+        "README.md": "# Field notes\n\n## Method\nSee https://example.com/field-notes.\nTODO: check the sample size.\n"
+      }
+    },
+    {
+      "kind": "recipe",
+      "id": "agent.prepare",
+      "domain": "agent",
+      "description": "Read the local snapshot and return {\"ready\":\"array\",\"layers\":\"array\",\"remaining\":\"integer\"} using planning.frontier_file",
+      "inputs": [
+        "path"
+      ],
+      "request": {
+        "action": "recipe",
+        "name": "agent.prepare",
+        "input": {
+          "path": "tasks.json"
+        }
+      },
+      "expanded": {
+        "action": "run",
+        "input": {
+          "path": "tasks.json"
+        },
+        "plan": {
+          "version": 1,
+          "steps": [
+            {
+              "id": "result",
+              "op": "planning.frontier_file",
+              "args": {
+                "path": {
+                  "$ref": "input.path"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "ready": [
+          "build"
+        ],
+        "layers": [
+          [
+            "build"
+          ],
+          [
+            "review"
+          ]
+        ],
+        "remaining": 2
+      },
+      "draft": {
+        "r": "agent.prepare",
+        "a": {
+          "path": {
+            "@": "input.path"
+          }
+        }
+      },
+      "fixtures": {
+        "tasks.json": {
+          "tasks": [
+            {
+              "id": "spec",
+              "dependsOn": []
+            },
+            {
+              "id": "build",
+              "dependsOn": [
+                "spec"
+              ]
+            },
+            {
+              "id": "review",
+              "dependsOn": [
+                "build"
+              ]
+            }
+          ],
+          "completed": [
+            "spec"
+          ]
+        }
+      }
+    },
+    {
+      "kind": "recipe",
+      "id": "research.screen_file",
+      "domain": "research",
+      "description": "Read the local snapshot and return {\"ids\":\"array\",\"eligible\":\"integer\"} using research.shortlist_file; omit controls to preserve the file policy",
+      "inputs": [
+        "path"
+      ],
+      "optional": [
+        "fromYear",
+        "limit",
+        "doiOnly"
+      ],
+      "request": {
+        "action": "recipe",
+        "name": "research.screen_file",
+        "input": {
+          "path": "studies.json",
+          "doiOnly": false
+        }
+      },
+      "expanded": {
+        "action": "run",
+        "input": {
+          "path": "studies.json",
+          "doiOnly": false
+        },
+        "plan": {
+          "version": 1,
+          "steps": [
+            {
+              "id": "result",
+              "op": "research.shortlist_file",
+              "args": {
+                "path": {
+                  "$ref": "input.path"
+                },
+                "doiOnly": {
+                  "$ref": "input.doiOnly"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "ids": [
+          "A",
+          "B"
+        ],
+        "eligible": 2
+      },
+      "draft": {
+        "r": "research.screen_file",
+        "a": {
+          "path": {
+            "@": "input.path"
+          },
+          "doiOnly": {
+            "@": "input.doiOnly"
+          }
+        }
+      },
+      "fixtures": {
+        "studies.json": {
+          "records": [
+            {
+              "id": "A",
+              "year": 2026,
+              "doi": "10.0/a"
+            },
+            {
+              "id": "B",
+              "year": 2025,
+              "doi": ""
+            }
+          ],
+          "fromYear": 2025,
+          "limit": 5,
+          "doiOnly": true
+        }
+      }
+    },
+    {
+      "kind": "recipe",
+      "id": "analysis.summarize_file",
+      "domain": "analysis",
+      "description": "Read the local snapshot and return {\"count\":\"integer\",\"min\":\"integer\",\"max\":\"integer\",\"median\":\"number\",\"atOrAbove\":\"integer\"} using analysis.distribution_file; omit controls to preserve the file policy",
+      "inputs": [
+        "path"
+      ],
+      "optional": [
+        "threshold"
+      ],
+      "request": {
+        "action": "recipe",
+        "name": "analysis.summarize_file",
+        "input": {
+          "path": "measurements.json"
+        }
+      },
+      "expanded": {
+        "action": "run",
+        "input": {
+          "path": "measurements.json"
+        },
+        "plan": {
+          "version": 1,
+          "steps": [
+            {
+              "id": "result",
+              "op": "analysis.distribution_file",
+              "args": {
+                "path": {
+                  "$ref": "input.path"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "count": 4,
+        "min": 4,
+        "max": 16,
+        "median": 10,
+        "atOrAbove": 3
+      },
+      "draft": {
+        "r": "analysis.summarize_file",
+        "a": {
+          "path": {
+            "@": "input.path"
+          }
+        }
+      },
+      "fixtures": {
+        "measurements.json": {
+          "values": [
+            4,
+            8,
+            12,
+            16
+          ],
+          "threshold": 8
+        }
+      }
+    },
+    {
+      "kind": "recipe",
+      "id": "math.ratio_file",
+      "domain": "math",
+      "description": "Read the local snapshot and return {\"value\":\"string\"} using math.scaled_ratio_file; omit controls to preserve the file policy; scale asserts the stored operand, never infer it from decimal places",
+      "inputs": [
+        "path"
+      ],
+      "optional": [
+        "scale",
+        "places"
+      ],
+      "request": {
+        "action": "recipe",
+        "name": "math.ratio_file",
+        "input": {
+          "path": "budget.json",
+          "places": 2
+        }
+      },
+      "expanded": {
+        "action": "run",
+        "input": {
+          "path": "budget.json",
+          "places": 2
+        },
+        "plan": {
+          "version": 1,
+          "steps": [
+            {
+              "id": "result",
+              "op": "math.scaled_ratio_file",
+              "args": {
+                "path": {
+                  "$ref": "input.path"
+                },
+                "places": {
+                  "$ref": "input.places"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "value": "87.50"
+      },
+      "draft": {
+        "r": "math.ratio_file",
+        "a": {
+          "path": {
+            "@": "input.path"
+          },
+          "places": {
+            "@": "input.places"
+          }
+        }
+      },
+      "fixtures": {
+        "budget.json": {
+          "numerator": 7,
+          "denominator": 8,
+          "scale": 100,
+          "places": 1
+        }
+      }
+    },
+    {
+      "kind": "recipe",
+      "id": "os.inspect_package",
+      "domain": "os",
+      "description": "Read the local snapshot and return {\"package\":\"string\",\"version\":\"string\",\"architecture\":\"string\",\"installedKiB\":\"integer\",\"depends\":\"string\",\"preDepends\":\"string\"} using os.debian_metadata_file",
+      "inputs": [
+        "path"
+      ],
+      "request": {
+        "action": "recipe",
+        "name": "os.inspect_package",
+        "input": {
+          "path": "primary.control"
+        }
+      },
+      "expanded": {
+        "action": "run",
+        "input": {
+          "path": "primary.control"
+        },
+        "plan": {
+          "version": 1,
+          "steps": [
+            {
+              "id": "result",
+              "op": "os.debian_metadata_file",
+              "args": {
+                "path": {
+                  "$ref": "input.path"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "package": "sample",
+        "version": "1.2",
+        "architecture": "amd64",
+        "installedKiB": 64,
+        "depends": "base, helper",
+        "preDepends": ""
+      },
+      "draft": {
+        "r": "os.inspect_package",
+        "a": {
+          "path": {
+            "@": "input.path"
+          }
+        }
+      },
+      "fixtures": {
+        "primary.control": "Package: sample\nVersion: 1.2\nArchitecture: amd64\nInstalled-Size: 64\nDepends: base,\n helper\n"
+      }
+    },
+    {
+      "kind": "recipe",
+      "id": "security.review_deadlines",
+      "domain": "security",
+      "description": "Read the local snapshot and return {\"dueIds\":\"array\",\"knownRansomwareDue\":\"integer\",\"pending\":\"integer\"} using security.remediation_file; omit controls to preserve the file policy",
+      "inputs": [
+        "path"
+      ],
+      "optional": [
+        "asOf"
+      ],
+      "request": {
+        "action": "recipe",
+        "name": "security.review_deadlines",
+        "input": {
+          "path": "deadlines.json"
+        }
+      },
+      "expanded": {
+        "action": "run",
+        "input": {
+          "path": "deadlines.json"
+        },
+        "plan": {
+          "version": 1,
+          "steps": [
+            {
+              "id": "result",
+              "op": "security.remediation_file",
+              "args": {
+                "path": {
+                  "$ref": "input.path"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "dueIds": [
+          "CVE-2099-1000"
+        ],
+        "knownRansomwareDue": 1,
+        "pending": 1
+      },
+      "draft": {
+        "r": "security.review_deadlines",
+        "a": {
+          "path": {
+            "@": "input.path"
+          }
+        }
+      },
+      "fixtures": {
+        "deadlines.json": {
+          "records": [
+            {
+              "id": "CVE-2099-1000",
+              "dueDate": "2099-01-03",
+              "ransomware": "Known"
+            },
+            {
+              "id": "CVE-2099-2000",
+              "dueDate": "2099-01-06",
+              "ransomware": "Unknown"
+            }
+          ],
+          "asOf": "2099-01-04"
+        }
+      }
+    },
+    {
+      "kind": "recipe",
+      "id": "agent.prepare_and_gate",
+      "domain": "agent",
+      "description": "Read the local snapshot and return {\"ready\":\"array\",\"layers\":\"array\",\"remaining\":\"integer\",\"needsReview\":\"boolean\"} using planning.frontier_review_file; omit controls to preserve the file policy",
+      "inputs": [
+        "path"
+      ],
+      "optional": [
+        "reviewAbove"
+      ],
+      "request": {
+        "action": "recipe",
+        "name": "agent.prepare_and_gate",
+        "input": {
+          "path": "review.json",
+          "reviewAbove": 2
+        }
+      },
+      "expanded": {
+        "action": "run",
+        "input": {
+          "path": "review.json",
+          "reviewAbove": 2
+        },
+        "plan": {
+          "version": 1,
+          "steps": [
+            {
+              "id": "result",
+              "op": "planning.frontier_review_file",
+              "args": {
+                "path": {
+                  "$ref": "input.path"
+                },
+                "reviewAbove": {
+                  "$ref": "input.reviewAbove"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "ready": [
+          "build"
+        ],
+        "layers": [
+          [
+            "build"
+          ],
+          [
+            "review"
+          ]
+        ],
+        "remaining": 2,
+        "needsReview": false
+      },
+      "draft": {
+        "r": "agent.prepare_and_gate",
+        "a": {
+          "path": {
+            "@": "input.path"
+          },
+          "reviewAbove": {
+            "@": "input.reviewAbove"
+          }
+        }
+      },
+      "fixtures": {
+        "review.json": {
+          "tasks": [
+            {
+              "id": "spec",
+              "dependsOn": []
+            },
+            {
+              "id": "build",
+              "dependsOn": [
+                "spec"
+              ]
+            },
+            {
+              "id": "review",
+              "dependsOn": [
+                "build"
+              ]
+            }
+          ],
+          "completed": [
+            "spec"
+          ],
+          "reviewAbove": 1
+        }
+      }
+    },
+    {
+      "kind": "workflow",
+      "id": "agent.handoff",
+      "domain": "agent",
+      "description": "Prepare a dependency-ready handoff; report whether it is safe to dispatch without review. Do not start any agent.",
+      "request": {
+        "action": "run",
+        "input": {
+          "path": "review.json",
+          "reviewAbove": 2
+        },
+        "plan": {
+          "version": 1,
+          "steps": [
+            {
+              "id": "frontier",
+              "op": "planning.frontier_review_file",
+              "args": {
+                "path": {
+                  "$ref": "input.path"
+                },
+                "reviewAbove": {
+                  "$ref": "input.reviewAbove"
+                }
+              }
+            },
+            {
+              "id": "ready",
+              "op": "logic.not",
+              "args": {
+                "value": {
+                  "$ref": "frontier.needsReview"
+                }
+              }
+            },
+            {
+              "id": "has_work",
+              "op": "logic.compare",
+              "args": {
+                "left": {
+                  "$ref": "frontier.remaining"
+                },
+                "right": 0,
+                "operator": "gt"
+              }
+            },
+            {
+              "id": "handoff",
+              "op": "logic.all",
+              "args": {
+                "values": [
+                  {
+                    "$ref": "ready"
+                  },
+                  {
+                    "$ref": "has_work"
+                  }
+                ]
+              }
+            }
+          ],
+          "return": {
+            "ready": {
+              "$ref": "frontier.ready"
+            },
+            "remaining": {
+              "$ref": "frontier.remaining"
+            },
+            "allowHandoff": {
+              "$ref": "handoff"
+            }
+          }
+        }
+      },
+      "expected": {
+        "ready": [
+          "build"
+        ],
+        "remaining": 2,
+        "allowHandoff": true
+      },
+      "draft": {
+        "s": [
+          [
+            "planning.frontier_review_file",
+            {
+              "path": {
+                "@": "input.path"
+              },
+              "reviewAbove": {
+                "@": "input.reviewAbove"
+              }
+            }
+          ],
+          [
+            "logic.not",
+            {
+              "value": {
+                "@": "1.needsReview"
+              }
+            }
+          ],
+          [
+            "logic.compare",
+            {
+              "left": {
+                "@": "1.remaining"
+              },
+              "right": 0,
+              "operator": "gt"
+            }
+          ],
+          [
+            "logic.all",
+            {
+              "values": [
+                {
+                  "@": "2"
+                },
+                {
+                  "@": "3"
+                }
+              ]
+            }
+          ]
+        ],
+        "o": {
+          "ready": {
+            "@": "1.ready"
+          },
+          "remaining": {
+            "@": "1.remaining"
+          },
+          "allowHandoff": {
+            "@": "4"
+          }
+        }
+      },
+      "fixtures": {
+        "review.json": {
+          "tasks": [
+            {
+              "id": "spec",
+              "dependsOn": []
+            },
+            {
+              "id": "build",
+              "dependsOn": [
+                "spec"
+              ]
+            },
+            {
+              "id": "review",
+              "dependsOn": [
+                "build"
+              ]
+            }
+          ],
+          "completed": [
+            "spec"
+          ],
+          "reviewAbove": 1
+        }
+      }
+    },
+    {
+      "kind": "workflow",
+      "id": "research.screen_policies",
+      "domain": "research",
+      "description": "Read a local export once and compare strict DOI and relaxed screening on the same records.",
+      "request": {
+        "action": "run",
+        "input": {
+          "path": "studies.json"
+        },
+        "plan": {
+          "version": 1,
+          "steps": [
+            {
+              "id": "data",
+              "op": "files.read_json",
+              "args": {
+                "path": {
+                  "$ref": "input.path"
+                }
+              }
+            },
+            {
+              "id": "strict",
+              "op": "research.shortlist",
+              "args": {
+                "records": {
+                  "$ref": "data.records"
+                },
+                "fromYear": {
+                  "$ref": "data.fromYear"
+                },
+                "limit": {
+                  "$ref": "data.limit"
+                },
+                "doiOnly": true
+              }
+            },
+            {
+              "id": "relaxed",
+              "op": "research.shortlist",
+              "args": {
+                "records": {
+                  "$ref": "data.records"
+                },
+                "fromYear": {
+                  "$ref": "data.fromYear"
+                },
+                "limit": {
+                  "$ref": "data.limit"
+                },
+                "doiOnly": false
+              }
+            }
+          ],
+          "return": {
+            "strictIds": {
+              "$ref": "strict.ids"
+            },
+            "strictCount": {
+              "$ref": "strict.eligible"
+            },
+            "relaxedCount": {
+              "$ref": "relaxed.eligible"
+            }
+          }
+        }
+      },
+      "expected": {
+        "strictIds": [
+          "A"
+        ],
+        "strictCount": 1,
+        "relaxedCount": 2
+      },
+      "draft": {
+        "s": [
+          [
+            "files.read_json",
+            {
+              "path": {
+                "@": "input.path"
+              }
+            }
+          ],
+          [
+            "research.shortlist",
+            {
+              "records": {
+                "@": "1.records"
+              },
+              "fromYear": {
+                "@": "1.fromYear"
+              },
+              "limit": {
+                "@": "1.limit"
+              },
+              "doiOnly": true
+            }
+          ],
+          [
+            "research.shortlist",
+            {
+              "records": {
+                "@": "1.records"
+              },
+              "fromYear": {
+                "@": "1.fromYear"
+              },
+              "limit": {
+                "@": "1.limit"
+              },
+              "doiOnly": false
+            }
+          ]
+        ],
+        "o": {
+          "strictIds": {
+            "@": "2.ids"
+          },
+          "strictCount": {
+            "@": "2.eligible"
+          },
+          "relaxedCount": {
+            "@": "3.eligible"
+          }
+        }
+      },
+      "fixtures": {
+        "studies.json": {
+          "records": [
+            {
+              "id": "A",
+              "year": 2026,
+              "doi": "10.0/a"
+            },
+            {
+              "id": "B",
+              "year": 2025,
+              "doi": ""
+            }
+          ],
+          "fromYear": 2025,
+          "limit": 5,
+          "doiOnly": true
+        }
+      }
+    },
+    {
+      "kind": "workflow",
+      "id": "analysis.compare_thresholds",
+      "domain": "analysis",
+      "description": "Parse a snapshot once and compare two thresholds over the same integer observations.",
+      "request": {
+        "action": "run",
+        "input": {
+          "path": "measurements.json",
+          "upper": 12
+        },
+        "plan": {
+          "version": 1,
+          "steps": [
+            {
+              "id": "data",
+              "op": "files.read_json",
+              "args": {
+                "path": {
+                  "$ref": "input.path"
+                }
+              }
+            },
+            {
+              "id": "base",
+              "op": "analysis.distribution",
+              "args": {
+                "values": {
+                  "$ref": "data.values"
+                },
+                "threshold": {
+                  "$ref": "data.threshold"
+                }
+              }
+            },
+            {
+              "id": "upper",
+              "op": "analysis.distribution",
+              "args": {
+                "values": {
+                  "$ref": "data.values"
+                },
+                "threshold": {
+                  "$ref": "input.upper"
+                }
+              }
+            }
+          ],
+          "return": {
+            "count": {
+              "$ref": "base.count"
+            },
+            "median": {
+              "$ref": "base.median"
+            },
+            "atBase": {
+              "$ref": "base.atOrAbove"
+            },
+            "atUpper": {
+              "$ref": "upper.atOrAbove"
+            }
+          }
+        }
+      },
+      "expected": {
+        "count": 4,
+        "median": 10,
+        "atBase": 3,
+        "atUpper": 2
+      },
+      "draft": {
+        "s": [
+          [
+            "files.read_json",
+            {
+              "path": {
+                "@": "input.path"
+              }
+            }
+          ],
+          [
+            "analysis.distribution",
+            {
+              "values": {
+                "@": "1.values"
+              },
+              "threshold": {
+                "@": "1.threshold"
+              }
+            }
+          ],
+          [
+            "analysis.distribution",
+            {
+              "values": {
+                "@": "1.values"
+              },
+              "threshold": {
+                "@": "input.upper"
+              }
+            }
+          ]
+        ],
+        "o": {
+          "count": {
+            "@": "2.count"
+          },
+          "median": {
+            "@": "2.median"
+          },
+          "atBase": {
+            "@": "2.atOrAbove"
+          },
+          "atUpper": {
+            "@": "3.atOrAbove"
+          }
+        }
+      },
+      "fixtures": {
+        "measurements.json": {
+          "values": [
+            4,
+            8,
+            12,
+            16
+          ],
+          "threshold": 8
+        }
+      }
+    },
+    {
+      "kind": "workflow",
+      "id": "calculation.verify_ratio",
+      "domain": "calculation",
+      "description": "Calculate fixed-decimal percent with an asserted source scale, and compare the exact formatted result.",
+      "request": {
+        "action": "run",
+        "input": {
+          "path": "budget.json",
+          "scale": 100,
+          "places": 2,
+          "expected": "87.50"
+        },
+        "plan": {
+          "version": 1,
+          "steps": [
+            {
+              "id": "ratio",
+              "op": "math.scaled_ratio_file",
+              "args": {
+                "path": {
+                  "$ref": "input.path"
+                },
+                "scale": {
+                  "$ref": "input.scale"
+                },
+                "places": {
+                  "$ref": "input.places"
+                }
+              }
+            },
+            {
+              "id": "matches",
+              "op": "quality.equal",
+              "args": {
+                "left": {
+                  "$ref": "ratio.value"
+                },
+                "right": {
+                  "$ref": "input.expected"
+                }
+              }
+            }
+          ],
+          "return": {
+            "value": {
+              "$ref": "ratio.value"
+            },
+            "matches": {
+              "$ref": "matches"
+            }
+          }
+        }
+      },
+      "expected": {
+        "value": "87.50",
+        "matches": true
+      },
+      "draft": {
+        "s": [
+          [
+            "math.scaled_ratio_file",
+            {
+              "path": {
+                "@": "input.path"
+              },
+              "scale": {
+                "@": "input.scale"
+              },
+              "places": {
+                "@": "input.places"
+              }
+            }
+          ],
+          [
+            "quality.equal",
+            {
+              "left": {
+                "@": "1.value"
+              },
+              "right": {
+                "@": "input.expected"
+              }
+            }
+          ]
+        ],
+        "o": {
+          "value": {
+            "@": "1.value"
+          },
+          "matches": {
+            "@": "2"
+          }
+        }
+      },
+      "fixtures": {
+        "budget.json": {
+          "numerator": 7,
+          "denominator": 8,
+          "scale": 100,
+          "places": 1
+        }
+      }
+    },
+    {
+      "kind": "workflow",
+      "id": "os.compare_packages",
+      "domain": "os",
+      "description": "Compare two local Debian control records without installing packages or executing shell commands.",
+      "request": {
+        "action": "run",
+        "input": {
+          "path": "packages.json"
+        },
+        "plan": {
+          "version": 1,
+          "steps": [
+            {
+              "id": "data",
+              "op": "files.read_json",
+              "args": {
+                "path": {
+                  "$ref": "input.path"
+                }
+              }
+            },
+            {
+              "id": "primary",
+              "op": "os.debian_metadata",
+              "args": {
+                "text": {
+                  "$ref": "data.primary"
+                }
+              }
+            },
+            {
+              "id": "comparison",
+              "op": "os.debian_metadata",
+              "args": {
+                "text": {
+                  "$ref": "data.comparison"
+                }
+              }
+            },
+            {
+              "id": "delta",
+              "op": "math.compute",
+              "args": {
+                "left": {
+                  "$ref": "comparison.installedKiB"
+                },
+                "right": {
+                  "$ref": "primary.installedKiB"
+                },
+                "operator": "subtract"
+              }
+            }
+          ],
+          "return": {
+            "primaryArch": {
+              "$ref": "primary.architecture"
+            },
+            "comparisonArch": {
+              "$ref": "comparison.architecture"
+            },
+            "deltaKiB": {
+              "$ref": "delta"
+            }
+          }
+        }
+      },
+      "expected": {
+        "primaryArch": "amd64",
+        "comparisonArch": "arm64",
+        "deltaKiB": 16
+      },
+      "draft": {
+        "s": [
+          [
+            "files.read_json",
+            {
+              "path": {
+                "@": "input.path"
+              }
+            }
+          ],
+          [
+            "os.debian_metadata",
+            {
+              "text": {
+                "@": "1.primary"
+              }
+            }
+          ],
+          [
+            "os.debian_metadata",
+            {
+              "text": {
+                "@": "1.comparison"
+              }
+            }
+          ],
+          [
+            "math.compute",
+            {
+              "left": {
+                "@": "3.installedKiB"
+              },
+              "right": {
+                "@": "2.installedKiB"
+              },
+              "operator": "subtract"
+            }
+          ]
+        ],
+        "o": {
+          "primaryArch": {
+            "@": "2.architecture"
+          },
+          "comparisonArch": {
+            "@": "3.architecture"
+          },
+          "deltaKiB": {
+            "@": "4"
+          }
+        }
+      },
+      "fixtures": {
+        "packages.json": {
+          "primary": "Package: sample\nVersion: 1.2\nArchitecture: amd64\nInstalled-Size: 64\nDepends: base,\n helper\n",
+          "comparison": "Package: sample\nVersion: 1.2\nArchitecture: arm64\nInstalled-Size: 80\nDepends: base,\n helper\n"
+        }
+      }
+    },
+    {
+      "kind": "workflow",
+      "id": "security.deadline_gate",
+      "domain": "security",
+      "description": "Flag an existing patch queue for review; skip the report if no record marked Known is due.",
+      "request": {
+        "action": "run",
+        "input": {
+          "path": "deadlines.json"
+        },
+        "plan": {
+          "version": 1,
+          "steps": [
+            {
+              "id": "queue",
+              "op": "security.remediation_file",
+              "args": {
+                "path": {
+                  "$ref": "input.path"
+                }
+              }
+            },
+            {
+              "id": "escalate",
+              "op": "logic.compare",
+              "args": {
+                "left": {
+                  "$ref": "queue.knownRansomwareDue"
+                },
+                "right": 0,
+                "operator": "gt"
+              }
+            },
+            {
+              "id": "report",
+              "op": "data.frequency",
+              "args": {
+                "values": {
+                  "$ref": "queue.dueIds"
+                }
+              },
+              "when": {
+                "$ref": "escalate"
+              }
+            }
+          ],
+          "return": {
+            "escalate": {
+              "$ref": "escalate"
+            },
+            "pending": {
+              "$ref": "queue.pending"
+            },
+            "report": {
+              "$ref": "report"
+            }
+          }
+        }
+      },
+      "expected": {
+        "escalate": true,
+        "pending": 1,
+        "report": [
+          {
+            "value": "CVE-2099-1000",
+            "count": 1
+          }
+        ]
+      },
+      "draft": {
+        "s": [
+          [
+            "security.remediation_file",
+            {
+              "path": {
+                "@": "input.path"
+              }
+            }
+          ],
+          [
+            "logic.compare",
+            {
+              "left": {
+                "@": "1.knownRansomwareDue"
+              },
+              "right": 0,
+              "operator": "gt"
+            }
+          ],
+          [
+            "data.frequency",
+            {
+              "values": {
+                "@": "1.dueIds"
+              }
+            },
+            {
+              "@": "2"
+            }
+          ]
+        ],
+        "o": {
+          "escalate": {
+            "@": "2"
+          },
+          "pending": {
+            "@": "1.pending"
+          },
+          "report": {
+            "@": "3"
+          }
+        }
+      },
+      "fixtures": {
+        "deadlines.json": {
+          "records": [
+            {
+              "id": "CVE-2099-1000",
+              "dueDate": "2099-01-03",
+              "ransomware": "Known"
+            },
+            {
+              "id": "CVE-2099-2000",
+              "dueDate": "2099-01-06",
+              "ransomware": "Unknown"
+            }
+          ],
+          "asOf": "2099-01-04"
+        }
+      }
+    },
+    {
+      "kind": "workflow",
+      "id": "coding.inspect_verified_source",
+      "domain": "coding",
+      "description": "Gate a source review on the approved SHA-256. Use a fixed workspace snapshot so the checked file cannot change before the line-window read.",
+      "request": {
+        "action": "run",
+        "input": {
+          "path": "README.md",
+          "sha256": "1c473a0c3dd67cba42afd312f77fe2142d08659b4b4c6b1ad19a1ea379b49f18"
+        },
+        "plan": {
+          "version": 1,
+          "steps": [
+            {
+              "id": "artifact",
+              "op": "files.provenance",
+              "args": {
+                "path": {
+                  "$ref": "input.path"
+                }
+              }
+            },
+            {
+              "id": "matches",
+              "op": "quality.equal",
+              "args": {
+                "left": {
+                  "$ref": "artifact.sha256"
+                },
+                "right": {
+                  "$ref": "input.sha256"
+                }
+              }
+            },
+            {
+              "id": "gate",
+              "op": "quality.require",
+              "args": {
+                "condition": {
+                  "$ref": "matches"
+                },
+                "message": "Approved source digest did not match"
+              }
+            },
+            {
+              "id": "file",
+              "op": "files.read",
+              "args": {
+                "path": {
+                  "$ref": "input.path"
+                },
+                "lines": 100
+              },
+              "when": {
+                "$ref": "gate"
+              }
+            },
+            {
+              "id": "markers",
+              "op": "code.todos",
+              "args": {
+                "text": {
+                  "$ref": "file.text"
+                }
+              }
+            }
+          ],
+          "return": {
+            "sha256": {
+              "$ref": "artifact.sha256"
+            },
+            "totalLines": {
+              "$ref": "artifact.totalLines"
+            },
+            "markers": {
+              "$ref": "markers"
+            }
+          }
+        }
+      },
+      "expected": {
+        "sha256": "1c473a0c3dd67cba42afd312f77fe2142d08659b4b4c6b1ad19a1ea379b49f18",
+        "totalLines": 6,
+        "markers": [
+          {
+            "line": 5,
+            "text": "TODO: check the sample size."
+          }
+        ]
+      },
+      "draft": {
+        "s": [
+          [
+            "files.provenance",
+            {
+              "path": {
+                "@": "input.path"
+              }
+            }
+          ],
+          [
+            "quality.equal",
+            {
+              "left": {
+                "@": "1.sha256"
+              },
+              "right": {
+                "@": "input.sha256"
+              }
+            }
+          ],
+          [
+            "quality.require",
+            {
+              "condition": {
+                "@": "2"
+              },
+              "message": "Approved source digest did not match"
+            }
+          ],
+          [
+            "files.read",
+            {
+              "path": {
+                "@": "input.path"
+              },
+              "lines": 100
+            },
+            {
+              "@": "3"
+            }
+          ],
+          [
+            "code.todos",
+            {
+              "text": {
+                "@": "4.text"
+              }
+            }
+          ]
+        ],
+        "o": {
+          "sha256": {
+            "@": "1.sha256"
+          },
+          "totalLines": {
+            "@": "1.totalLines"
+          },
+          "markers": {
+            "@": "5"
+          }
+        }
+      },
+      "fixtures": {
+        "README.md": "# Field notes\n\n## Method\nSee https://example.com/field-notes.\nTODO: check the sample size.\n"
+      }
+    },
+    {
+      "kind": "schedule",
+      "id": "repo-review",
+      "domain": "repo",
+      "description": "Recurring README check with a word threshold, a conditional outline and UTC bounds.",
+      "config": {
+        "version": 1,
+        "schedules": [
+          {
+            "id": "repo-review",
+            "at": "2030-01-01T08:00:00Z",
+            "everyMs": 900000,
+            "until": "2030-01-01T18:00:00Z",
+            "input": {
+              "path": "README.md",
+              "minimumWords": 50
+            },
+            "plan": {
+              "version": 1,
+              "steps": [
+                {
+                  "id": "source",
+                  "op": "files.read",
+                  "args": {
+                    "path": {
+                      "$ref": "input.path"
+                    },
+                    "lines": 250
+                  }
+                },
+                {
+                  "id": "size",
+                  "op": "text.measure",
+                  "args": {
+                    "text": {
+                      "$ref": "source.text"
+                    }
+                  }
+                },
+                {
+                  "id": "ready",
+                  "op": "logic.compare",
+                  "args": {
+                    "operator": "gte",
+                    "left": {
+                      "$ref": "size.words"
+                    },
+                    "right": {
+                      "$ref": "input.minimumWords"
+                    }
+                  }
+                },
+                {
+                  "id": "outline",
+                  "op": "docs.outline",
+                  "when": {
+                    "$ref": "ready"
+                  },
+                  "afterMs": 100,
+                  "args": {
+                    "text": {
+                      "$ref": "source.text"
+                    }
+                  }
+                }
+              ],
+              "return": {
+                "ready": {
+                  "$ref": "ready"
+                },
+                "words": {
+                  "$ref": "size.words"
+                },
+                "headings": {
+                  "$ref": "outline"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "expected": {
+        "id": "repo-review",
+        "slot": 1893484800000,
+        "scheduledFor": "2030-01-01T08:00:00.000Z",
+        "status": "completed",
+        "result": {
+          "ready": false,
+          "words": 14,
+          "headings": null
+        }
+      },
+      "draft": {
+        "s": [
+          [
+            "files.read",
+            {
+              "path": {
+                "@": "input.path"
+              },
+              "lines": 250
+            }
+          ],
+          [
+            "text.measure",
+            {
+              "text": {
+                "@": "1.text"
+              }
+            }
+          ],
+          [
+            "logic.compare",
+            {
+              "operator": "gte",
+              "left": {
+                "@": "2.words"
+              },
+              "right": {
+                "@": "input.minimumWords"
+              }
+            }
+          ],
+          [
+            "docs.outline",
+            {
+              "text": {
+                "@": "1.text"
+              }
+            },
+            {
+              "@": "3"
+            },
+            100
+          ]
+        ],
+        "o": {
+          "ready": {
+            "@": "3"
+          },
+          "words": {
+            "@": "2.words"
+          },
+          "headings": {
+            "@": "4"
+          }
+        },
+        "schedule": {
+          "id": "repo-review",
+          "at": "2030-01-01T08:00:00Z",
+          "everyMs": 900000,
+          "until": "2030-01-01T18:00:00Z"
+        }
+      },
+      "fixtures": {
+        "README.md": "# Field notes\n\n## Method\nSee https://example.com/field-notes.\nTODO: check the sample size.\n"
+      }
+    }
+  ]
+}

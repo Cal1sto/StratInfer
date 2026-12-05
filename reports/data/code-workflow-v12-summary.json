@@ -1,0 +1,2645 @@
+{
+  "schema": "stratinfer-code-workflow-v12-public-v1",
+  "liveOutcomes": 21000,
+  "conditions": {
+    "version": "artifact-paired-v12",
+    "model": "qwen3.8-flash-next-iq3_s",
+    "lanes": 8,
+    "maxCompletion": 1600,
+    "maxTurns": 8,
+    "caseTimeoutMs": 240000,
+    "workflowCache": false,
+    "suiteFingerprint": "31102f0a4c18a7bacee1ba69777e20817da96153eca573a3e847cf3bd6870408",
+    "oracleTools": 51,
+    "promptFingerprint": "852727e88aec0211e36a70410c3476838525278b8e632c6be06372b0b648e7f1",
+    "sequentialPromptFingerprint": "c58cb2c2a7291b0b810714baee03290d38f14740f0104d3b5eda8366b3569ac8",
+    "experimentalDesign": "one arm at a time"
+  },
+  "totals": {
+    "workflow": {
+      "attempted": 7000,
+      "exact": 7000,
+      "modelCalls": 8038,
+      "meteredCalls": 8038,
+      "promptTokens": 21964303,
+      "completionTokens": 207194,
+      "toolCalls": 7562,
+      "toolMs": 15383.130000007046,
+      "toolBytes": 947756,
+      "p50Ms": 14155.550700000022,
+      "p95Ms": 27612.571400000015,
+      "failures": {},
+      "joules": 1983866.3920000002,
+      "seconds": 12358.141,
+      "joulesPerExact": 283.4094845714286
+    },
+    "mcp": {
+      "attempted": 7000,
+      "exact": 6986,
+      "modelCalls": 8246,
+      "meteredCalls": 8238,
+      "promptTokens": 17973785,
+      "completionTokens": 198648,
+      "toolCalls": 7959,
+      "toolMs": 25953.006599999997,
+      "toolBytes": 2235961,
+      "p50Ms": 14733.182199999923,
+      "p95Ms": 38797.827200000174,
+      "failures": {
+        "CASE_TIMEOUT": 8,
+        "MODEL_BUDGET": 6
+      },
+      "joules": 2844864.8770000003,
+      "seconds": 16706.86,
+      "joulesPerExact": 407.2237155740052
+    },
+    "sequential": {
+      "attempted": 7000,
+      "exact": 6995,
+      "modelCalls": 8199,
+      "meteredCalls": 8194,
+      "promptTokens": 17866979,
+      "completionTokens": 197984,
+      "toolCalls": 7957,
+      "toolMs": 15826.062599987554,
+      "toolBytes": 2260580,
+      "p50Ms": 13426.918999999994,
+      "p95Ms": 39234.63270000019,
+      "failures": {
+        "CASE_TIMEOUT": 5
+      },
+      "joules": 2810408.9590000003,
+      "seconds": 16487.891,
+      "joulesPerExact": 401.77397555396715
+    }
+  },
+  "tokenComparisons": {
+    "mcp": {
+      "meteredPairs": 6986,
+      "tokens": {
+        "input": {
+          "workflow": 21926219,
+          "baseline": 17841184,
+          "saved": -4085035,
+          "savedPercent": -22.89665865225088
+        },
+        "output": {
+          "workflow": 206902,
+          "baseline": 197107,
+          "saved": -9795,
+          "savedPercent": -4.969382112253751
+        },
+        "total": {
+          "workflow": 22133121,
+          "baseline": 18038291,
+          "saved": -4094830,
+          "savedPercent": -22.700764723221287
+        }
+      }
+    },
+    "sequential": {
+      "meteredPairs": 6995,
+      "tokens": {
+        "input": {
+          "workflow": 21950651,
+          "baseline": 17853966,
+          "saved": -4096685,
+          "savedPercent": -22.945518099451967
+        },
+        "output": {
+          "workflow": 207109,
+          "baseline": 197427,
+          "saved": -9682,
+          "savedPercent": -4.904091132418565
+        },
+        "total": {
+          "workflow": 22157760,
+          "baseline": 18051393,
+          "saved": -4106367,
+          "savedPercent": -22.74820009735537
+        }
+      }
+    }
+  },
+  "domains": {
+    "agent": {
+      "manifestHash": "54964db914a60d138b27333115606b1fe002063545c900720d3eedd504b802a9",
+      "sources": {
+        "debian-bookworm": {
+          "origin": "https://deb.debian.org/debian/dists/bookworm/main/binary-amd64/Packages.xz",
+          "revision": "aa5e83bbf4e08c73e450f6037842cf70871681b886ca2e103835d9b8df68a03a",
+          "cases": 1000
+        }
+      },
+      "arms": {
+        "workflow": {
+          "attempted": 1000,
+          "exact": 1000,
+          "modelCalls": 1000,
+          "meteredCalls": 1000,
+          "promptTokens": 2741750,
+          "completionTokens": 19250,
+          "toolCalls": 1000,
+          "toolMs": 2101.9785999993182,
+          "toolBytes": 323091,
+          "p50Ms": 11333.021200000003,
+          "p95Ms": 17544.837100000004,
+          "failures": {}
+        },
+        "mcp": {
+          "attempted": 1000,
+          "exact": 1000,
+          "modelCalls": 1000,
+          "meteredCalls": 1000,
+          "promptTokens": 2205750,
+          "completionTokens": 24250,
+          "toolCalls": 1000,
+          "toolMs": 3376.779699999486,
+          "toolBytes": 435569,
+          "p50Ms": 5557.940500000026,
+          "p95Ms": 10303.037899999996,
+          "failures": {}
+        },
+        "sequential": {
+          "attempted": 1000,
+          "exact": 1000,
+          "modelCalls": 1000,
+          "meteredCalls": 1000,
+          "promptTokens": 2205750,
+          "completionTokens": 24250,
+          "toolCalls": 1000,
+          "toolMs": 2038.1874999999454,
+          "toolBytes": 435569,
+          "p50Ms": 5583.129599999986,
+          "p95Ms": 10251.718699999969,
+          "failures": {}
+        }
+      },
+      "energy": {
+        "workflow": {
+          "joules": 244303.50999999998,
+          "seconds": 1460.016,
+          "idleEstimateJoules": 28003.690886400003,
+          "joulesPerExact": 244.30351,
+          "devices": [
+            {
+              "name": "NVIDIA GeForce RTX 5090",
+              "joules": 221371.623,
+              "idleEstimateJoules": 6437.0158752
+            },
+            {
+              "name": "NVIDIA GeForce RTX 4080 SUPER",
+              "joules": 22931.887,
+              "idleEstimateJoules": 21566.675011200005
+            }
+          ]
+        },
+        "mcp": {
+          "joules": 131069.944,
+          "seconds": 808.656,
+          "idleEstimateJoules": 28781.605080447516,
+          "joulesPerExact": 131.069944,
+          "devices": [
+            {
+              "name": "NVIDIA GeForce RTX 5090",
+              "joules": 118077.016,
+              "idleEstimateJoules": 17243.232105487477
+            },
+            {
+              "name": "NVIDIA GeForce RTX 4080 SUPER",
+              "joules": 12992.928,
+              "idleEstimateJoules": 11538.37297496004
+            }
+          ]
+        },
+        "sequential": {
+          "joules": 133801.513,
+          "seconds": 822.219,
+          "idleEstimateJoules": 29710.335419,
+          "joulesPerExact": 133.801513,
+          "devices": [
+            {
+              "name": "NVIDIA GeForce RTX 5090",
+              "joules": 120891.286,
+              "idleEstimateJoules": 17936.6526704
+            },
+            {
+              "name": "NVIDIA GeForce RTX 4080 SUPER",
+              "joules": 12910.227,
+              "idleEstimateJoules": 11773.6827486
+            }
+          ]
+        }
+      },
+      "comparisons": {
+        "mcp": {
+          "bothExact": 1000,
+          "onlyWorkflowExact": 0,
+          "onlyBaselineExact": 0,
+          "neitherExact": 0,
+          "meteredPairs": 1000,
+          "tokens": {
+            "input": {
+              "workflow": 2741750,
+              "baseline": 2205750,
+              "saved": -536000,
+              "savedPercent": -24.300124674147117
+            },
+            "output": {
+              "workflow": 19250,
+              "baseline": 24250,
+              "saved": 5000,
+              "savedPercent": 20.61855670103093
+            },
+            "total": {
+              "workflow": 2761000,
+              "baseline": 2230000,
+              "saved": -531000,
+              "savedPercent": -23.81165919282511
+            }
+          },
+          "workflowTokens": 2761000,
+          "baselineTokens": 2230000,
+          "savingPercent": -23.81165919282511,
+          "pairedMedianDeltaMs": 5087.387100000051
+        },
+        "sequential": {
+          "bothExact": 1000,
+          "onlyWorkflowExact": 0,
+          "onlyBaselineExact": 0,
+          "neitherExact": 0,
+          "meteredPairs": 1000,
+          "tokens": {
+            "input": {
+              "workflow": 2741750,
+              "baseline": 2205750,
+              "saved": -536000,
+              "savedPercent": -24.300124674147117
+            },
+            "output": {
+              "workflow": 19250,
+              "baseline": 24250,
+              "saved": 5000,
+              "savedPercent": 20.61855670103093
+            },
+            "total": {
+              "workflow": 2761000,
+              "baseline": 2230000,
+              "saved": -531000,
+              "savedPercent": -23.81165919282511
+            }
+          },
+          "workflowTokens": 2761000,
+          "baselineTokens": 2230000,
+          "savingPercent": -23.81165919282511,
+          "pairedMedianDeltaMs": 4888.280100000091
+        }
+      },
+      "families": {
+        "agent-gated": {
+          "workflow": {
+            "attempted": 250,
+            "exact": 250,
+            "modelCalls": 250,
+            "meteredCalls": 250,
+            "promptTokens": 688250,
+            "completionTokens": 4750,
+            "toolCalls": 250,
+            "toolMs": 599.0612999988516,
+            "toolBytes": 96630,
+            "p50Ms": 11584.315999999992,
+            "p95Ms": 15013.692899999907,
+            "failures": {}
+          },
+          "mcp": {
+            "attempted": 250,
+            "exact": 250,
+            "modelCalls": 250,
+            "meteredCalls": 250,
+            "promptTokens": 550500,
+            "completionTokens": 6250,
+            "toolCalls": 250,
+            "toolMs": 860.4501999997628,
+            "toolBytes": 107380,
+            "p50Ms": 5552.683899999989,
+            "p95Ms": 10374.594800000006,
+            "failures": {}
+          },
+          "sequential": {
+            "attempted": 250,
+            "exact": 250,
+            "modelCalls": 250,
+            "meteredCalls": 250,
+            "promptTokens": 550500,
+            "completionTokens": 6250,
+            "toolCalls": 250,
+            "toolMs": 528.06389999972,
+            "toolBytes": 107380,
+            "p50Ms": 5582.765999999974,
+            "p95Ms": 10616.16009999998,
+            "failures": {}
+          }
+        },
+        "agent-preparation": {
+          "workflow": {
+            "attempted": 500,
+            "exact": 500,
+            "modelCalls": 500,
+            "meteredCalls": 500,
+            "promptTokens": 1374000,
+            "completionTokens": 8500,
+            "toolCalls": 500,
+            "toolMs": 1029.4808000017983,
+            "toolBytes": 196218,
+            "p50Ms": 8711.491099999985,
+            "p95Ms": 12051.467999999877,
+            "failures": {}
+          },
+          "mcp": {
+            "attempted": 500,
+            "exact": 500,
+            "modelCalls": 500,
+            "meteredCalls": 500,
+            "promptTokens": 1108500,
+            "completionTokens": 12000,
+            "toolCalls": 500,
+            "toolMs": 1694.3832000007314,
+            "toolBytes": 217718,
+            "p50Ms": 5915.040000000037,
+            "p95Ms": 10292.972299999994,
+            "failures": {}
+          },
+          "sequential": {
+            "attempted": 500,
+            "exact": 500,
+            "modelCalls": 500,
+            "meteredCalls": 500,
+            "promptTokens": 1108500,
+            "completionTokens": 12000,
+            "toolCalls": 500,
+            "toolMs": 1014.2833000006158,
+            "toolBytes": 217718,
+            "p50Ms": 5596.891799999983,
+            "p95Ms": 10201.453000000001,
+            "failures": {}
+          }
+        },
+        "agent-preparation-focused": {
+          "workflow": {
+            "attempted": 250,
+            "exact": 250,
+            "modelCalls": 250,
+            "meteredCalls": 250,
+            "promptTokens": 679500,
+            "completionTokens": 6000,
+            "toolCalls": 250,
+            "toolMs": 473.4364999986683,
+            "toolBytes": 30243,
+            "p50Ms": 16553.04230000009,
+            "p95Ms": 18549.284900000086,
+            "failures": {}
+          },
+          "mcp": {
+            "attempted": 250,
+            "exact": 250,
+            "modelCalls": 250,
+            "meteredCalls": 250,
+            "promptTokens": 546750,
+            "completionTokens": 6000,
+            "toolCalls": 250,
+            "toolMs": 821.9462999989919,
+            "toolBytes": 110471,
+            "p50Ms": 5155.173199999961,
+            "p95Ms": 10186.280599999998,
+            "failures": {}
+          },
+          "sequential": {
+            "attempted": 250,
+            "exact": 250,
+            "modelCalls": 250,
+            "meteredCalls": 250,
+            "promptTokens": 546750,
+            "completionTokens": 6000,
+            "toolCalls": 250,
+            "toolMs": 495.84029999960967,
+            "toolBytes": 110471,
+            "p50Ms": 5323.255499999999,
+            "p95Ms": 10133.867800000007,
+            "failures": {}
+          }
+        }
+      },
+      "referenceSteps": {
+        "3": {
+          "workflow": {
+            "attempted": 750,
+            "exact": 750,
+            "modelCalls": 750,
+            "meteredCalls": 750,
+            "promptTokens": 2053500,
+            "completionTokens": 14500,
+            "toolCalls": 750,
+            "toolMs": 1502.9173000004666,
+            "toolBytes": 226461,
+            "p50Ms": 10911.706200000132,
+            "p95Ms": 17600.915099999984,
+            "failures": {}
+          },
+          "mcp": {
+            "attempted": 750,
+            "exact": 750,
+            "modelCalls": 750,
+            "meteredCalls": 750,
+            "promptTokens": 1655250,
+            "completionTokens": 18000,
+            "toolCalls": 750,
+            "toolMs": 2516.3294999997233,
+            "toolBytes": 328189,
+            "p50Ms": 5563.366500000004,
+            "p95Ms": 10272.82460000005,
+            "failures": {}
+          },
+          "sequential": {
+            "attempted": 750,
+            "exact": 750,
+            "modelCalls": 750,
+            "meteredCalls": 750,
+            "promptTokens": 1655250,
+            "completionTokens": 18000,
+            "toolCalls": 750,
+            "toolMs": 1510.1236000002255,
+            "toolBytes": 328189,
+            "p50Ms": 5583.129599999986,
+            "p95Ms": 10186.8358,
+            "failures": {}
+          }
+        },
+        "4": {
+          "workflow": {
+            "attempted": 250,
+            "exact": 250,
+            "modelCalls": 250,
+            "meteredCalls": 250,
+            "promptTokens": 688250,
+            "completionTokens": 4750,
+            "toolCalls": 250,
+            "toolMs": 599.0612999988516,
+            "toolBytes": 96630,
+            "p50Ms": 11584.315999999992,
+            "p95Ms": 15013.692899999907,
+            "failures": {}
+          },
+          "mcp": {
+            "attempted": 250,
+            "exact": 250,
+            "modelCalls": 250,
+            "meteredCalls": 250,
+            "promptTokens": 550500,
+            "completionTokens": 6250,
+            "toolCalls": 250,
+            "toolMs": 860.4501999997628,
+            "toolBytes": 107380,
+            "p50Ms": 5552.683899999989,
+            "p95Ms": 10374.594800000006,
+            "failures": {}
+          },
+          "sequential": {
+            "attempted": 250,
+            "exact": 250,
+            "modelCalls": 250,
+            "meteredCalls": 250,
+            "promptTokens": 550500,
+            "completionTokens": 6250,
+            "toolCalls": 250,
+            "toolMs": 528.06389999972,
+            "toolBytes": 107380,
+            "p50Ms": 5582.765999999974,
+            "p95Ms": 10616.16009999998,
+            "failures": {}
+          }
+        }
+      }
+    },
+    "research": {
+      "manifestHash": "8f682ad5df5424ea0ca42d8c4850f08e97957672db9fed2675673b348c807cc5",
+      "sources": {
+        "europe-pmc": {
+          "origin": "https://www.ebi.ac.uk/europepmc/webservices/rest/search",
+          "revision": "0c034d6b288e790a71f6e566dbcd122969fe23d8a4963b72f0a8b0b97f06ec78",
+          "cases": 1000
+        }
+      },
+      "arms": {
+        "workflow": {
+          "attempted": 1000,
+          "exact": 1000,
+          "modelCalls": 1000,
+          "meteredCalls": 1000,
+          "promptTokens": 2714994,
+          "completionTokens": 36320,
+          "toolCalls": 1000,
+          "toolMs": 2039.3102999999792,
+          "toolBytes": 68598,
+          "p50Ms": 14652.054699999979,
+          "p95Ms": 16987.388000000035,
+          "failures": {}
+        },
+        "mcp": {
+          "attempted": 1000,
+          "exact": 1000,
+          "modelCalls": 1000,
+          "meteredCalls": 1000,
+          "promptTokens": 2153994,
+          "completionTokens": 23000,
+          "toolCalls": 1000,
+          "toolMs": 3654.9040000040804,
+          "toolBytes": 110940,
+          "p50Ms": 24380.68889999995,
+          "p95Ms": 27023.41969999997,
+          "failures": {}
+        },
+        "sequential": {
+          "attempted": 1000,
+          "exact": 1000,
+          "modelCalls": 1000,
+          "meteredCalls": 1000,
+          "promptTokens": 2153994,
+          "completionTokens": 23000,
+          "toolCalls": 1000,
+          "toolMs": 2212.513099995991,
+          "toolBytes": 110940,
+          "p50Ms": 24377.474700000137,
+          "p95Ms": 24575.466500000097,
+          "failures": {}
+        }
+      },
+      "energy": {
+        "workflow": {
+          "joules": 298214.073,
+          "seconds": 1881.297,
+          "idleEstimateJoules": 62972.7799008,
+          "joulesPerExact": 298.214073,
+          "devices": [
+            {
+              "name": "NVIDIA GeForce RTX 5090",
+              "joules": 268414.458,
+              "idleEstimateJoules": 36116.6381268
+            },
+            {
+              "name": "NVIDIA GeForce RTX 4080 SUPER",
+              "joules": 29799.615,
+              "idleEstimateJoules": 26856.141774
+            }
+          ]
+        },
+        "mcp": {
+          "joules": 528109.258,
+          "seconds": 3048.375,
+          "idleEstimateJoules": 109138.53142500001,
+          "joulesPerExact": 528.1092580000001,
+          "devices": [
+            {
+              "name": "NVIDIA GeForce RTX 5090",
+              "joules": 479975.64,
+              "idleEstimateJoules": 63910.807675000004
+            },
+            {
+              "name": "NVIDIA GeForce RTX 4080 SUPER",
+              "joules": 48133.618,
+              "idleEstimateJoules": 45227.723750000005
+            }
+          ]
+        },
+        "sequential": {
+          "joules": 526264.255,
+          "seconds": 3031.953,
+          "idleEstimateJoules": 106120.1741718,
+          "joulesPerExact": 526.264255,
+          "devices": [
+            {
+              "name": "NVIDIA GeForce RTX 5090",
+              "joules": 478754.332,
+              "idleEstimateJoules": 64182.200275799994
+            },
+            {
+              "name": "NVIDIA GeForce RTX 4080 SUPER",
+              "joules": 47509.923,
+              "idleEstimateJoules": 41937.973895999996
+            }
+          ]
+        }
+      },
+      "comparisons": {
+        "mcp": {
+          "bothExact": 1000,
+          "onlyWorkflowExact": 0,
+          "onlyBaselineExact": 0,
+          "neitherExact": 0,
+          "meteredPairs": 1000,
+          "tokens": {
+            "input": {
+              "workflow": 2714994,
+              "baseline": 2153994,
+              "saved": -561000,
+              "savedPercent": -26.044640792871288
+            },
+            "output": {
+              "workflow": 36320,
+              "baseline": 23000,
+              "saved": -13320,
+              "savedPercent": -57.91304347826087
+            },
+            "total": {
+              "workflow": 2751314,
+              "baseline": 2176994,
+              "saved": -574320,
+              "savedPercent": -26.381331321997212
+            }
+          },
+          "workflowTokens": 2751314,
+          "baselineTokens": 2176994,
+          "savingPercent": -26.381331321997212,
+          "pairedMedianDeltaMs": -9724.396200000308
+        },
+        "sequential": {
+          "bothExact": 1000,
+          "onlyWorkflowExact": 0,
+          "onlyBaselineExact": 0,
+          "neitherExact": 0,
+          "meteredPairs": 1000,
+          "tokens": {
+            "input": {
+              "workflow": 2714994,
+              "baseline": 2153994,
+              "saved": -561000,
+              "savedPercent": -26.044640792871288
+            },
+            "output": {
+              "workflow": 36320,
+              "baseline": 23000,
+              "saved": -13320,
+              "savedPercent": -57.91304347826087
+            },
+            "total": {
+              "workflow": 2751314,
+              "baseline": 2176994,
+              "saved": -574320,
+              "savedPercent": -26.381331321997212
+            }
+          },
+          "workflowTokens": 2751314,
+          "baselineTokens": 2176994,
+          "savingPercent": -26.381331321997212,
+          "pairedMedianDeltaMs": -9712.523400000064
+        }
+      },
+      "families": {
+        "research-screening": {
+          "workflow": {
+            "attempted": 666,
+            "exact": 666,
+            "modelCalls": 666,
+            "meteredCalls": 666,
+            "promptTokens": 1810188,
+            "completionTokens": 22644,
+            "toolCalls": 666,
+            "toolMs": 1368.5734999992455,
+            "toolBytes": 47313,
+            "p50Ms": 13619.679699999993,
+            "p95Ms": 14784.19069999992,
+            "failures": {}
+          },
+          "mcp": {
+            "attempted": 666,
+            "exact": 666,
+            "modelCalls": 666,
+            "meteredCalls": 666,
+            "promptTokens": 1436562,
+            "completionTokens": 15318,
+            "toolCalls": 666,
+            "toolMs": 2434.3937000036276,
+            "toolBytes": 72621,
+            "p50Ms": 24380.35990000004,
+            "p95Ms": 27007.87930000003,
+            "failures": {}
+          },
+          "sequential": {
+            "attempted": 666,
+            "exact": 666,
+            "modelCalls": 666,
+            "meteredCalls": 666,
+            "promptTokens": 1436562,
+            "completionTokens": 15318,
+            "toolCalls": 666,
+            "toolMs": 1481.561199996493,
+            "toolBytes": 72621,
+            "p50Ms": 24377.249899999995,
+            "p95Ms": 26970.258799999952,
+            "failures": {}
+          }
+        },
+        "research-screening-focused": {
+          "workflow": {
+            "attempted": 334,
+            "exact": 334,
+            "modelCalls": 334,
+            "meteredCalls": 334,
+            "promptTokens": 904806,
+            "completionTokens": 13676,
+            "toolCalls": 334,
+            "toolMs": 670.7368000007336,
+            "toolBytes": 21285,
+            "p50Ms": 16870.27270000009,
+            "p95Ms": 18176.831800000044,
+            "failures": {}
+          },
+          "mcp": {
+            "attempted": 334,
+            "exact": 334,
+            "modelCalls": 334,
+            "meteredCalls": 334,
+            "promptTokens": 717432,
+            "completionTokens": 7682,
+            "toolCalls": 334,
+            "toolMs": 1220.5103000004528,
+            "toolBytes": 38319,
+            "p50Ms": 24380.737599999993,
+            "p95Ms": 27080.595100000035,
+            "failures": {}
+          },
+          "sequential": {
+            "attempted": 334,
+            "exact": 334,
+            "modelCalls": 334,
+            "meteredCalls": 334,
+            "promptTokens": 717432,
+            "completionTokens": 7682,
+            "toolCalls": 334,
+            "toolMs": 730.951899999498,
+            "toolBytes": 38319,
+            "p50Ms": 24378.27730000019,
+            "p95Ms": 24519.031399999978,
+            "failures": {}
+          }
+        }
+      },
+      "referenceSteps": {
+        "3": {
+          "workflow": {
+            "attempted": 1000,
+            "exact": 1000,
+            "modelCalls": 1000,
+            "meteredCalls": 1000,
+            "promptTokens": 2714994,
+            "completionTokens": 36320,
+            "toolCalls": 1000,
+            "toolMs": 2039.3102999999792,
+            "toolBytes": 68598,
+            "p50Ms": 14652.054699999979,
+            "p95Ms": 16987.388000000035,
+            "failures": {}
+          },
+          "mcp": {
+            "attempted": 1000,
+            "exact": 1000,
+            "modelCalls": 1000,
+            "meteredCalls": 1000,
+            "promptTokens": 2153994,
+            "completionTokens": 23000,
+            "toolCalls": 1000,
+            "toolMs": 3654.9040000040804,
+            "toolBytes": 110940,
+            "p50Ms": 24380.68889999995,
+            "p95Ms": 27023.41969999997,
+            "failures": {}
+          },
+          "sequential": {
+            "attempted": 1000,
+            "exact": 1000,
+            "modelCalls": 1000,
+            "meteredCalls": 1000,
+            "promptTokens": 2153994,
+            "completionTokens": 23000,
+            "toolCalls": 1000,
+            "toolMs": 2212.513099995991,
+            "toolBytes": 110940,
+            "p50Ms": 24377.474700000137,
+            "p95Ms": 24575.466500000097,
+            "failures": {}
+          }
+        }
+      }
+    },
+    "analysis": {
+      "manifestHash": "7b0c9f80b459550bab5c250971a094fe9804c508d6026e50e7ccbe6da6448274",
+      "sources": {
+        "usgs-comcat": {
+          "origin": "https://earthquake.usgs.gov/fdsnws/event/1/query",
+          "revision": "41645d56dd110ca5eb025e92e0a0fd6ad923ef288c1007d5d96e91221a32d919",
+          "cases": 1000
+        }
+      },
+      "arms": {
+        "workflow": {
+          "attempted": 1000,
+          "exact": 1000,
+          "modelCalls": 1476,
+          "meteredCalls": 1476,
+          "promptTokens": 4060966,
+          "completionTokens": 37503,
+          "toolCalls": 1000,
+          "toolMs": 2001.8565000028575,
+          "toolBytes": 64642,
+          "p50Ms": 19289.38679999998,
+          "p95Ms": 25496.092799999984,
+          "failures": {}
+        },
+        "mcp": {
+          "attempted": 1000,
+          "exact": 1000,
+          "modelCalls": 1000,
+          "meteredCalls": 1000,
+          "promptTokens": 2182974,
+          "completionTokens": 24565,
+          "toolCalls": 1000,
+          "toolMs": 3160.6808000007077,
+          "toolBytes": 123018,
+          "p50Ms": 12345.443300000159,
+          "p95Ms": 15915.862199999858,
+          "failures": {}
+        },
+        "sequential": {
+          "attempted": 1000,
+          "exact": 1000,
+          "modelCalls": 1000,
+          "meteredCalls": 1000,
+          "promptTokens": 2182974,
+          "completionTokens": 24550,
+          "toolCalls": 1000,
+          "toolMs": 2008.490500000993,
+          "toolBytes": 122970,
+          "p50Ms": 11179.123299999977,
+          "p95Ms": 15915.7134,
+          "failures": {}
+        }
+      },
+      "energy": {
+        "workflow": {
+          "joules": 382652.191,
+          "seconds": 2306.093,
+          "idleEstimateJoules": 80742.92672993333,
+          "joulesPerExact": 382.652191,
+          "devices": [
+            {
+              "name": "NVIDIA GeForce RTX 5090",
+              "joules": 344806.415,
+              "idleEstimateJoules": 45747.50423633333
+            },
+            {
+              "name": "NVIDIA GeForce RTX 4080 SUPER",
+              "joules": 37845.776,
+              "idleEstimateJoules": 34995.4224936
+            }
+          ]
+        },
+        "mcp": {
+          "joules": 267616.401,
+          "seconds": 1568.984,
+          "idleEstimateJoules": 55353.96471786666,
+          "joulesPerExact": 267.616401,
+          "devices": [
+            {
+              "name": "NVIDIA GeForce RTX 5090",
+              "joules": 243162.68,
+              "idleEstimateJoules": 32077.250286399994
+            },
+            {
+              "name": "NVIDIA GeForce RTX 4080 SUPER",
+              "joules": 24453.721,
+              "idleEstimateJoules": 23276.714431466662
+            }
+          ]
+        },
+        "sequential": {
+          "joules": 244273.53300000002,
+          "seconds": 1441.281,
+          "idleEstimateJoules": 50506.90616839999,
+          "joulesPerExact": 244.27353300000001,
+          "devices": [
+            {
+              "name": "NVIDIA GeForce RTX 5090",
+              "joules": 221855.333,
+              "idleEstimateJoules": 30463.779984599994
+            },
+            {
+              "name": "NVIDIA GeForce RTX 4080 SUPER",
+              "joules": 22418.2,
+              "idleEstimateJoules": 20043.1261838
+            }
+          ]
+        }
+      },
+      "comparisons": {
+        "mcp": {
+          "bothExact": 1000,
+          "onlyWorkflowExact": 0,
+          "onlyBaselineExact": 0,
+          "neitherExact": 0,
+          "meteredPairs": 1000,
+          "tokens": {
+            "input": {
+              "workflow": 4060966,
+              "baseline": 2182974,
+              "saved": -1877992,
+              "savedPercent": -86.02905943909548
+            },
+            "output": {
+              "workflow": 37503,
+              "baseline": 24565,
+              "saved": -12938,
+              "savedPercent": -52.66843069407694
+            },
+            "total": {
+              "workflow": 4098469,
+              "baseline": 2207539,
+              "saved": -1890930,
+              "savedPercent": -85.657829827695
+            }
+          },
+          "workflowTokens": 4098469,
+          "baselineTokens": 2207539,
+          "savingPercent": -85.657829827695,
+          "pairedMedianDeltaMs": 5983.254400000209
+        },
+        "sequential": {
+          "bothExact": 1000,
+          "onlyWorkflowExact": 0,
+          "onlyBaselineExact": 0,
+          "neitherExact": 0,
+          "meteredPairs": 1000,
+          "tokens": {
+            "input": {
+              "workflow": 4060966,
+              "baseline": 2182974,
+              "saved": -1877992,
+              "savedPercent": -86.02905943909548
+            },
+            "output": {
+              "workflow": 37503,
+              "baseline": 24550,
+              "saved": -12953,
+              "savedPercent": -52.76171079429735
+            },
+            "total": {
+              "workflow": 4098469,
+              "baseline": 2207524,
+              "saved": -1890945,
+              "savedPercent": -85.65909136208711
+            }
+          },
+          "workflowTokens": 4098469,
+          "baselineTokens": 2207524,
+          "savingPercent": -85.65909136208711,
+          "pairedMedianDeltaMs": 7426.684899999993
+        }
+      },
+      "families": {
+        "analysis-distribution": {
+          "workflow": {
+            "attempted": 666,
+            "exact": 666,
+            "modelCalls": 1142,
+            "meteredCalls": 1142,
+            "promptTokens": 3157162,
+            "completionTokens": 26172,
+            "toolCalls": 666,
+            "toolMs": 1336.3517000005231,
+            "toolBytes": 52618,
+            "p50Ms": 21482.930699999968,
+            "p95Ms": 25992.979599999846,
+            "failures": {}
+          },
+          "mcp": {
+            "attempted": 666,
+            "exact": 666,
+            "modelCalls": 666,
+            "meteredCalls": 666,
+            "promptTokens": 1462536,
+            "completionTokens": 15318,
+            "toolCalls": 666,
+            "toolMs": 2113.1829999998736,
+            "toolBytes": 78592,
+            "p50Ms": 12091.497800000012,
+            "p95Ms": 14827.857899999944,
+            "failures": {}
+          },
+          "sequential": {
+            "attempted": 666,
+            "exact": 666,
+            "modelCalls": 666,
+            "meteredCalls": 666,
+            "promptTokens": 1462536,
+            "completionTokens": 15318,
+            "toolCalls": 666,
+            "toolMs": 1367.6340000001328,
+            "toolBytes": 78592,
+            "p50Ms": 10007.983699999982,
+            "p95Ms": 14842.3767,
+            "failures": {}
+          }
+        },
+        "analysis-distribution-focused": {
+          "workflow": {
+            "attempted": 334,
+            "exact": 334,
+            "modelCalls": 334,
+            "meteredCalls": 334,
+            "promptTokens": 903804,
+            "completionTokens": 11331,
+            "toolCalls": 334,
+            "toolMs": 665.5048000023344,
+            "toolBytes": 12024,
+            "p50Ms": 17346.614900000015,
+            "p95Ms": 20959.042799999937,
+            "failures": {}
+          },
+          "mcp": {
+            "attempted": 334,
+            "exact": 334,
+            "modelCalls": 334,
+            "meteredCalls": 334,
+            "promptTokens": 720438,
+            "completionTokens": 9247,
+            "toolCalls": 334,
+            "toolMs": 1047.497800000834,
+            "toolBytes": 44426,
+            "p50Ms": 13285.599999999977,
+            "p95Ms": 17978.857900000003,
+            "failures": {}
+          },
+          "sequential": {
+            "attempted": 334,
+            "exact": 334,
+            "modelCalls": 334,
+            "meteredCalls": 334,
+            "promptTokens": 720438,
+            "completionTokens": 9232,
+            "toolCalls": 334,
+            "toolMs": 640.8565000008603,
+            "toolBytes": 44378,
+            "p50Ms": 13322.86540000001,
+            "p95Ms": 18042.220299999986,
+            "failures": {}
+          }
+        }
+      },
+      "referenceSteps": {
+        "3": {
+          "workflow": {
+            "attempted": 1000,
+            "exact": 1000,
+            "modelCalls": 1476,
+            "meteredCalls": 1476,
+            "promptTokens": 4060966,
+            "completionTokens": 37503,
+            "toolCalls": 1000,
+            "toolMs": 2001.8565000028575,
+            "toolBytes": 64642,
+            "p50Ms": 19289.38679999998,
+            "p95Ms": 25496.092799999984,
+            "failures": {}
+          },
+          "mcp": {
+            "attempted": 1000,
+            "exact": 1000,
+            "modelCalls": 1000,
+            "meteredCalls": 1000,
+            "promptTokens": 2182974,
+            "completionTokens": 24565,
+            "toolCalls": 1000,
+            "toolMs": 3160.6808000007077,
+            "toolBytes": 123018,
+            "p50Ms": 12345.443300000159,
+            "p95Ms": 15915.862199999858,
+            "failures": {}
+          },
+          "sequential": {
+            "attempted": 1000,
+            "exact": 1000,
+            "modelCalls": 1000,
+            "meteredCalls": 1000,
+            "promptTokens": 2182974,
+            "completionTokens": 24550,
+            "toolCalls": 1000,
+            "toolMs": 2008.490500000993,
+            "toolBytes": 122970,
+            "p50Ms": 11179.123299999977,
+            "p95Ms": 15915.7134,
+            "failures": {}
+          }
+        }
+      }
+    },
+    "calculation": {
+      "manifestHash": "f959062c019f7563345a6b4c833bfb96d743bda780810d152c605ed8d0ea22d1",
+      "sources": {
+        "world-bank": {
+          "origin": "https://api.worldbank.org/v2/country",
+          "revision": "c4247d98d8674c7fb404ae7b4759e3d5b8625f41c017e5909b9eeca44e8c84bd",
+          "cases": 1000
+        }
+      },
+      "arms": {
+        "workflow": {
+          "attempted": 1000,
+          "exact": 1000,
+          "modelCalls": 1562,
+          "meteredCalls": 1562,
+          "promptTokens": 4252999,
+          "completionTokens": 39963,
+          "toolCalls": 1562,
+          "toolMs": 3054.1291000015954,
+          "toolBytes": 37805,
+          "p50Ms": 26347.21629999997,
+          "p95Ms": 29082.89149999991,
+          "failures": {}
+        },
+        "mcp": {
+          "attempted": 1000,
+          "exact": 994,
+          "modelCalls": 1968,
+          "meteredCalls": 1968,
+          "promptTokens": 4304177,
+          "completionTokens": 42273,
+          "toolCalls": 1821,
+          "toolMs": 5859.579699989878,
+          "toolBytes": 207768,
+          "p50Ms": 36466.95999999996,
+          "p95Ms": 57008.2607,
+          "failures": {
+            "MODEL_BUDGET": 6
+          }
+        },
+        "sequential": {
+          "attempted": 1000,
+          "exact": 1000,
+          "modelCalls": 1911,
+          "meteredCalls": 1911,
+          "promptTokens": 4168668,
+          "completionTokens": 41561,
+          "toolCalls": 1813,
+          "toolMs": 3552.599499994656,
+          "toolBytes": 206563,
+          "p50Ms": 36493.177399999986,
+          "p95Ms": 53379.56450000033,
+          "failures": {}
+        }
+      },
+      "energy": {
+        "workflow": {
+          "joules": 425320.571,
+          "seconds": 2712.547,
+          "idleEstimateJoules": 64483.933139266665,
+          "joulesPerExact": 425.320571,
+          "devices": [
+            {
+              "name": "NVIDIA GeForce RTX 5090",
+              "joules": 381418.063,
+              "idleEstimateJoules": 24290.858384999996
+            },
+            {
+              "name": "NVIDIA GeForce RTX 4080 SUPER",
+              "joules": 43902.508,
+              "idleEstimateJoules": 40193.074754266665
+            }
+          ]
+        },
+        "mcp": {
+          "joules": 773317.086,
+          "seconds": 4558.438,
+          "idleEstimateJoules": 164251.46139120002,
+          "joulesPerExact": 777.9849959758551,
+          "devices": [
+            {
+              "name": "NVIDIA GeForce RTX 5090",
+              "joules": 701651.993,
+              "idleEstimateJoules": 96935.48796586668
+            },
+            {
+              "name": "NVIDIA GeForce RTX 4080 SUPER",
+              "joules": 71665.093,
+              "idleEstimateJoules": 67315.97342533333
+            }
+          ]
+        },
+        "sequential": {
+          "joules": 765582.0630000001,
+          "seconds": 4498.094,
+          "idleEstimateJoules": 153995.54669226668,
+          "joulesPerExact": 765.5820630000001,
+          "devices": [
+            {
+              "name": "NVIDIA GeForce RTX 5090",
+              "joules": 694288.741,
+              "idleEstimateJoules": 89386.42384093333
+            },
+            {
+              "name": "NVIDIA GeForce RTX 4080 SUPER",
+              "joules": 71293.322,
+              "idleEstimateJoules": 64609.12285133334
+            }
+          ]
+        }
+      },
+      "comparisons": {
+        "mcp": {
+          "bothExact": 994,
+          "onlyWorkflowExact": 6,
+          "onlyBaselineExact": 0,
+          "neitherExact": 0,
+          "meteredPairs": 994,
+          "tokens": {
+            "input": {
+              "workflow": 4236758,
+              "baseline": 4191046,
+              "saved": -45712,
+              "savedPercent": -1.090706234195473
+            },
+            "output": {
+              "workflow": 39807,
+              "baseline": 41551,
+              "saved": 1744,
+              "savedPercent": 4.197251570359318
+            },
+            "total": {
+              "workflow": 4276565,
+              "baseline": 4232597,
+              "saved": -43968,
+              "savedPercent": -1.0387948580977588
+            }
+          },
+          "workflowTokens": 4276565,
+          "baselineTokens": 4232597,
+          "savingPercent": -1.0387948580977588,
+          "pairedMedianDeltaMs": -11607.034300000058
+        },
+        "sequential": {
+          "bothExact": 1000,
+          "onlyWorkflowExact": 0,
+          "onlyBaselineExact": 0,
+          "neitherExact": 0,
+          "meteredPairs": 1000,
+          "tokens": {
+            "input": {
+              "workflow": 4252999,
+              "baseline": 4168668,
+              "saved": -84331,
+              "savedPercent": -2.022972325932408
+            },
+            "output": {
+              "workflow": 39963,
+              "baseline": 41561,
+              "saved": 1598,
+              "savedPercent": 3.8449507952166693
+            },
+            "total": {
+              "workflow": 4292962,
+              "baseline": 4210229,
+              "saved": -82733,
+              "savedPercent": -1.965047506917082
+            }
+          },
+          "workflowTokens": 4292962,
+          "baselineTokens": 4210229,
+          "savingPercent": -1.965047506917082,
+          "pairedMedianDeltaMs": -11901.756399999605
+        }
+      },
+      "families": {
+        "calculation-change": {
+          "workflow": {
+            "attempted": 325,
+            "exact": 325,
+            "modelCalls": 325,
+            "meteredCalls": 325,
+            "promptTokens": 879694,
+            "completionTokens": 8374,
+            "toolCalls": 325,
+            "toolMs": 641.1719999995039,
+            "toolBytes": 11995,
+            "p50Ms": 14133.70140000002,
+            "p95Ms": 16825.8964000002,
+            "failures": {}
+          },
+          "mcp": {
+            "attempted": 325,
+            "exact": 319,
+            "modelCalls": 808,
+            "meteredCalls": 808,
+            "promptTokens": 1788420,
+            "completionTokens": 15933,
+            "toolCalls": 661,
+            "toolMs": 2117.9486999969704,
+            "toolBytes": 77739,
+            "p50Ms": 36970.509499999695,
+            "p95Ms": 72364.77369999979,
+            "failures": {
+              "MODEL_BUDGET": 6
+            }
+          },
+          "sequential": {
+            "attempted": 325,
+            "exact": 325,
+            "modelCalls": 762,
+            "meteredCalls": 762,
+            "promptTokens": 1677196,
+            "completionTokens": 15428,
+            "toolCalls": 664,
+            "toolMs": 1293.4516999948064,
+            "toolBytes": 78206,
+            "p50Ms": 37479.788199999835,
+            "p95Ms": 66891.01230000006,
+            "failures": {}
+          }
+        },
+        "calculation-density": {
+          "workflow": {
+            "attempted": 675,
+            "exact": 675,
+            "modelCalls": 1237,
+            "meteredCalls": 1237,
+            "promptTokens": 3373305,
+            "completionTokens": 31589,
+            "toolCalls": 1237,
+            "toolMs": 2412.9571000020915,
+            "toolBytes": 25810,
+            "p50Ms": 27616.830400000094,
+            "p95Ms": 29172.246400000062,
+            "failures": {}
+          },
+          "mcp": {
+            "attempted": 675,
+            "exact": 675,
+            "modelCalls": 1160,
+            "meteredCalls": 1160,
+            "promptTokens": 2515757,
+            "completionTokens": 26340,
+            "toolCalls": 1160,
+            "toolMs": 3741.630999992907,
+            "toolBytes": 130029,
+            "p50Ms": 36336.48959999997,
+            "p95Ms": 41676.5968,
+            "failures": {}
+          },
+          "sequential": {
+            "attempted": 675,
+            "exact": 675,
+            "modelCalls": 1149,
+            "meteredCalls": 1149,
+            "promptTokens": 2491472,
+            "completionTokens": 26133,
+            "toolCalls": 1149,
+            "toolMs": 2259.1477999998497,
+            "toolBytes": 128357,
+            "p50Ms": 36154.851800000295,
+            "p95Ms": 42159.63540000003,
+            "failures": {}
+          }
+        }
+      },
+      "referenceSteps": {
+        "3": {
+          "workflow": {
+            "attempted": 1000,
+            "exact": 1000,
+            "modelCalls": 1562,
+            "meteredCalls": 1562,
+            "promptTokens": 4252999,
+            "completionTokens": 39963,
+            "toolCalls": 1562,
+            "toolMs": 3054.1291000015954,
+            "toolBytes": 37805,
+            "p50Ms": 26347.21629999997,
+            "p95Ms": 29082.89149999991,
+            "failures": {}
+          },
+          "mcp": {
+            "attempted": 1000,
+            "exact": 994,
+            "modelCalls": 1968,
+            "meteredCalls": 1968,
+            "promptTokens": 4304177,
+            "completionTokens": 42273,
+            "toolCalls": 1821,
+            "toolMs": 5859.579699989878,
+            "toolBytes": 207768,
+            "p50Ms": 36466.95999999996,
+            "p95Ms": 57008.2607,
+            "failures": {
+              "MODEL_BUDGET": 6
+            }
+          },
+          "sequential": {
+            "attempted": 1000,
+            "exact": 1000,
+            "modelCalls": 1911,
+            "meteredCalls": 1911,
+            "promptTokens": 4168668,
+            "completionTokens": 41561,
+            "toolCalls": 1813,
+            "toolMs": 3552.599499994656,
+            "toolBytes": 206563,
+            "p50Ms": 36493.177399999986,
+            "p95Ms": 53379.56450000033,
+            "failures": {}
+          }
+        }
+      }
+    },
+    "os": {
+      "manifestHash": "35fd7c546b082ac3b20ff7ad9ba3396572ff4d62fbb94ff3e11485ffdece4937",
+      "sources": {
+        "debian-bookworm": {
+          "origin": "https://deb.debian.org/debian/dists/bookworm/main/binary-amd64/Packages.xz",
+          "revision": "aa5e83bbf4e08c73e450f6037842cf70871681b886ca2e103835d9b8df68a03a",
+          "cases": 1000
+        }
+      },
+      "arms": {
+        "workflow": {
+          "attempted": 1000,
+          "exact": 1000,
+          "modelCalls": 1000,
+          "meteredCalls": 1000,
+          "promptTokens": 2743966,
+          "completionTokens": 24894,
+          "toolCalls": 1000,
+          "toolMs": 1989.35820000093,
+          "toolBytes": 184194,
+          "p50Ms": 7445.203199999989,
+          "p95Ms": 19222.37790000008,
+          "failures": {}
+        },
+        "mcp": {
+          "attempted": 1000,
+          "exact": 1000,
+          "modelCalls": 1000,
+          "meteredCalls": 1000,
+          "promptTokens": 2202966,
+          "completionTokens": 23000,
+          "toolCalls": 1000,
+          "toolMs": 3219.5552000020834,
+          "toolBytes": 294429,
+          "p50Ms": 12295.581999999937,
+          "p95Ms": 12482.558600000106,
+          "failures": {}
+        },
+        "sequential": {
+          "attempted": 1000,
+          "exact": 1000,
+          "modelCalls": 1000,
+          "meteredCalls": 1000,
+          "promptTokens": 2202966,
+          "completionTokens": 23000,
+          "toolCalls": 1000,
+          "toolMs": 1880.0796000002474,
+          "toolBytes": 294429,
+          "p50Ms": 10084.548300000024,
+          "p95Ms": 12449.270600000047,
+          "failures": {}
+        }
+      },
+      "energy": {
+        "workflow": {
+          "joules": 188539.35,
+          "seconds": 1128.438,
+          "idleEstimateJoules": 27785.604103200003,
+          "joulesPerExact": 188.53935,
+          "devices": [
+            {
+              "name": "NVIDIA GeForce RTX 5090",
+              "joules": 170451.127,
+              "idleEstimateJoules": 11150.9233992
+            },
+            {
+              "name": "NVIDIA GeForce RTX 4080 SUPER",
+              "joules": 18088.223,
+              "idleEstimateJoules": 16634.680704000002
+            }
+          ]
+        },
+        "mcp": {
+          "joules": 234815.028,
+          "seconds": 1382.485,
+          "idleEstimateJoules": 48740.52249733333,
+          "joulesPerExact": 234.81502799999998,
+          "devices": [
+            {
+              "name": "NVIDIA GeForce RTX 5090",
+              "joules": 212285.011,
+              "idleEstimateJoules": 28640.204419666665
+            },
+            {
+              "name": "NVIDIA GeForce RTX 4080 SUPER",
+              "joules": 22530.017,
+              "idleEstimateJoules": 20100.318077666667
+            }
+          ]
+        },
+        "sequential": {
+          "joules": 229502.162,
+          "seconds": 1352.672,
+          "idleEstimateJoules": 48937.2381504,
+          "joulesPerExact": 229.502162,
+          "devices": [
+            {
+              "name": "NVIDIA GeForce RTX 5090",
+              "joules": 207403.315,
+              "idleEstimateJoules": 28655.093826133336
+            },
+            {
+              "name": "NVIDIA GeForce RTX 4080 SUPER",
+              "joules": 22098.847,
+              "idleEstimateJoules": 20282.144324266665
+            }
+          ]
+        }
+      },
+      "comparisons": {
+        "mcp": {
+          "bothExact": 1000,
+          "onlyWorkflowExact": 0,
+          "onlyBaselineExact": 0,
+          "neitherExact": 0,
+          "meteredPairs": 1000,
+          "tokens": {
+            "input": {
+              "workflow": 2743966,
+              "baseline": 2202966,
+              "saved": -541000,
+              "savedPercent": -24.557800710496668
+            },
+            "output": {
+              "workflow": 24894,
+              "baseline": 23000,
+              "saved": -1894,
+              "savedPercent": -8.234782608695653
+            },
+            "total": {
+              "workflow": 2768860,
+              "baseline": 2225966,
+              "saved": -542894,
+              "savedPercent": -24.38914161312437
+            }
+          },
+          "workflowTokens": 2768860,
+          "baselineTokens": 2225966,
+          "savingPercent": -24.38914161312437,
+          "pairedMedianDeltaMs": -2802.1385000001173
+        },
+        "sequential": {
+          "bothExact": 1000,
+          "onlyWorkflowExact": 0,
+          "onlyBaselineExact": 0,
+          "neitherExact": 0,
+          "meteredPairs": 1000,
+          "tokens": {
+            "input": {
+              "workflow": 2743966,
+              "baseline": 2202966,
+              "saved": -541000,
+              "savedPercent": -24.557800710496668
+            },
+            "output": {
+              "workflow": 24894,
+              "baseline": 23000,
+              "saved": -1894,
+              "savedPercent": -8.234782608695653
+            },
+            "total": {
+              "workflow": 2768860,
+              "baseline": 2225966,
+              "saved": -542894,
+              "savedPercent": -24.38914161312437
+            }
+          },
+          "workflowTokens": 2768860,
+          "baselineTokens": 2225966,
+          "savingPercent": -24.38914161312437,
+          "pairedMedianDeltaMs": -2760.6334999999963
+        }
+      },
+      "families": {
+        "os-package": {
+          "workflow": {
+            "attempted": 666,
+            "exact": 666,
+            "modelCalls": 666,
+            "meteredCalls": 666,
+            "promptTokens": 1838826,
+            "completionTokens": 11988,
+            "toolCalls": 666,
+            "toolMs": 1329.6439999994036,
+            "toolBytes": 163122,
+            "p50Ms": 7123.249199999962,
+            "p95Ms": 10648.481500000002,
+            "failures": {}
+          },
+          "mcp": {
+            "attempted": 666,
+            "exact": 666,
+            "modelCalls": 666,
+            "meteredCalls": 666,
+            "promptTokens": 1478520,
+            "completionTokens": 15318,
+            "toolCalls": 666,
+            "toolMs": 2187.202700004156,
+            "toolBytes": 191094,
+            "p50Ms": 10019.946600000025,
+            "p95Ms": 12488.912499999977,
+            "failures": {}
+          },
+          "sequential": {
+            "attempted": 666,
+            "exact": 666,
+            "modelCalls": 666,
+            "meteredCalls": 666,
+            "promptTokens": 1478520,
+            "completionTokens": 15318,
+            "toolCalls": 666,
+            "toolMs": 1279.3467999991299,
+            "toolBytes": 191094,
+            "p50Ms": 10010.33160000015,
+            "p95Ms": 12436.6326,
+            "failures": {}
+          }
+        },
+        "os-package-focused": {
+          "workflow": {
+            "attempted": 334,
+            "exact": 334,
+            "modelCalls": 334,
+            "meteredCalls": 334,
+            "promptTokens": 905140,
+            "completionTokens": 12906,
+            "toolCalls": 334,
+            "toolMs": 659.7142000015265,
+            "toolBytes": 21072,
+            "p50Ms": 15080.993299999973,
+            "p95Ms": 19971.981100000034,
+            "failures": {}
+          },
+          "mcp": {
+            "attempted": 334,
+            "exact": 334,
+            "modelCalls": 334,
+            "meteredCalls": 334,
+            "promptTokens": 724446,
+            "completionTokens": 7682,
+            "toolCalls": 334,
+            "toolMs": 1032.3524999979272,
+            "toolBytes": 103335,
+            "p50Ms": 12355.474600000016,
+            "p95Ms": 12481.007899999997,
+            "failures": {}
+          },
+          "sequential": {
+            "attempted": 334,
+            "exact": 334,
+            "modelCalls": 334,
+            "meteredCalls": 334,
+            "promptTokens": 724446,
+            "completionTokens": 7682,
+            "toolCalls": 334,
+            "toolMs": 600.7328000011175,
+            "toolBytes": 103335,
+            "p50Ms": 12336.021500000032,
+            "p95Ms": 12458.297099999967,
+            "failures": {}
+          }
+        }
+      },
+      "referenceSteps": {
+        "2": {
+          "workflow": {
+            "attempted": 1000,
+            "exact": 1000,
+            "modelCalls": 1000,
+            "meteredCalls": 1000,
+            "promptTokens": 2743966,
+            "completionTokens": 24894,
+            "toolCalls": 1000,
+            "toolMs": 1989.35820000093,
+            "toolBytes": 184194,
+            "p50Ms": 7445.203199999989,
+            "p95Ms": 19222.37790000008,
+            "failures": {}
+          },
+          "mcp": {
+            "attempted": 1000,
+            "exact": 1000,
+            "modelCalls": 1000,
+            "meteredCalls": 1000,
+            "promptTokens": 2202966,
+            "completionTokens": 23000,
+            "toolCalls": 1000,
+            "toolMs": 3219.5552000020834,
+            "toolBytes": 294429,
+            "p50Ms": 12295.581999999937,
+            "p95Ms": 12482.558600000106,
+            "failures": {}
+          },
+          "sequential": {
+            "attempted": 1000,
+            "exact": 1000,
+            "modelCalls": 1000,
+            "meteredCalls": 1000,
+            "promptTokens": 2202966,
+            "completionTokens": 23000,
+            "toolCalls": 1000,
+            "toolMs": 1880.0796000002474,
+            "toolBytes": 294429,
+            "p50Ms": 10084.548300000024,
+            "p95Ms": 12449.270600000047,
+            "failures": {}
+          }
+        }
+      }
+    },
+    "security": {
+      "manifestHash": "dece41abb5d077bac3b2ad1b9ea593f6000053d568bfd338192d61fd72ddc514",
+      "sources": {
+        "cisa-kev": {
+          "origin": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json",
+          "revision": "52aeee0a72f11c16c104cc7346013b31dfbd976af7a71ef0cb94e84b656d14f1",
+          "cases": 1000
+        }
+      },
+      "arms": {
+        "workflow": {
+          "attempted": 1000,
+          "exact": 1000,
+          "modelCalls": 1000,
+          "meteredCalls": 1000,
+          "promptTokens": 2724652,
+          "completionTokens": 27684,
+          "toolCalls": 1000,
+          "toolMs": 1949.3801000013354,
+          "toolBytes": 87421,
+          "p50Ms": 6432.163200000068,
+          "p95Ms": 15583.363899999997,
+          "failures": {}
+        },
+        "mcp": {
+          "attempted": 1000,
+          "exact": 1000,
+          "modelCalls": 1000,
+          "meteredCalls": 1000,
+          "promptTokens": 2173652,
+          "completionTokens": 28406,
+          "toolCalls": 1000,
+          "toolMs": 3050.2244999988834,
+          "toolBytes": 141791,
+          "p50Ms": 10135.2864000001,
+          "p95Ms": 17811.199800000002,
+          "failures": {}
+        },
+        "sequential": {
+          "attempted": 1000,
+          "exact": 1000,
+          "modelCalls": 1000,
+          "meteredCalls": 1000,
+          "promptTokens": 2173652,
+          "completionTokens": 28358,
+          "toolCalls": 1000,
+          "toolMs": 1852.3754000002682,
+          "toolBytes": 141791,
+          "p50Ms": 10141.191399999894,
+          "p95Ms": 17805.65650000004,
+          "failures": {}
+        }
+      },
+      "energy": {
+        "workflow": {
+          "joules": 174301.36000000002,
+          "seconds": 1107.782,
+          "idleEstimateJoules": 32428.545598799996,
+          "joulesPerExact": 174.30136000000002,
+          "devices": [
+            {
+              "name": "NVIDIA GeForce RTX 5090",
+              "joules": 156886.567,
+              "idleEstimateJoules": 17127.565206266667
+            },
+            {
+              "name": "NVIDIA GeForce RTX 4080 SUPER",
+              "joules": 17414.793,
+              "idleEstimateJoules": 15300.98039253333
+            }
+          ]
+        },
+        "mcp": {
+          "joules": 253831.33599999998,
+          "seconds": 1506.172,
+          "idleEstimateJoules": 52781.6890992,
+          "joulesPerExact": 253.831336,
+          "devices": [
+            {
+              "name": "NVIDIA GeForce RTX 5090",
+              "joules": 230120.925,
+              "idleEstimateJoules": 31505.8046616
+            },
+            {
+              "name": "NVIDIA GeForce RTX 4080 SUPER",
+              "joules": 23710.411,
+              "idleEstimateJoules": 21275.884437599998
+            }
+          ]
+        },
+        "sequential": {
+          "joules": 254062.29,
+          "seconds": 1506.516,
+          "idleEstimateJoules": 52859.729498400004,
+          "joulesPerExact": 254.06229000000002,
+          "devices": [
+            {
+              "name": "NVIDIA GeForce RTX 5090",
+              "joules": 230379.587,
+              "idleEstimateJoules": 30456.229628
+            },
+            {
+              "name": "NVIDIA GeForce RTX 4080 SUPER",
+              "joules": 23682.703,
+              "idleEstimateJoules": 22403.499870400003
+            }
+          ]
+        }
+      },
+      "comparisons": {
+        "mcp": {
+          "bothExact": 1000,
+          "onlyWorkflowExact": 0,
+          "onlyBaselineExact": 0,
+          "neitherExact": 0,
+          "meteredPairs": 1000,
+          "tokens": {
+            "input": {
+              "workflow": 2724652,
+              "baseline": 2173652,
+              "saved": -551000,
+              "savedPercent": -25.349043913193096
+            },
+            "output": {
+              "workflow": 27684,
+              "baseline": 28406,
+              "saved": 722,
+              "savedPercent": 2.541716538759417
+            },
+            "total": {
+              "workflow": 2752336,
+              "baseline": 2202058,
+              "saved": -550278,
+              "savedPercent": -24.989260046738096
+            }
+          },
+          "workflowTokens": 2752336,
+          "baselineTokens": 2202058,
+          "savingPercent": -24.989260046738096,
+          "pairedMedianDeltaMs": -3545.6962999999523
+        },
+        "sequential": {
+          "bothExact": 1000,
+          "onlyWorkflowExact": 0,
+          "onlyBaselineExact": 0,
+          "neitherExact": 0,
+          "meteredPairs": 1000,
+          "tokens": {
+            "input": {
+              "workflow": 2724652,
+              "baseline": 2173652,
+              "saved": -551000,
+              "savedPercent": -25.349043913193096
+            },
+            "output": {
+              "workflow": 27684,
+              "baseline": 28358,
+              "saved": 674,
+              "savedPercent": 2.3767543550320895
+            },
+            "total": {
+              "workflow": 2752336,
+              "baseline": 2202010,
+              "saved": -550326,
+              "savedPercent": -24.991984595891935
+            }
+          },
+          "workflowTokens": 2752336,
+          "baselineTokens": 2202010,
+          "savingPercent": -24.991984595891935,
+          "pairedMedianDeltaMs": -3556.2450000001118
+        }
+      },
+      "families": {
+        "security-remediation": {
+          "workflow": {
+            "attempted": 666,
+            "exact": 666,
+            "modelCalls": 666,
+            "meteredCalls": 666,
+            "promptTokens": 1819512,
+            "completionTokens": 12654,
+            "toolCalls": 666,
+            "toolMs": 1274.9211000012674,
+            "toolBytes": 69753,
+            "p50Ms": 5290.6958999999915,
+            "p95Ms": 6539.484000000055,
+            "failures": {}
+          },
+          "mcp": {
+            "attempted": 666,
+            "exact": 666,
+            "modelCalls": 666,
+            "meteredCalls": 666,
+            "promptTokens": 1452546,
+            "completionTokens": 16048,
+            "toolCalls": 666,
+            "toolMs": 2029.171399998435,
+            "toolBytes": 93729,
+            "p50Ms": 10085.34030000004,
+            "p95Ms": 10211.065399999963,
+            "failures": {}
+          },
+          "sequential": {
+            "attempted": 666,
+            "exact": 666,
+            "modelCalls": 666,
+            "meteredCalls": 666,
+            "promptTokens": 1452546,
+            "completionTokens": 16000,
+            "toolCalls": 666,
+            "toolMs": 1223.1959999998526,
+            "toolBytes": 93729,
+            "p50Ms": 10093.711500000034,
+            "p95Ms": 10220.7331999999,
+            "failures": {}
+          }
+        },
+        "security-remediation-focused": {
+          "workflow": {
+            "attempted": 334,
+            "exact": 334,
+            "modelCalls": 334,
+            "meteredCalls": 334,
+            "promptTokens": 905140,
+            "completionTokens": 15030,
+            "toolCalls": 334,
+            "toolMs": 674.459000000068,
+            "toolBytes": 17668,
+            "p50Ms": 15245.248699999996,
+            "p95Ms": 15642.281400000036,
+            "failures": {}
+          },
+          "mcp": {
+            "attempted": 334,
+            "exact": 334,
+            "modelCalls": 334,
+            "meteredCalls": 334,
+            "promptTokens": 721106,
+            "completionTokens": 12358,
+            "toolCalls": 334,
+            "toolMs": 1021.0531000004485,
+            "toolBytes": 48062,
+            "p50Ms": 17514.719500000007,
+            "p95Ms": 17858.941099999938,
+            "failures": {}
+          },
+          "sequential": {
+            "attempted": 334,
+            "exact": 334,
+            "modelCalls": 334,
+            "meteredCalls": 334,
+            "promptTokens": 721106,
+            "completionTokens": 12358,
+            "toolCalls": 334,
+            "toolMs": 629.1794000004156,
+            "toolBytes": 48062,
+            "p50Ms": 17517.386700000032,
+            "p95Ms": 17865.962100000004,
+            "failures": {}
+          }
+        }
+      },
+      "referenceSteps": {
+        "3": {
+          "workflow": {
+            "attempted": 1000,
+            "exact": 1000,
+            "modelCalls": 1000,
+            "meteredCalls": 1000,
+            "promptTokens": 2724652,
+            "completionTokens": 27684,
+            "toolCalls": 1000,
+            "toolMs": 1949.3801000013354,
+            "toolBytes": 87421,
+            "p50Ms": 6432.163200000068,
+            "p95Ms": 15583.363899999997,
+            "failures": {}
+          },
+          "mcp": {
+            "attempted": 1000,
+            "exact": 1000,
+            "modelCalls": 1000,
+            "meteredCalls": 1000,
+            "promptTokens": 2173652,
+            "completionTokens": 28406,
+            "toolCalls": 1000,
+            "toolMs": 3050.2244999988834,
+            "toolBytes": 141791,
+            "p50Ms": 10135.2864000001,
+            "p95Ms": 17811.199800000002,
+            "failures": {}
+          },
+          "sequential": {
+            "attempted": 1000,
+            "exact": 1000,
+            "modelCalls": 1000,
+            "meteredCalls": 1000,
+            "promptTokens": 2173652,
+            "completionTokens": 28358,
+            "toolCalls": 1000,
+            "toolMs": 1852.3754000002682,
+            "toolBytes": 141791,
+            "p50Ms": 10141.191399999894,
+            "p95Ms": 17805.65650000004,
+            "failures": {}
+          }
+        }
+      }
+    },
+    "coding": {
+      "manifestHash": "5742e4b82ac8faaff874be8bc1bef2d408505affc99a318546adde589c6a0bce",
+      "sources": {
+        "stratinfer": {
+          "origin": "https://github.com/Cal1sto/StratInfer",
+          "revision": "ad46ad493e865053cfe8b2bda040c0546a6b1a4f",
+          "cases": 166
+        },
+        "strata": {
+          "origin": "https://github.com/Niko1221/Strata",
+          "revision": "870aedd9e1ebe1c91f94da93b59af17729f6c5c0",
+          "cases": 342
+        },
+        "llama-cpp": {
+          "origin": "https://github.com/ggml-org/llama.cpp",
+          "revision": "3cf03257f219afbe7334045ff7c6a06ac68c627d",
+          "cases": 342
+        },
+        "deepinfer": {
+          "origin": "https://github.com/deepseek-ai/DeepInfer",
+          "revision": "553741557a57df44a46fb3ab72b6aafeaf945337",
+          "cases": 150
+        }
+      },
+      "arms": {
+        "workflow": {
+          "attempted": 1000,
+          "exact": 1000,
+          "modelCalls": 1000,
+          "meteredCalls": 1000,
+          "promptTokens": 2724976,
+          "completionTokens": 21580,
+          "toolCalls": 1000,
+          "toolMs": 2247.11720000103,
+          "toolBytes": 182005,
+          "p50Ms": 14232.374199999962,
+          "p95Ms": 17100.795100000018,
+          "failures": {}
+        },
+        "mcp": {
+          "attempted": 1000,
+          "exact": 992,
+          "modelCalls": 1278,
+          "meteredCalls": 1270,
+          "promptTokens": 2750272,
+          "completionTokens": 33154,
+          "toolCalls": 1138,
+          "toolMs": 3631.2827000048783,
+          "toolBytes": 922446,
+          "p50Ms": 22966.12999999989,
+          "p95Ms": 104534.06179999979,
+          "failures": {
+            "CASE_TIMEOUT": 8
+          }
+        },
+        "sequential": {
+          "attempted": 1000,
+          "exact": 995,
+          "modelCalls": 1288,
+          "meteredCalls": 1283,
+          "promptTokens": 2778975,
+          "completionTokens": 33265,
+          "toolCalls": 1144,
+          "toolMs": 2281.8169999954516,
+          "toolBytes": 948318,
+          "p50Ms": 23190.2368999999,
+          "p95Ms": 108377.52769999998,
+          "failures": {
+            "CASE_TIMEOUT": 5
+          }
+        }
+      },
+      "energy": {
+        "workflow": {
+          "joules": 270535.337,
+          "seconds": 1761.968,
+          "idleEstimateJoules": 62442.149022933336,
+          "joulesPerExact": 270.535337,
+          "devices": [
+            {
+              "name": "NVIDIA GeForce RTX 5090",
+              "joules": 242313.863,
+              "idleEstimateJoules": 35594.45528426667
+            },
+            {
+              "name": "NVIDIA GeForce RTX 4080 SUPER",
+              "joules": 28221.474,
+              "idleEstimateJoules": 26847.69373866667
+            }
+          ]
+        },
+        "mcp": {
+          "joules": 656105.8239999999,
+          "seconds": 3833.75,
+          "idleEstimateJoules": 137874.94033333333,
+          "joulesPerExact": 661.3969999999999,
+          "devices": [
+            {
+              "name": "NVIDIA GeForce RTX 5090",
+              "joules": 595264.754,
+              "idleEstimateJoules": 83095.25333333334
+            },
+            {
+              "name": "NVIDIA GeForce RTX 4080 SUPER",
+              "joules": 60841.07,
+              "idleEstimateJoules": 54779.687
+            }
+          ]
+        },
+        "sequential": {
+          "joules": 656923.143,
+          "seconds": 3835.156,
+          "idleEstimateJoules": 140285.1486157333,
+          "joulesPerExact": 660.2242643216081,
+          "devices": [
+            {
+              "name": "NVIDIA GeForce RTX 5090",
+              "joules": 595583.419,
+              "idleEstimateJoules": 82798.46126933332
+            },
+            {
+              "name": "NVIDIA GeForce RTX 4080 SUPER",
+              "joules": 61339.724,
+              "idleEstimateJoules": 57486.6873464
+            }
+          ]
+        }
+      },
+      "comparisons": {
+        "mcp": {
+          "bothExact": 992,
+          "onlyWorkflowExact": 8,
+          "onlyBaselineExact": 0,
+          "neitherExact": 0,
+          "meteredPairs": 992,
+          "tokens": {
+            "input": {
+              "workflow": 2703133,
+              "baseline": 2730802,
+              "saved": 27669,
+              "savedPercent": 1.0132188272895655
+            },
+            "output": {
+              "workflow": 21444,
+              "baseline": 32335,
+              "saved": 10891,
+              "savedPercent": 33.681768980980365
+            },
+            "total": {
+              "workflow": 2724577,
+              "baseline": 2763137,
+              "saved": 38560,
+              "savedPercent": 1.3955153146586652
+            }
+          },
+          "workflowTokens": 2724577,
+          "baselineTokens": 2763137,
+          "savingPercent": 1.3955153146586652,
+          "pairedMedianDeltaMs": -8646.591299999971
+        },
+        "sequential": {
+          "bothExact": 995,
+          "onlyWorkflowExact": 5,
+          "onlyBaselineExact": 0,
+          "neitherExact": 0,
+          "meteredPairs": 995,
+          "tokens": {
+            "input": {
+              "workflow": 2711324,
+              "baseline": 2765962,
+              "saved": 54638,
+              "savedPercent": 1.9753705943899447
+            },
+            "output": {
+              "workflow": 21495,
+              "baseline": 32708,
+              "saved": 11213,
+              "savedPercent": 34.28213281154458
+            },
+            "total": {
+              "workflow": 2732819,
+              "baseline": 2798670,
+              "saved": 65851,
+              "savedPercent": 2.3529390746318786
+            }
+          },
+          "workflowTokens": 2732819,
+          "baselineTokens": 2798670,
+          "savingPercent": 2.3529390746318786,
+          "pairedMedianDeltaMs": -9212.738100000191
+        }
+      },
+      "families": {
+        "artifact-integrity": {
+          "workflow": {
+            "attempted": 300,
+            "exact": 300,
+            "modelCalls": 300,
+            "meteredCalls": 300,
+            "promptTokens": 820943,
+            "completionTokens": 5700,
+            "toolCalls": 300,
+            "toolMs": 664.6670000003724,
+            "toolBytes": 38113,
+            "p50Ms": 12311.841999999946,
+            "p95Ms": 13938.203800000018,
+            "failures": {}
+          },
+          "mcp": {
+            "attempted": 300,
+            "exact": 300,
+            "modelCalls": 300,
+            "meteredCalls": 300,
+            "promptTokens": 648143,
+            "completionTokens": 6900,
+            "toolCalls": 300,
+            "toolMs": 1033.1155000038743,
+            "toolBytes": 58582,
+            "p50Ms": 20331.349200000055,
+            "p95Ms": 25123.415699999998,
+            "failures": {}
+          },
+          "sequential": {
+            "attempted": 300,
+            "exact": 300,
+            "modelCalls": 300,
+            "meteredCalls": 300,
+            "promptTokens": 648143,
+            "completionTokens": 6900,
+            "toolCalls": 300,
+            "toolMs": 684.0260999986058,
+            "toolBytes": 58582,
+            "p50Ms": 20461.295400000177,
+            "p95Ms": 25219.34349999996,
+            "failures": {}
+          }
+        },
+        "documentation": {
+          "workflow": {
+            "attempted": 68,
+            "exact": 68,
+            "modelCalls": 68,
+            "meteredCalls": 68,
+            "promptTokens": 186018,
+            "completionTokens": 1156,
+            "toolCalls": 68,
+            "toolMs": 165.48729999935313,
+            "toolBytes": 26839,
+            "p50Ms": 10845.323300000004,
+            "p95Ms": 13502.8684,
+            "failures": {}
+          },
+          "mcp": {
+            "attempted": 68,
+            "exact": 61,
+            "modelCalls": 311,
+            "meteredCalls": 304,
+            "promptTokens": 672552,
+            "completionTokens": 8743,
+            "toolCalls": 190,
+            "toolMs": 431.9218999980367,
+            "toolBytes": 582419,
+            "p50Ms": 112951.14110000001,
+            "p95Ms": 240010.47079999998,
+            "failures": {
+              "CASE_TIMEOUT": 7
+            }
+          },
+          "sequential": {
+            "attempted": 68,
+            "exact": 64,
+            "modelCalls": 321,
+            "meteredCalls": 317,
+            "promptTokens": 701502,
+            "completionTokens": 8897,
+            "toolCalls": 197,
+            "toolMs": 155.05930000077933,
+            "toolBytes": 612683,
+            "p50Ms": 112351.3768000002,
+            "p95Ms": 240004.52799999993,
+            "failures": {
+              "CASE_TIMEOUT": 4
+            }
+          }
+        },
+        "maintenance": {
+          "workflow": {
+            "attempted": 17,
+            "exact": 17,
+            "modelCalls": 17,
+            "meteredCalls": 17,
+            "promptTokens": 46208,
+            "completionTokens": 289,
+            "toolCalls": 17,
+            "toolMs": 41.639600000438804,
+            "toolBytes": 2760,
+            "p50Ms": 10732.745100000058,
+            "p95Ms": 18238.156,
+            "failures": {}
+          },
+          "mcp": {
+            "attempted": 17,
+            "exact": 16,
+            "modelCalls": 52,
+            "meteredCalls": 51,
+            "promptTokens": 111720,
+            "completionTokens": 1226,
+            "toolCalls": 33,
+            "toolMs": 83.61240000104954,
+            "toolBytes": 118671,
+            "p50Ms": 64622.584900000016,
+            "p95Ms": 240015.80820000032,
+            "failures": {
+              "CASE_TIMEOUT": 1
+            }
+          },
+          "sequential": {
+            "attempted": 17,
+            "exact": 16,
+            "modelCalls": 52,
+            "meteredCalls": 51,
+            "promptTokens": 111473,
+            "completionTokens": 1183,
+            "toolCalls": 32,
+            "toolMs": 34.00090000113414,
+            "toolBytes": 114279,
+            "p50Ms": 62405.23170000012,
+            "p95Ms": 240011.10330000008,
+            "failures": {
+              "CASE_TIMEOUT": 1
+            }
+          }
+        },
+        "source-navigation": {
+          "workflow": {
+            "attempted": 290,
+            "exact": 290,
+            "modelCalls": 290,
+            "meteredCalls": 290,
+            "promptTokens": 787904,
+            "completionTokens": 6960,
+            "toolCalls": 290,
+            "toolMs": 654.274000001009,
+            "toolBytes": 98046,
+            "p50Ms": 15726.745200000005,
+            "p95Ms": 17427.13639999996,
+            "failures": {}
+          },
+          "mcp": {
+            "attempted": 290,
+            "exact": 290,
+            "modelCalls": 290,
+            "meteredCalls": 290,
+            "promptTokens": 621154,
+            "completionTokens": 8410,
+            "toolCalls": 290,
+            "toolMs": 973.8672999996052,
+            "toolBytes": 123291,
+            "p50Ms": 26029.616599999834,
+            "p95Ms": 31495.835700000054,
+            "failures": {}
+          },
+          "sequential": {
+            "attempted": 290,
+            "exact": 290,
+            "modelCalls": 290,
+            "meteredCalls": 290,
+            "promptTokens": 621154,
+            "completionTokens": 8410,
+            "toolCalls": 290,
+            "toolMs": 650.8186999978388,
+            "toolBytes": 123291,
+            "p50Ms": 26329.319600000046,
+            "p95Ms": 31601.946999999927,
+            "failures": {}
+          }
+        },
+        "text-accounting": {
+          "workflow": {
+            "attempted": 325,
+            "exact": 325,
+            "modelCalls": 325,
+            "meteredCalls": 325,
+            "promptTokens": 883903,
+            "completionTokens": 7475,
+            "toolCalls": 325,
+            "toolMs": 721.0492999998569,
+            "toolBytes": 16247,
+            "p50Ms": 14401.032799999986,
+            "p95Ms": 16967.22120000003,
+            "failures": {}
+          },
+          "mcp": {
+            "attempted": 325,
+            "exact": 325,
+            "modelCalls": 325,
+            "meteredCalls": 325,
+            "promptTokens": 696703,
+            "completionTokens": 7875,
+            "toolCalls": 325,
+            "toolMs": 1108.7656000023126,
+            "toolBytes": 39483,
+            "p50Ms": 22150.560800000094,
+            "p95Ms": 28251.443200000096,
+            "failures": {}
+          },
+          "sequential": {
+            "attempted": 325,
+            "exact": 325,
+            "modelCalls": 325,
+            "meteredCalls": 325,
+            "promptTokens": 696703,
+            "completionTokens": 7875,
+            "toolCalls": 325,
+            "toolMs": 757.9119999970935,
+            "toolBytes": 39483,
+            "p50Ms": 22194.89750000043,
+            "p95Ms": 27273.80200000014,
+            "failures": {}
+          }
+        }
+      },
+      "referenceSteps": {
+        "1": {
+          "workflow": {
+            "attempted": 290,
+            "exact": 290,
+            "modelCalls": 290,
+            "meteredCalls": 290,
+            "promptTokens": 787904,
+            "completionTokens": 6960,
+            "toolCalls": 290,
+            "toolMs": 654.274000001009,
+            "toolBytes": 98046,
+            "p50Ms": 15726.745200000005,
+            "p95Ms": 17427.13639999996,
+            "failures": {}
+          },
+          "mcp": {
+            "attempted": 290,
+            "exact": 290,
+            "modelCalls": 290,
+            "meteredCalls": 290,
+            "promptTokens": 621154,
+            "completionTokens": 8410,
+            "toolCalls": 290,
+            "toolMs": 973.8672999996052,
+            "toolBytes": 123291,
+            "p50Ms": 26029.616599999834,
+            "p95Ms": 31495.835700000054,
+            "failures": {}
+          },
+          "sequential": {
+            "attempted": 290,
+            "exact": 290,
+            "modelCalls": 290,
+            "meteredCalls": 290,
+            "promptTokens": 621154,
+            "completionTokens": 8410,
+            "toolCalls": 290,
+            "toolMs": 650.8186999978388,
+            "toolBytes": 123291,
+            "p50Ms": 26329.319600000046,
+            "p95Ms": 31601.946999999927,
+            "failures": {}
+          }
+        },
+        "2": {
+          "workflow": {
+            "attempted": 642,
+            "exact": 642,
+            "modelCalls": 642,
+            "meteredCalls": 642,
+            "promptTokens": 1751054,
+            "completionTokens": 13464,
+            "toolCalls": 642,
+            "toolMs": 1427.355900000668,
+            "toolBytes": 57120,
+            "p50Ms": 14010.175600000075,
+            "p95Ms": 15841.425000000017,
+            "failures": {}
+          },
+          "mcp": {
+            "attempted": 642,
+            "exact": 641,
+            "modelCalls": 677,
+            "meteredCalls": 676,
+            "promptTokens": 1456566,
+            "completionTokens": 16001,
+            "toolCalls": 658,
+            "toolMs": 2225.4935000072364,
+            "toolBytes": 216736,
+            "p50Ms": 20920.340599999996,
+            "p95Ms": 28369.47160000028,
+            "failures": {
+              "CASE_TIMEOUT": 1
+            }
+          },
+          "sequential": {
+            "attempted": 642,
+            "exact": 641,
+            "modelCalls": 677,
+            "meteredCalls": 676,
+            "promptTokens": 1456319,
+            "completionTokens": 15958,
+            "toolCalls": 657,
+            "toolMs": 1475.9389999968334,
+            "toolBytes": 212344,
+            "p50Ms": 21764.235500000068,
+            "p95Ms": 28230.516600000206,
+            "failures": {
+              "CASE_TIMEOUT": 1
+            }
+          }
+        },
+        "3": {
+          "workflow": {
+            "attempted": 68,
+            "exact": 68,
+            "modelCalls": 68,
+            "meteredCalls": 68,
+            "promptTokens": 186018,
+            "completionTokens": 1156,
+            "toolCalls": 68,
+            "toolMs": 165.48729999935313,
+            "toolBytes": 26839,
+            "p50Ms": 10845.323300000004,
+            "p95Ms": 13502.8684,
+            "failures": {}
+          },
+          "mcp": {
+            "attempted": 68,
+            "exact": 61,
+            "modelCalls": 311,
+            "meteredCalls": 304,
+            "promptTokens": 672552,
+            "completionTokens": 8743,
+            "toolCalls": 190,
+            "toolMs": 431.9218999980367,
+            "toolBytes": 582419,
+            "p50Ms": 112951.14110000001,
+            "p95Ms": 240010.47079999998,
+            "failures": {
+              "CASE_TIMEOUT": 7
+            }
+          },
+          "sequential": {
+            "attempted": 68,
+            "exact": 64,
+            "modelCalls": 321,
+            "meteredCalls": 317,
+            "promptTokens": 701502,
+            "completionTokens": 8897,
+            "toolCalls": 197,
+            "toolMs": 155.05930000077933,
+            "toolBytes": 612683,
+            "p50Ms": 112351.3768000002,
+            "p95Ms": 240004.52799999993,
+            "failures": {
+              "CASE_TIMEOUT": 4
+            }
+          }
+        }
+      }
+    }
+  }
+}
