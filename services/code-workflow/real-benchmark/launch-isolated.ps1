@@ -6,7 +6,9 @@ param(
     [int]$Limit = 1000,
     [int]$IdleSeconds = 15,
     [string]$Endpoint = 'http://127.0.0.1:11441',
-    [string]$Model = 'qwen3.8-flash-next-iq3_s'
+    [string]$Model = 'qwen3.8-flash-next-iq3_s',
+    [ValidateSet('full','compact')][string]$CatalogStyle = 'full',
+    [switch]$WorkflowOnly
 )
 $ErrorActionPreference = 'Stop'
 [Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false)
@@ -29,7 +31,8 @@ $health = Invoke-RestMethod -Uri ($Endpoint.TrimEnd('/') + '/health') -TimeoutSe
 if ($health.service -ne 'strata' -or $health.model -ne $Model -or -not $health.loaded) {
     throw 'Warm the expected local model before measuring energy'
 }
-foreach ($arm in @('workflow','mcp','sequential')) {
+$arms = if ($WorkflowOnly) { @('workflow') } else { @('workflow','mcp','sequential') }
+foreach ($arm in $arms) {
     if (Test-Path -LiteralPath $pause) { exit 75 }
     $receipts = Join-Path $folder ($arm + '.jsonl')
     if (Test-Path -LiteralPath $receipts) {
@@ -38,10 +41,11 @@ foreach ($arm in @('workflow','mcp','sequential')) {
     }
     $stamp = Get-Date -Format 'yyyyMMdd-HHmmss-fff'
     $energy = Join-Path $folder ($arm + '-energy-' + $stamp + '.json')
-    & $python (Join-Path $PSScriptRoot 'energy-meter.py') --arm $arm --receipts $receipts --output $energy --idle-seconds $IdleSeconds -- $node (Join-Path $PSScriptRoot 'run.mjs') --arm $arm --workspace $workspace --manifest $manifestPath --preflight $oracle --output $receipts --lanes $Lanes --limit $Limit --python $python --endpoint $Endpoint --model $Model --stop-file $pause
+    & $python (Join-Path $PSScriptRoot 'energy-meter.py') --arm $arm --receipts $receipts --output $energy --idle-seconds $IdleSeconds -- $node (Join-Path $PSScriptRoot 'run.mjs') --arm $arm --workspace $workspace --manifest $manifestPath --preflight $oracle --output $receipts --lanes $Lanes --limit $Limit --python $python --endpoint $Endpoint --model $Model --stop-file $pause --catalog-style $CatalogStyle
     if ($LASTEXITCODE -eq 75) { exit 75 }
     if ($LASTEXITCODE -ne 0) { throw ('Isolated arm failed: ' + $arm) }
 }
+if ($WorkflowOnly) { return }
 $paired = Join-Path $folder 'paired.jsonl'
 $energy = Join-Path $folder 'energy.json'
 if (-not ((Test-Path -LiteralPath $paired) -and (Test-Path -LiteralPath $energy))) {

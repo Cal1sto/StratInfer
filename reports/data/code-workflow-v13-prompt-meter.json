@@ -1,0 +1,190 @@
+{
+  "schema": "code-workflow-catalog-meter-v1",
+  "method": "Live API usage.prompt_tokens; one-token completion limit, paired input only",
+  "model": "qwen3.8-flash-next-iq3_s",
+  "styles": {
+    "full": {
+      "systemBytes": 11555,
+      "systemSha256": "852727e88aec0211e36a70410c3476838525278b8e632c6be06372b0b648e7f1"
+    },
+    "compact": {
+      "systemBytes": 9114,
+      "systemSha256": "1f56609d04067cd03edf688af52041d95bcc18a96ee4999d2bcf82057751c4cf"
+    }
+  },
+  "pairs": 21,
+  "fullInput": 57271,
+  "compactInput": 47968,
+  "savedInput": 9303,
+  "savedPercent": 16.243823226414765,
+  "observations": [
+    {
+      "role": "agent",
+      "id": "artifact-0001",
+      "family": "agent-preparation-focused",
+      "full": 2718,
+      "compact": 2275,
+      "saved": 443
+    },
+    {
+      "role": "agent",
+      "id": "artifact-0002",
+      "family": "agent-gated",
+      "full": 2753,
+      "compact": 2310,
+      "saved": 443
+    },
+    {
+      "role": "agent",
+      "id": "artifact-0003",
+      "family": "agent-preparation",
+      "full": 2748,
+      "compact": 2305,
+      "saved": 443
+    },
+    {
+      "role": "analysis",
+      "id": "artifact-0001",
+      "family": "analysis-distribution-focused",
+      "full": 2706,
+      "compact": 2263,
+      "saved": 443
+    },
+    {
+      "role": "analysis",
+      "id": "artifact-0002",
+      "family": "analysis-distribution",
+      "full": 2745,
+      "compact": 2302,
+      "saved": 443
+    },
+    {
+      "role": "analysis",
+      "id": "artifact-0003",
+      "family": "analysis-distribution",
+      "full": 2745,
+      "compact": 2302,
+      "saved": 443
+    },
+    {
+      "role": "calculation",
+      "id": "artifact-0001",
+      "family": "calculation-change",
+      "full": 2706,
+      "compact": 2263,
+      "saved": 443
+    },
+    {
+      "role": "calculation",
+      "id": "artifact-0002",
+      "family": "calculation-density",
+      "full": 2704,
+      "compact": 2261,
+      "saved": 443
+    },
+    {
+      "role": "calculation",
+      "id": "artifact-0003",
+      "family": "calculation-density",
+      "full": 2705,
+      "compact": 2262,
+      "saved": 443
+    },
+    {
+      "role": "coding",
+      "id": "artifact-0001",
+      "family": "source-navigation",
+      "full": 2710,
+      "compact": 2267,
+      "saved": 443
+    },
+    {
+      "role": "coding",
+      "id": "artifact-0002",
+      "family": "artifact-integrity",
+      "full": 2764,
+      "compact": 2321,
+      "saved": 443
+    },
+    {
+      "role": "coding",
+      "id": "artifact-0003",
+      "family": "maintenance",
+      "full": 2716,
+      "compact": 2273,
+      "saved": 443
+    },
+    {
+      "role": "os",
+      "id": "artifact-0001",
+      "family": "os-package-focused",
+      "full": 2710,
+      "compact": 2267,
+      "saved": 443
+    },
+    {
+      "role": "os",
+      "id": "artifact-0002",
+      "family": "os-package",
+      "full": 2761,
+      "compact": 2318,
+      "saved": 443
+    },
+    {
+      "role": "os",
+      "id": "artifact-0003",
+      "family": "os-package",
+      "full": 2761,
+      "compact": 2318,
+      "saved": 443
+    },
+    {
+      "role": "research",
+      "id": "artifact-0001",
+      "family": "research-screening-focused",
+      "full": 2709,
+      "compact": 2266,
+      "saved": 443
+    },
+    {
+      "role": "research",
+      "id": "artifact-0002",
+      "family": "research-screening",
+      "full": 2718,
+      "compact": 2275,
+      "saved": 443
+    },
+    {
+      "role": "research",
+      "id": "artifact-0003",
+      "family": "research-screening",
+      "full": 2718,
+      "compact": 2275,
+      "saved": 443
+    },
+    {
+      "role": "security",
+      "id": "artifact-0001",
+      "family": "security-remediation-focused",
+      "full": 2710,
+      "compact": 2267,
+      "saved": 443
+    },
+    {
+      "role": "security",
+      "id": "artifact-0002",
+      "family": "security-remediation",
+      "full": 2732,
+      "compact": 2289,
+      "saved": 443
+    },
+    {
+      "role": "security",
+      "id": "artifact-0003",
+      "family": "security-remediation",
+      "full": 2732,
+      "compact": 2289,
+      "saved": 443
+    }
+  ]
+}

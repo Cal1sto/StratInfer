@@ -21,6 +21,7 @@ const { values } = parseArgs({ options: {
   python: { type: "string", default: "python" }, lanes: { type: "string", default: "8" },
   limit: { type: "string", default: "1000" }, endpoint: { type: "string", default: "http://127.0.0.1:11441" },
   model: { type: "string", default: "qwen3.8-flash-next-iq3_s" }, "stop-file": { type: "string" }, arm: { type: "string" },
+  "catalog-style": { type: "string", default: "full" },
 } });
 const maxCompletion = 1600, maxTurns = 8, caseTimeoutMs = 240_000;
 const lanes = Number(values.lanes), limit = Number(values.limit);
@@ -69,7 +70,8 @@ function resolveRefs(value, state, depth = 0) {
   return selected;
 }
 
-const planner = createPlanner({ runtime, baseUrl: base.origin, model: values.model, cacheEntries: 0, timeoutMs: caseTimeoutMs, requireEvidence: true });
+const catalogStyle = values["catalog-style"];
+const planner = createPlanner({ runtime, baseUrl: base.origin, model: values.model, cacheEntries: 0, timeoutMs: caseTimeoutMs, requireEvidence: true, catalogStyle });
 const wireBytes = value => Buffer.byteLength(JSON.stringify(value));
 async function runSequential(item, arm, usage, signal) {
   const shape = resultShape(item.family);
@@ -218,7 +220,7 @@ try {
   lockPath = path + ".lock";
   lock = await open(lockPath, "wx");
   await lock.writeFile(JSON.stringify({ pid: process.pid, when: new Date().toISOString() }));
-  const header = { type: "start", version: "artifact-paired-v12", domain: corpus.domain, manifestHash, selectionHash, suiteFingerprint: fingerprint,
+  const header = { type: "start", version: catalogStyle === "compact" ? "artifact-paired-v13" : "artifact-paired-v12", domain: corpus.domain, manifestHash, selectionHash, suiteFingerprint: fingerprint,
     oracleCases: preflight.cases, oracleTools: preflight.mcpTools, cases: cases.length, arms,
     model: values.model, lanes, maxCompletion, maxTurns, caseTimeoutMs, workflowCache: false,
     promptFingerprint: planner.promptFingerprint, sequentialPromptFingerprint: createHash("sha256").update(sequentialSystem).digest("hex"), mcpTools: mcp?.names.length ?? null };

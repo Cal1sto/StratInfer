@@ -12,7 +12,7 @@ const domains = {
 };
 const modes = { workflow: "Code Workflow", mcp: "MCP STDIO", sequential: "Sequential Qwen" };
 const keys = Object.keys(modes), target = 1000;
-const releaseVersions = new Map([["artifact-paired-v6", "v6"], ["artifact-paired-v12", "v12"]]);
+const releaseVersions = new Map([["artifact-paired-v6", "v6"], ["artifact-paired-v12", "v12"], ["artifact-paired-v13", "v13"]]);
 const outcomes = ["exact", "wrong_result", "model_decision", "tool_execution", "budget_exhausted"];
 const errorCodes = new Set(["RESULT_MISMATCH", "CASE_TIMEOUT", "MODEL_BUDGET", "UNKNOWN_OPERATION", "INVALID_PLAN", "INVALID_WORKFLOW",
   "INVALID_OUTPUT", "OUTPUT_LIMIT", "INTERMEDIATE_LIMIT", "BAD_REFERENCE", "STEP_FAILED", "UNSUPPORTED", "CANCELLED", "INVALID_UNICODE", "TIMEOUT"]);
@@ -88,6 +88,40 @@ const tokenTable = comparisons => table(["Baseline", "Paired cases", "Token type
   Object.entries(comparisons).flatMap(([arm, comparison]) => Object.entries(comparison.tokens).map(([type, item]) => [
     modes[arm], number(comparison.meteredPairs), type, number(item.workflow), number(item.baseline), number(item.saved), percent(item.savedPercent),
   ])));
+const savings = (workflow, baseline) => percent(percentage(baseline - workflow, baseline));
+
+function v13Tradeoffs(results, totals, tokenComparisons) {
+  const workflow = totals.workflow;
+  const acrossControls = predicate => Object.entries(results)
+    .filter(([, item]) => keys.slice(1).every(arm => predicate(item, arm)))
+    .map(([domain]) => domains[domain]).join(", ") || "none";
+  const strongest = acrossControls((item, arm) => item.arms.workflow.exact >= item.arms[arm].exact &&
+    item.arms.workflow.p95Ms < item.arms[arm].p95Ms && item.energy.workflow.joules < item.energy[arm].joules &&
+    item.comparisons[arm].tokens.total.saved > 0);
+  const higherTokens = acrossControls((item, arm) => item.comparisons[arm].tokens.total.saved < 0);
+  const worseTail = acrossControls((item, arm) => item.arms.workflow.p95Ms > item.arms[arm].p95Ms);
+  const higherEnergy = acrossControls((item, arm) => item.energy.workflow.joules > item.energy[arm].joules);
+  return [
+    "## Gains and losses against the live v13 controls", "",
+    "Positive values mean Workflow uses less time, fewer tokens or less board energy. Negative values are regressions. Time and energy include all attempts; token comparisons use only exact, fully metered pairs.", "",
+    ...table(["Baseline", "Additional exact cases", "Batch time saved", "P95 saved", "GPU board energy saved", "Input tokens saved", "Output tokens saved", "Total tokens saved"],
+      keys.slice(1).map(arm => {
+        const other = totals[arm], tokens = tokenComparisons[arm].tokens;
+        return [modes[arm], number(workflow.exact - other.exact), savings(workflow.seconds, other.seconds),
+          savings(workflow.p95Ms, other.p95Ms), savings(workflow.joules, other.joules),
+          ...["input", "output", "total"].map(type => percent(tokens[type].savedPercent))];
+      })),
+    ...table(["Role", "Token saving vs MCP", "Token saving vs direct", "GPU saving vs MCP", "GPU saving vs direct", "P95 saving vs MCP", "P95 saving vs direct"],
+      Object.entries(results).map(([domain, item]) => [
+        domains[domain], ...keys.slice(1).map(arm => percent(item.comparisons[arm].tokens.total.savedPercent)),
+        ...keys.slice(1).map(arm => savings(item.energy.workflow.joules, item.energy[arm].joules)),
+        ...keys.slice(1).map(arm => savings(item.arms.workflow.p95Ms, item.arms[arm].p95Ms)),
+      ])),
+    "**Measured trade-offs against both controls.** At least the same exactness with lower total tokens, P95 and GPU energy: " + strongest +
+      ". Higher paired token cost: " + higherTokens + ". Slower P95: " + worseTail + ". Higher GPU energy: " + higherEnergy + ".", "",
+    "These gains describe end-to-end execution on the benchmark, not acceleration of neural decoding or a universal API cost reduction. For the catalog-only token comparison and the targeted unseen-OS exception, see the [ablation](code-workflow-v13-catalog-ablation.md) and [pilot](code-workflow-v13-catalog-progress.md).", "",
+  ];
+}
 
 export function renderReport(data) {
   const { conditions, domains: results, liveOutcomes, totals, tokenComparisons } = data;
@@ -96,7 +130,8 @@ export function renderReport(data) {
   const stem = "code-workflow-" + release;
   const lines = ["# Code Workflow " + release + ": seven-domain benchmark", "",
     number(liveOutcomes) + " measured executions across 7,000 frozen cases. Each case ran through the same three modes.", "",
-    "[Test protocol](../docs/code-workflow-test-protocol.md) · [Datasets and scope](../docs/code-workflow-domains.md) · [Summary data](data/" + stem + "-summary.json) · [Case metrics (gzip)](data/" + stem + "-cases.jsonl.gz)", "",
+    (release === "v13" ? "[v13 test protocol](../docs/code-workflow-v13-test-protocol.md) · [Full vs. compact catalog](code-workflow-v13-catalog-ablation.md)"
+      : "[Test protocol](../docs/code-workflow-test-protocol.md)") + " · [Datasets and scope](../docs/code-workflow-domains.md) · [Summary data](data/" + stem + "-summary.json) · [Case metrics (gzip)](data/" + stem + "-cases.jsonl.gz)", "",
     "## Overall results", "",
     ...table(["Mode", "Exact / attempted", "Accuracy", "P50 (s)", "P95 (s)", "Batch time (h)", "GPU energy (Wh)", "J / exact"],
       keys.map(arm => {
@@ -112,9 +147,11 @@ export function renderReport(data) {
     })),
     "The totals above include available usage from both successful and failed attempts. The paired comparison below uses only identical case IDs answered exactly with all calls metered in both modes. Cohorts can differ by baseline; global savings divide summed token deltas by summed baseline tokens, not by an average of domain percentages.", "",
     ...tokenTable(tokenComparisons),
+    ...(release === "v13" ? v13Tradeoffs(results, totals, tokenComparisons) : []),
     "## Measurement conditions", "",
     "- Model: " + code(conditions.model) + "; execution protocol: " + code(conditions.version) + ".",
-    "- " + conditions.lanes + " clients per mode; modes ran in separate GPU measurement blocks. Workflow plan cache disabled.",
+    "- " + conditions.lanes + " clients per mode; modes ran in separate GPU measurement blocks. Workflow plan cache disabled." +
+      (release === "v13" ? " Workflow used the compact catalog; the MCP and sequential prompts were unchanged." : ""),
     "- Engine requests use temperature zero. Sequential modes have at most " + conditions.maxTurns + " turns, " + number(conditions.maxCompletion) + " completion tokens and " + conditions.caseTimeoutMs / 1000 + " seconds per case. Workflow allows one repair of an invalid plan; this compares execution designs, not equal model-call counts.",
     "- Source, prompt and suite fingerprints are listed in the summary JSON. Every cohort passed exact three-path preflight qualification before inference.",
     "- GPU energy is the sum of board counters, including failed cases; CPU, RAM, storage and wall power are unmeasured. The idle estimate is reported separately in the JSON.",

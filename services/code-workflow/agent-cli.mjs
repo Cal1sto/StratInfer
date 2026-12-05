@@ -8,7 +8,7 @@ let adapter;
 try {
   const { values } = parseArgs({ options: {
     workspace: { type: "string" }, endpoint: { type: "string" },
-    model: { type: "string", default: "qwen3.8-flash-next-iq3_s" }, "mcp-config": { type: "string" },
+    model: { type: "string", default: "qwen3.8-flash-next-iq3_s" }, "mcp-config": { type: "string" }, "catalog-style": { type: "string" },
   } });
   const chunks = [];
   let bytes = 0;
@@ -22,7 +22,7 @@ try {
       !Object.keys(request).every(key => ["action", "request", "input", "resultShape"].includes(key))) throw Error("Expected action: plan, run, or schedule");
   if (values["mcp-config"]) adapter = await createMcpAdapter({ configPath: values["mcp-config"] });
   const runtime = createWorkflow({ workspace: values.workspace ?? process.cwd(), extensions: adapter?.extensions });
-  const compiler = createPlanner({ runtime, baseUrl: values.endpoint, model: values.model });
+  const compiler = createPlanner({ runtime, baseUrl: values.endpoint, model: values.model, catalogStyle: values["catalog-style"] });
   const input = request.input ?? {};
   const planning = await compiler.plan(request.request, { input, resultShape: request.resultShape });
   const { prepared, ...telemetry } = planning;

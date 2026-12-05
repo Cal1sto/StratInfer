@@ -1,0 +1,86 @@
+{
+  "schema": "stratinfer-catalog-v13-pilot-v1",
+  "complete": true,
+  "pilot": {
+    "os": {
+      "tested": 8,
+      "fullExact": 8,
+      "compactExact": 8,
+      "bothExactMetered": 8,
+      "fullInput": 21935,
+      "compactInput": 18391,
+      "fullOutput": 205,
+      "compactOutput": 213
+    },
+    "calculation": {
+      "tested": 8,
+      "fullExact": 8,
+      "compactExact": 8,
+      "bothExactMetered": 8,
+      "fullInput": 35412,
+      "compactInput": 25031,
+      "fullOutput": 337,
+      "compactOutput": 287
+    },
+    "unseen-os": {
+      "tested": 6,
+      "fullExact": 6,
+      "compactExact": 6,
+      "bothExactMetered": 6,
+      "fullInput": 16260,
+      "compactInput": 27582,
+      "fullOutput": 648,
+      "compactOutput": 1380
+    },
+    "agent": {
+      "tested": 6,
+      "fullExact": 6,
+      "compactExact": 6,
+      "bothExactMetered": 6,
+      "fullInput": 16513,
+      "compactInput": 13855,
+      "fullOutput": 112,
+      "compactOutput": 112
+    },
+    "analysis": {
+      "tested": 6,
+      "fullExact": 6,
+      "compactExact": 6,
+      "bothExactMetered": 6,
+      "fullInput": 19106,
+      "compactInput": 13656,
+      "fullOutput": 203,
+      "compactOutput": 176
+    },
+    "security": {
+      "tested": 4,
+      "fullExact": 4,
+      "compactExact": 4,
+      "bothExactMetered": 4,
+      "fullInput": 10862,
+      "compactInput": 9090,
+      "fullOutput": 154,
+      "compactOutput": 154
+    },
+    "research": {
+      "tested": 3,
+      "fullExact": 3,
+      "compactExact": 3,
+      "bothExactMetered": 3,
+      "fullInput": 8127,
+      "compactInput": 6798,
+      "fullOutput": 123,
+      "compactOutput": 123
+    },
+    "coding": {
+      "tested": 3,
+      "fullExact": 3,
+      "compactExact": 3,
+      "bothExactMetered": 3,
+      "fullInput": 8248,
+      "compactInput": 6919,
+      "fullOutput": 57,
+      "compactOutput": 57
+    }
+  }
+}

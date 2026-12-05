@@ -22,6 +22,8 @@ node services/code-workflow/examples/reference.mjs --kind workflow --domain codi
 
 The machine reference returns `{version,entries}`. An exact record has `kind,id,domain,description`, then `args` for operation contracts or `inputs/defaults/optional` for named recipes. Use `draft` as a valid compact example, `request` for the direct CLI, `expanded` for a recipe’s explicit graph and merged input, and `expected` for its fixture result. A schedule uses `config` instead of `request`. Example `fixtures` describe local input content, not live files. The namespace filter is literal (e.g. `planning` or `math` for operations, versus `agent` or `calculation` for complete workflows). Do not use records with `access: "host-write-opt-in"` as model permissions.
 
+The full catalog remains the default. To try the compact catalog, add `--catalog-style compact` to the agent CLI, or set `catalogStyle: "compact"` when creating the planner. It retains all accessible IDs, bindings, enums and optional controls; compact descriptions remove repeated wording. No capability filtering or production setting change is implied. See the [v13 ablation](../reports/code-workflow-v13-catalog-ablation.md) for measured savings and the unseen-case retry exception.
+
 ## Selection Policy
 
 1. If no tool work is required, answer normally. Otherwise, normalize **source, intended effect, exact output, policy and permission** before picking a tool.

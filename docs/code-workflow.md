@@ -11,7 +11,9 @@ There is no inference call, network connection, or MCP server in the direct path
 - [Qwen guide: select a capability and emit a compact draft](code-workflow-qwen-guide.md)
 - [Qwen learning design: verified reuse, training and qualification](code-workflow-qwen-learning.md)
 
-See the [seven-domain evaluation](code-workflow-domains.md) and
+See the [v13 compact-catalog report](../reports/code-workflow-v13.md), its
+[test and reproduction protocol](code-workflow-v13-test-protocol.md), the
+[seven-domain evaluation](code-workflow-domains.md), and the earlier
 [test protocol](code-workflow-test-protocol.md) for benchmark scope and reproduction.
 
 ## Use from the repository

@@ -1,5 +1,7 @@
 # Code Workflow v6 test protocol
 
+For the compact-catalog release, use the [v13 test protocol](code-workflow-v13-test-protocol.md). This page records the earlier design.
+
 This protocol keeps software verification, reference qualification, and live
 model evaluation separate. A deterministic tool passing preflight does not
 mean Qwen answered correctly. A pilot does not qualify a 1,000-case cohort.

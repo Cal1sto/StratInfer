@@ -2,6 +2,7 @@ import { performance } from "node:perf_hooks";
 import { createHash } from "node:crypto";
 import { builtinOperations } from "./catalog.mjs";
 import { namedReferenceProjection, parseModelCommand, plannerCommand } from "./command-protocol.mjs";
+import { compactCatalog } from "./compact-catalog.mjs";
 import { snapshotResultTypes, snapshotTools } from "./domain-contracts.mjs";
 import { assertResultShape, compatibleResultShape, describeCandidates, describeResultShape, outputShape, validateResult, valueType } from "./result-contract.mjs";
 import { WorkflowError } from "./runtime.mjs";
@@ -233,7 +234,7 @@ function shape(value, level = 0) {
   return typeof value;
 }
 
-function instructions(runtime) {
+function instructions(runtime, catalogStyle) {
   const outputs = {
     "files.list": "{files,truncated}", "files.read": "{start,totalLines,text}", "files.search": "{hits,truncated,skipped}",
     "files.excerpt": "{excerpt,totalLines} for an exact line window",
@@ -252,10 +253,11 @@ function instructions(runtime) {
     "artifact.provenance": "{bytes,sha256,totalLines} from one original file", "docs.review": "{headings,urls,totalLines}",
     "docs.references": "URL array", "media.duration": "duration number", "media.inspect": "metadata object",
   };
-  const catalog = runtime.catalog({ detail: true }).map(({ id, description, args }) =>
+  const originalCatalog = runtime.catalog({ detail: true }).map(({ id, description, args }) =>
     `${id}(${Object.entries(args).map(([key, rule]) => `${key}${rule.optional ? "?" : ""}:${rule.enum?.join("|") ?? rule.type}`).join(",")})${outputs[id] ? " -> " + outputs[id] : " " + description}`).join("\n");
-  const recipes = runtime.recipes().map(({ id, description, inputs, defaults, optional = [] }) =>
+  const originalRecipes = runtime.recipes().map(({ id, description, inputs, defaults, optional = [] }) =>
     `${id}(${[...inputs, ...Object.entries(defaults ?? {}).map(([key, value]) => `${key}?=${value}`), ...optional.map(key => key + "?")].join(",")}) ${recipeOutputs[id] ? "-> " + recipeOutputs[id] : description}`).join("\n");
+  const { catalog, recipes, rules } = catalogStyle === "compact" ? compactCatalog(runtime) : { catalog: originalCatalog, recipes: originalRecipes, rules: "" };
   return `Compile the user request to a local typed workflow. Output ONLY one compact JSON object, no prose.
 Prefer an existing recipe if it fits. Recipe format {"r":"csv.summary","a":{"text":{"@":"input.csv"},"field":"score"}}. Optional "o" projects its result as step 1, for example {"r":"media.inspect","a":{"path":{"@":"input.asset"}},"o":{"@":"1.seconds"}}.
 When a matching recipe already produces the requested named fields, omit o: its object is returned and any extra known fields are omitted. Do not assign a whole object to a single field or invent aliases. Use files.read_json rather than files.read followed by data.json for a JSON file.
@@ -264,7 +266,7 @@ Steps already run in order. Never put a prior result in the condition slot just 
 Example: {"s":[["math.compute",{"left":{"@":"input.left"},"right":3,"operator":"add"}],["logic.compare",{"left":{"@":"1"},"right":7,"operator":"gte"}],["quality.equal",{"left":true,"right":true},{"@":"2"},10]],"o":{"value":{"@":"1"},"above":{"@":"2"},"verified":{"@":"3"}}}.
 Only for scheduling attach "schedule":{"id":"lowercase-id","at":"ISO UTC","everyMs":900000,"until":"ISO UTC"} to the same object as steps or recipe. id and at are required; everyMs and until are optional. These fields can be input references. Do not guess dates. Never call time.wait to implement a schedule.
 Use named input fields by reference; only types are visible. A path is not raw text, so read a file only if the request supplies a path. Always pass JSON numbers as numbers and Booleans as true/false. Never invent data or execute commands or network requests. Scalar or array results are not wrapped in an object; use a bare selector in o. If not expressible, output {"unsupported":"brief reason"}. Match the requested output shape exactly.
-Operations:
+${rules ? rules + "\n" : ""}Operations:
 ${catalog}
 Recipes:
 ${recipes}`;
@@ -283,7 +285,7 @@ async function responseJson(response) {
 }
 
 export function createPlanner({ runtime, model, baseUrl = "http://127.0.0.1:11441", fetcher = fetch,
-  maxTokens = 800, maxAttempts = 2, timeoutMs = 90_000, cacheEntries = 0, requireEvidence = false } = {}) {
+  maxTokens = 800, maxAttempts = 2, timeoutMs = 90_000, cacheEntries = 0, requireEvidence = false, catalogStyle = "full" } = {}) {
   const url = new URL(baseUrl);
   require(url.protocol === "http:" && ["localhost", "127.0.0.1", "[::1]"].includes(url.hostname) &&
     url.pathname === "/" && !url.username && !url.password && !url.search && !url.hash, "Planner endpoint must be local HTTP");
@@ -292,7 +294,8 @@ export function createPlanner({ runtime, model, baseUrl = "http://127.0.0.1:1144
     Number.isInteger(maxAttempts) && maxAttempts >= 1 && maxAttempts <= 2 &&
     Number.isInteger(timeoutMs) && timeoutMs >= 100 && timeoutMs <= 300_000 &&
     Number.isInteger(cacheEntries) && cacheEntries >= 0 && cacheEntries <= 512, "Invalid planner configuration");
-  const system = instructions(runtime), cache = new Map();
+  require(["full", "compact"].includes(catalogStyle), "Invalid catalog style");
+  const system = instructions(runtime, catalogStyle), cache = new Map();
   const nativeIds = new Set([...builtinOperations, ...workspaceOperations].map(entry => entry.id));
   const nativeCatalog = runtime.catalog({ detail: true }).filter(entry => nativeIds.has(entry.id));
   const recipeCandidates = runtime.recipes().map(({ id }) => ({ id, shape: inferResult(runtime.recipePlan(id)) }));

@@ -19,7 +19,7 @@ if (values.status) {
 }
 
 assert(header.cases === 1000 && footer?.outcomes === 3000 && rows.length === 3000, "A full report requires all 3,000 live outcomes");
-assert(["artifact-paired-v5", "artifact-paired-v6", "artifact-paired-v7", "artifact-paired-v8", "artifact-paired-v9", "artifact-paired-v10", "artifact-paired-v11", "artifact-paired-v12"].includes(header.version) && header.oracleCases === 1000 && header.oracleTools === header.mcpTools &&
+assert(["artifact-paired-v5", "artifact-paired-v6", "artifact-paired-v7", "artifact-paired-v8", "artifact-paired-v9", "artifact-paired-v10", "artifact-paired-v11", "artifact-paired-v12", "artifact-paired-v13"].includes(header.version) && header.oracleCases === 1000 && header.oracleTools === header.mcpTools &&
   /^[a-f0-9]{64}$/.test(header.suiteFingerprint) && /^[a-f0-9]{64}$/.test(header.selectionHash),
 "A complete oracle qualification must match the measured cohort");
 const pairing = new Map();

@@ -6,6 +6,7 @@ param(
     [int]$IdleSeconds = 15,
     [string]$Endpoint = 'http://127.0.0.1:11441',
     [string]$Model = 'qwen3.8-flash-next-iq3_s',
+    [ValidateSet('full','compact')][string]$CatalogStyle = 'full',
     [ValidateSet('agent','research','analysis','calculation','coding','os','security')][string[]]$Domains = @('agent','research','analysis','calculation','os','security','coding'),
     [switch]$PreflightOnly
 )
@@ -45,7 +46,7 @@ try {
         $inputRoot = Join-Path $corpus $domain
         $output = Join-Path $results $domain
         [Console]::WriteLine('START ' + $domain + ' ' + [DateTime]::UtcNow.ToString('o'))
-        & (Join-Path $PSHOME 'pwsh.exe') -NoProfile -File $runner -CorpusRoot $inputRoot -OutputRoot $output -Lanes $Lanes -Limit $Limit -IdleSeconds $IdleSeconds -Endpoint $Endpoint -Model $Model
+        & (Join-Path $PSHOME 'pwsh.exe') -NoProfile -File $runner -CorpusRoot $inputRoot -OutputRoot $output -Lanes $Lanes -Limit $Limit -IdleSeconds $IdleSeconds -Endpoint $Endpoint -Model $Model -CatalogStyle $CatalogStyle
         if ($LASTEXITCODE -eq 75) { exit 75 }
         if ($LASTEXITCODE -ne 0) { throw ('Isolated benchmark failed: ' + $domain) }
         [Console]::WriteLine('END ' + $domain + ' ' + [DateTime]::UtcNow.ToString('o'))

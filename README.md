@@ -12,6 +12,7 @@ Strata and engineered for long-running local development.**
 · [Long-session architecture](docs/long-coding-sessions.md)
 · [Fast deterministic mode](docs/deterministic-runtime.md)
 · [Code Workflow: local agent tool library](docs/code-workflow.md)
+· [Code Workflow v13: 21,000-execution benchmark](reports/code-workflow-v13.md)
 · [Code Workflow qualification: 1,000 use cases](reports/code-workflow-qualification-2026-11-29.md)
 
 </div>
@@ -21,6 +22,16 @@ Strata and engineered for long-running local development.**
 | **+8.05%** | **+14.80%** | **+16.19%** | **-11.64%** | **+9.43%** | **30/30 each** |
 
 ![StratInfer measured advantage over Strata stable](docs/assets/stratinfer-performance.svg)
+
+**Code Workflow v13 — compact catalog.** On seven frozen domains, Workflow
+produced **7,000/7,000 exact results** and used **22.14% fewer total tokens**
+than the v12 full-catalog planner on the same cases. Against live v13 MCP
+STDIO and sequential Qwen, it used **4.73% and 4.52% fewer tokens** on exact
+metered pairs. Some roles still cost more: the
+[complete report](reports/code-workflow-v13.md) shows gains and regressions,
+and the [test protocol](docs/code-workflow-v13-test-protocol.md) explains how
+to reproduce them. Compact mode is opt-in; these are task-level results, not
+kernel or whole-system power claims.
 
 ## Why StratInfer
 

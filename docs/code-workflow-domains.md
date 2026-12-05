@@ -1,10 +1,11 @@
 # Code Workflow: seven-domain evaluation
 
-See the [English v12 progress report](../reports/code-workflow-v12-progress.md) for the live outcomes and the distinction between completed cohorts and targeted pilots.
+See the completed [v13 live comparison](../reports/code-workflow-v13.md), the [compact-catalog ablation](../reports/code-workflow-v13-catalog-ablation.md), and the [v13 test protocol](code-workflow-v13-test-protocol.md). The [v12 full-catalog run](../reports/code-workflow-v12.md) is a separate baseline, not pooled into v13.
 
-Version 6 freezes **1,000 distinct cases per domain**. Code Workflow, MCP STDIO
-and sequential Qwen run the same 7,000 cases, yielding 21,000 measured model
-executions. Instructions are derived from real public records, not sampled
+The domain corpus was frozen for v6 and reused in v12 and v13. It has
+**1,000 distinct cases per domain**. Code Workflow, MCP STDIO and sequential
+Qwen run the same 7,000 cases, yielding 21,000 measured case executions per
+full campaign. Instructions are derived from real public records, not sampled
 production conversations. See the [test protocol](code-workflow-test-protocol.md)
 for admission, scoring, performance metrics and publication checks.
 See the [v10 retest and operating-point guide](code-workflow-equilibrium.md)
@@ -51,7 +52,7 @@ does not execute those tasks or contact a remote service.
 
 ~~~powershell
 python services/code-workflow/real-benchmark/build-domains.py --output D:/workflow-data --coding-root D:/coding-corpus
-pwsh -File services/code-workflow/real-benchmark/launch-domain-suite.ps1 -CorpusRoot D:/workflow-data -OutputRoot D:/workflow-results -Lanes 8
+pwsh -File services/code-workflow/real-benchmark/launch-domain-suite.ps1 -CorpusRoot D:/workflow-data -OutputRoot D:/workflow-results -Lanes 8 -CatalogStyle compact
 node services/code-workflow/real-benchmark/summarize-domains.mjs --directory D:/workflow-results
 ~~~
 

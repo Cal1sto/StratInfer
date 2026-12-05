@@ -37,7 +37,7 @@ if (!values.write) {
   const hardware = gpuIdentity(reports.agent.energy.paired.workflow);
   for (const [domain, report] of Object.entries(reports)) {
     const { header } = report;
-    assert(header.domain === domain && ["artifact-paired-v6", "artifact-paired-v10", "artifact-paired-v12"].includes(header.version) && header.cases === 1000 &&
+    assert(header.domain === domain && ["artifact-paired-v6", "artifact-paired-v10", "artifact-paired-v12", "artifact-paired-v13"].includes(header.version) && header.cases === 1000 &&
       header.workflowCache === false && header.experimentalDesign === "one arm at a time" && isDeepStrictEqual(baseline, conditions(header)) &&
       report.footer.outcomes === 3000 && arms.every(arm => status[domain].arms[arm].done && status[domain].arms[arm].evaluated === 1000 &&
       status[domain].arms[arm].exact === report.arms[arm].exact && report.energy?.paired?.[arm]?.attempted === 1000 &&

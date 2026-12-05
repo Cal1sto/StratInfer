@@ -13,7 +13,7 @@ for (const arm of arms) {
   const rows = await jsonl(arm + ".jsonl");
   const header = rows.shift(), footer = rows.pop();
   assert.equal(header.type, "start");
-  assert(["artifact-paired-v5", "artifact-paired-v6", "artifact-paired-v7", "artifact-paired-v8", "artifact-paired-v9", "artifact-paired-v10", "artifact-paired-v11", "artifact-paired-v12"].includes(header.version), "Unknown comparison protocol");
+  assert(["artifact-paired-v5", "artifact-paired-v6", "artifact-paired-v7", "artifact-paired-v8", "artifact-paired-v9", "artifact-paired-v10", "artifact-paired-v11", "artifact-paired-v12", "artifact-paired-v13"].includes(header.version), "Unknown comparison protocol");
   assert(header.oracleCases === header.cases && /^[a-f0-9]{64}$/.test(header.suiteFingerprint));
   assert.equal(footer.type, "finish");
   assert.equal(rows.length, header.cases);

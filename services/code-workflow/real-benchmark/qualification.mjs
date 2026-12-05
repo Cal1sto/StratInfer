@@ -66,7 +66,7 @@ export function resultShape(family) {
 const digest = value => createHash("sha256").update(value).digest("hex");
 const hashFile = async file => digest(await readFile(new URL(file, import.meta.url)));
 export async function suiteFingerprint() {
-  const files = ["../runtime.mjs", "../index.mjs", "../planner.mjs", "../catalog.mjs", "../workspace.mjs", "../unicode.mjs", "../result-contract.mjs", "../command-protocol.mjs",
+  const files = ["../runtime.mjs", "../index.mjs", "../planner.mjs", "../catalog.mjs", "../compact-catalog.mjs", "../workspace.mjs", "../unicode.mjs", "../result-contract.mjs", "../command-protocol.mjs",
     "../domain-operations.mjs", "../domain-contracts.mjs", "./qualification.mjs", "./preflight.mjs", "./primitives.mjs",
     "./mcp-client.py", "./mcp-server.mjs", "./mcp-transport.mjs", "./run.mjs", "./tool-feedback.mjs"];
   return digest(JSON.stringify(await Promise.all(files.map(async name => [name, await hashFile(name)]))));
